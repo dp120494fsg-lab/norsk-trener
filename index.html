@@ -38,10 +38,7 @@
   header p { font-size: 0.9rem; opacity: 0.9; }
   .container { max-width: 920px; margin: 18px auto; padding: 0 14px; }
 
-  .ios-banner {
-    background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
-    padding: 10px 14px; border-radius: 10px; font-size: 0.85rem; margin-bottom: 14px;
-  }
+  
 
   .controls {
     display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
@@ -86,13 +83,10 @@
   .fc-trans { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin-top: 12px; }
   .fc-example-no { font-size: 1rem; color: var(--text); margin-top: 10px; font-weight: 600; }
   .fc-example-uk { font-size: 0.92rem; color: var(--muted); margin-top: 4px; }
-  .audio-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-  .audio-btn, .mini-speak {
-    padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #eef2ff;
-    color: var(--primary); font-weight: 600; font-size: 0.85rem;
-  }
-  .mini-speak { padding: 4px 9px; font-size: 0.8rem; margin-left: 6px; vertical-align: middle; }
-  .audio-status { font-size: 0.82rem; color: var(--muted); text-align: center; margin-top: 6px; min-height: 18px; }
+  
+  
+  
+  
   .fc-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
   .btn { padding: 10px 16px; border: none; border-radius: 8px; font-weight: 600; font-size: 0.92rem; }
   .btn-primary { background: var(--primary); color: #fff; }
@@ -186,37 +180,17 @@
 
 <header>
   <h1>🇳🇴 Norsk Trener A1–B1</h1>
-  <p>Інтерактивний тренажер і коуч-тренер: картки, тести, 26 правил граматики та 10 життєвих діалогів</p>
+  <p>Інтерактивний тренажер і коуч-тренер: картки, 50 тестів, 26 правил граматики, 50 сполучників та 10 життєвих тем</p>
 </header>
 
 <div class="container">
-  <div class="audio-notice-box" style="background:#fffbeb;border:1px solid #fcd34d;color:#78350f;border-radius:12px;padding:12px 15px;margin-bottom:14px;font-size:0.86rem;line-height:1.45;display:flex;flex-direction:column;gap:4px;">
-    <div style="font-weight:700;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-      <span>🔊 Важливо для якісного звуку (Norsk Bokmål)</span>
-      <div style="display:flex;align-items:center;gap:6px;font-weight:600;font-size:0.82rem;">
-        <label for="ttsEngineSelect">Озвучка:</label>
-        <select id="ttsEngineSelect" style="padding:4px 8px;border-radius:8px;border:1px solid #f59e0b;background:#fff;color:#78350f;font-size:0.82rem;font-weight:600;">
-          <option value="auto">✨ Авто (кращий голос)</option>
-          <option value="online">🌐 Онлайн-голос (nb-NO)</option>
-          <option value="device">📱 Голос пристрою</option>
-        </select>
-      </div>
-    </div>
-    <div>🇺🇦 Щоб краще звучало, вам треба норвезька мова / розкладка (<strong>Norsk Bokmål</strong>), додана в налаштування вашого телефону або ноутбука.</div>
-    <div>🇷🇺 Чтобы звучало лучше, вам нужен норвежский язык / раскладка (<strong>Norsk Bokmål</strong>), добавленная в настройки вашего телефона или ноутбука.</div>
-    <div>🇬🇧 For better sound quality, please add Norwegian (<strong>Norsk Bokmål</strong>) language/keyboard to your phone or laptop settings.</div>
-    <div>🇳🇴 For at lyden skal høres bedre ut, må norsk (<strong>Bokmål</strong>) være lagt til i innstillingene på telefonen eller PC-en din.</div>
-  </div>
-
-  <div class="ios-banner" id="iosBanner" style="display:none;">
-    <span>📱 <strong>iPhone:</strong> відкрийте файл у <strong>Safari</strong> або <strong>Google Chrome</strong>, щоб працювали кнопки та озвучка.</span>
-  </div>
 
   <div class="controls">
     <div class="tabs">
       <button type="button" class="tab-btn active" data-tab="cards">🗂 Картки слів</button>
-      <button type="button" class="tab-btn" data-tab="quiz">✍️ Тести</button>
+      <button type="button" class="tab-btn" data-tab="quiz">✍️ Тести (50 питань)</button>
       <button type="button" class="tab-btn" data-tab="grammar">📘 26 правил граматики</button>
+      <button type="button" class="tab-btn" data-tab="conjunctions">🔗 50 сполучників</button>
       <button type="button" class="tab-btn" data-tab="coach">🗣 Коуч-тренер (10 тем)</button>
     </div>
     <div class="level-filter" id="levelFilter">
@@ -245,13 +219,6 @@
       </div>
     </div>
 
-    <div class="audio-row">
-      <button type="button" class="audio-btn" id="btnSpeakWord">🔊 Озвучити слово</button>
-      <button type="button" class="audio-btn" id="btnSpeakExample">🔊 Озвучити приклад</button>
-      <button type="button" class="audio-btn" id="btnSpeakSlow">🐢 Повільно</button>
-    </div>
-    <div class="audio-status" id="audioStatus"></div>
-
     <div class="fc-nav">
       <button type="button" class="btn btn-outline" id="btnPrevCard">← Назад</button>
       <button type="button" class="btn btn-primary" id="btnFlipCard">Переклад і приклад</button>
@@ -279,15 +246,34 @@
   <!-- TAB 3: 26 GRAMMAR RULES -->
   <div id="tab-grammar" class="card hidden">
     <h2 style="margin-bottom: 6px; color: var(--primary);">Базова та практична граматика (26 правил A1–B1)</h2>
-    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">Короткі правила з прикладами та озвучкою. Фільтруйте за рівнем угорі або шукайте за словом.</p>
+    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">Короткі правила з прикладами та поясненнями. Фільтруйте за рівнем угорі або шукайте за словом.</p>
     <input type="text" class="grammar-search" id="grammarSearch" placeholder="🔍 Пошук правила (наприклад: V2, ikke, час, прикметник, артикль, займенник...)">
     <div id="grammarList"></div>
+  </div>
+
+
+  <!-- TAB 5: 50 CONJUNCTIONS & SUBJUNCTIONS -->
+  <div id="tab-conjunctions" class="card hidden">
+    <h2 style="margin-bottom: 6px; color: var(--primary);">🔗 50 ключових сполучників і зв'язок у норвезькій мові (A1–B1)</h2>
+    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 12px;">
+      Сурядні сполучники (<strong>Konjunksjoner</strong> — не змінюють порядок слів), підрядні сполучники (<strong>Subjunksjoner</strong> — «ikke» ставиться ПЕРЕД дієсловом!) та вставні слова-зв'язки (<strong>Konjunksjonaler</strong> — після них діє правило V2: дієслово на 2-му місці).
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+      <input type="text" class="grammar-search" id="conjSearch" style="margin-bottom:0; flex:1; min-width:220px;" placeholder="🔍 Пошук сполучника (наприклад: fordi, selv om, dersom, derfor, mens...)">
+      <select id="conjTypeFilter" style="padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:#fff; color:var(--text); font-weight:600;">
+        <option value="ALL">Усі типи (50)</option>
+        <option value="Konjunksjon">Сурядні (Konjunksjon)</option>
+        <option value="Subjunksjon">Підрядні (Subjunksjon — ikke перед дієсловом)</option>
+        <option value="Konjunksjonal">Зв'язки-прислівники (правило V2)</option>
+      </select>
+    </div>
+    <div id="conjunctionList"></div>
   </div>
 
   <!-- TAB 4: COACH / 10 SCENARIOS -->
   <div id="tab-coach" class="card hidden">
     <h2 style="margin-bottom: 6px; color: var(--primary);">🗣 Коуч-тренер: 10 реальних ситуацій у Норвегії</h2>
-    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 14px;">Оберіть тему: спочатку відпрацюйте ключові готові фрази з озвучкою, а потім прослухайте та прочитайте живий діалог.</p>
+    <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 14px;">Оберіть тему: відпрацюйте 5 живих діалогів, питання, які ви можете задати, питання роботодавця/співрозмовника з готовими відповідями та банк фраз.</p>
     <div class="topic-grid" id="topicGrid"></div>
     <div class="coach-box" id="coachContent"></div>
   </div>
@@ -295,146 +281,7 @@
 
 <script>
 (function() {
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (isIOS) document.getElementById('iosBanner').style.display = 'flex';
 
-  // --- AUDIO (HYBRID: ONLINE NATURAL TTS + SMART DEVICE VOICE) ---
-  let currentTtsAudio = null;
-  let dialogueStopFlag = false;
-
-  function setAudioStatus(msg) {
-    const el = document.getElementById('audioStatus');
-    if (el) el.textContent = msg || '';
-  }
-
-  function stopAllAudio() {
-    dialogueStopFlag = true;
-    if (currentTtsAudio) {
-      try { currentTtsAudio.pause(); currentTtsAudio.src = ''; } catch (e) {}
-      currentTtsAudio = null;
-    }
-    if ('speechSynthesis' in window) {
-      try { window.speechSynthesis.cancel(); } catch (e) {}
-    }
-  }
-
-  function scoreNorwegianVoice(v) {
-    const lang = (v.lang || '').toLowerCase();
-    const name = (v.name || '').toLowerCase();
-    const isNo = /^(nb|no|nn)/i.test(lang) || /norwegian|norsk/i.test(name);
-    if (!isNo) return -1;
-    let score = 10;
-    if (/natural|online|google|neural|wavenet|sara|pernille|finn|iselin/i.test(name)) score += 50;
-    if (lang.startsWith('nb')) score += 10;
-    return score;
-  }
-
-  function pickNorwegianVoice() {
-    if (!('speechSynthesis' in window)) return { voice: null, score: -1 };
-    const voices = window.speechSynthesis.getVoices() || [];
-    let bestVoice = null;
-    let bestScore = -1;
-    for (const v of voices) {
-      const sc = scoreNorwegianVoice(v);
-      if (sc > bestScore) {
-        bestScore = sc;
-        bestVoice = v;
-      }
-    }
-    return { voice: bestVoice, score: bestScore };
-  }
-
-  function splitTextChunks(text, maxLen = 180) {
-    const clean = String(text || '').replace(/\s+/g, ' ').trim();
-    if (clean.length <= maxLen) return [clean];
-    const parts = clean.split(/(?<=[.!?])\s+/);
-    const chunks = [];
-    let buf = '';
-    for (const p of parts) {
-      if ((buf + ' ' + p).trim().length <= maxLen) {
-        buf = (buf + ' ' + p).trim();
-      } else {
-        if (buf) chunks.push(buf);
-        buf = p.slice(0, maxLen);
-      }
-    }
-    if (buf) chunks.push(buf);
-    return chunks;
-  }
-
-  function playOnlineChunk(chunk, rate) {
-    return new Promise((resolve, reject) => {
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=nb-NO&client=tw-ob&q=${encodeURIComponent(chunk)}`;
-      const audio = new Audio(url);
-      audio.playbackRate = rate < 0.85 ? 0.78 : 1.0;
-      currentTtsAudio = audio;
-      audio.onended = () => resolve(true);
-      audio.onerror = () => reject(new Error('Online TTS failed'));
-      audio.play().catch(reject);
-    });
-  }
-
-  async function playOnlineNorwegian(text, rate = 0.95, onDone = null) {
-    const chunks = splitTextChunks(text, 180);
-    setAudioStatus(`🔊 Онлайн-озвучка: «${text}»`);
-    for (const ch of chunks) {
-      if (dialogueStopFlag) return false;
-      await playOnlineChunk(ch, rate);
-    }
-    setAudioStatus('');
-    if (onDone && !dialogueStopFlag) onDone();
-    return true;
-  }
-
-  function playDeviceNorwegian(text, rate = 0.95, onDone = null) {
-    if (!('speechSynthesis' in window)) {
-      setAudioStatus('Озвучка не підтримується у цьому браузері.');
-      return;
-    }
-    try {
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'nb-NO';
-      utter.rate = rate;
-      const { voice } = pickNorwegianVoice();
-      if (voice) utter.voice = voice;
-      utter.onstart = () => setAudioStatus(`🔊 Озвучую: «${text}»`);
-      utter.onend = () => {
-        setAudioStatus('');
-        if (onDone && !dialogueStopFlag) onDone();
-      };
-      utter.onerror = () => setAudioStatus('');
-      window.speechSynthesis.speak(utter);
-    } catch (e) {}
-  }
-
-  function speakNorwegian(text, rate = 0.95, onDone = null, keepDialogueFlag = false) {
-    if (!keepDialogueFlag) {
-      stopAllAudio();
-      dialogueStopFlag = false;
-    }
-    const modeEl = document.getElementById('ttsEngineSelect');
-    const mode = modeEl ? modeEl.value : 'auto';
-    const { score } = pickNorwegianVoice();
-
-    if (mode === 'online') {
-      playOnlineNorwegian(text, rate, onDone).catch(() => playDeviceNorwegian(text, rate, onDone));
-      return;
-    }
-    if (mode === 'device') {
-      playDeviceNorwegian(text, rate, onDone);
-      return;
-    }
-    // Auto: prefer HD neural device voice if installed (score >= 50), otherwise try natural online voice first with device fallback
-    if (score >= 50) {
-      playDeviceNorwegian(text, rate, onDone);
-    } else {
-      playOnlineNorwegian(text, rate, onDone).catch(() => playDeviceNorwegian(text, rate, onDone));
-    }
-  }
-
-  if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
-    window.speechSynthesis.onvoiceschanged = pickNorwegianVoice;
-  }
 
   // --- DATA: VOCAB ---
   const vocabData = [
@@ -457,14 +304,607 @@
 
   // --- DATA: QUIZ ---
   const quizData = [
-    { level: "A1", q: "Оберіть правильний порядок слів: «I morgen ___ på norskkurs.»", options: ["jeg går", "går jeg", "jeg gå", "gå jeg"], correct: 1, exp: "Правило V2: коли речення починається з обставини часу (I morgen), дієслово (går) ставиться перед підметом (jeg)." },
-    { level: "A1", q: "Як правильно сказати «великий будинок» (означена форма, середній рід — et hus)?", options: ["den store huset", "det store hus", "det store huset", "de store husene"], correct: 2, exp: "Подвійна означеність для середнього роду: «det» + прикметник із -e + «huset»." },
-    { level: "A2", q: "Оберіть правильний варіант підрядного речення: «Hun sier at hun ___ komme i dag.»", options: ["kan ikke", "ikke kan", "ikke kunne", "kunne ikke"], correct: 1, exp: "У підрядному реченні (після «at») заперечення «ikke» завжди стоїть ПЕРЕД дієсловом." },
-    { level: "A2", q: "Який час дієслова потрібен: «Jeg ___ i Norge siden 2025.»", options: ["bodde", "bor", "har bodd", "skal bo"], correct: 2, exp: "Дія почалася в минулому (siden 2025) і триває досі → Presens Perfektum: «har bodd»." },
-    { level: "A2", q: "Вставте правильний прийменник: «Jeg er veldig interessert ___ teknologi.»", options: ["på", "i", "for", "med"], correct: 1, exp: "Стійкий вираз: «å være interessert i noe»." },
-    { level: "B1", q: "Оберіть правильний сполучник: «Vi dro på fjelltur ___ det regnet litt.»", options: ["fordi", "selv om", "derfor", "slik at"], correct: 1, exp: "«Selv om» означає «хоча / попри те що» (підрядне допусту)." },
-    { level: "B1", q: "Перетворіть у непряму мову: «Hvor bor du?» → Hun spurte hvor ___.", options: ["bor jeg", "jeg bor", "jeg bodde", "bodde jeg"], correct: 2, exp: "У непрямому питанні прямий порядок слів (підмет перед дієсловом) та минулий час: «hvor jeg bodde»." }
-  ];
+  {
+    "level": "A1",
+    "q": "1. Оберіть правильний порядок слів: «I morgen ___ på norskkurs.»",
+    "options": [
+      "jeg går",
+      "går jeg",
+      "jeg gå",
+      "gå jeg"
+    ],
+    "correct": 1,
+    "exp": "Правило V2: коли речення починається з обставини часу (I morgen), дієслово (går) завжди ставиться на 2-ге місце перед підметом (jeg)."
+  },
+  {
+    "level": "A1",
+    "q": "2. Як правильно сказати «великий будинок» (означена форма, середній рід — et hus)?",
+    "options": [
+      "den store huset",
+      "det store hus",
+      "det store huset",
+      "de store husene"
+    ],
+    "correct": 2,
+    "exp": "Подвійна означеність для середнього роду: «det» + прикметник із закінченням -e + «huset»."
+  },
+  {
+    "level": "A1",
+    "q": "3. Оберіть правильний артикль: «Jeg leser ___ interessant bok.» (жіночий/чоловічий рід)",
+    "options": [
+      "et",
+      "en",
+      "ei",
+      "en / ei"
+    ],
+    "correct": 3,
+    "exp": "Слово «bok» (книга) у букмолі може бути як жіночого (ei bok), так і чоловічого роду (en bok)."
+  },
+  {
+    "level": "A1",
+    "q": "4. Як утворити означену форму однини від слова «en bil» (машина)?",
+    "options": [
+      "bilet",
+      "bila",
+      "bilen",
+      "bilene"
+    ],
+    "correct": 2,
+    "exp": "Іменники чоловічого роду (en) в означеній однині отримують закінчення -en → bilen."
+  },
+  {
+    "level": "A1",
+    "q": "5. Оберіть правильну форму дієслова після модального: «Jeg må ___ hjem nå.»",
+    "options": [
+      "går",
+      "å gå",
+      "gå",
+      "gikk"
+    ],
+    "correct": 2,
+    "exp": "Після модальних дієслів (kan, vil, skal, må, bør) завжди вживається інфінітив БЕЗ частки «å»."
+  },
+  {
+    "level": "A1",
+    "q": "6. Де ставиться «ikke» у простому головному реченні: «Jeg ___ i Oslo.»",
+    "options": [
+      "ikke bor",
+      "bor ikke",
+      "ikke bo",
+      "bo ikke"
+    ],
+    "correct": 1,
+    "exp": "У головному розповідному реченні заперечення «ikke» стоїть одразу ПІСЛЯ дієслова: «Jeg bor ikke»."
+  },
+  {
+    "level": "A1",
+    "q": "7. Оберіть правильний займенник-додаток: «Kan du hjelpe ___ med dette?»",
+    "options": [
+      "jeg",
+      "min",
+      "meg",
+      "mitt"
+    ],
+    "correct": 2,
+    "exp": "У ролі додатка (мені/мене) особовий займенник «jeg» змінюється на «meg»."
+  },
+  {
+    "level": "A1",
+    "q": "8. Як правильно сказати «моя машина» (присвійний займенник після іменника)?",
+    "options": [
+      "bil min",
+      "bilen min",
+      "min bilen",
+      "bilen mitt"
+    ],
+    "correct": 1,
+    "exp": "Коли присвійний займенник стоїть після іменника, іменник вживається в означеній формі: «bilen min»."
+  },
+  {
+    "level": "A1",
+    "q": "9. Оберіть правильну форму прикметника: «De har et ___ hus ved fjorden.»",
+    "options": [
+      "fin",
+      "fine",
+      "fint",
+      "finest"
+    ],
+    "correct": 2,
+    "exp": "З іменником середнього роду в однині (et hus) прикметник отримує закінчення -t → «et fint hus»."
+  },
+  {
+    "level": "A1",
+    "q": "10. Як утворити множину від «en dag» (означена форма — ці дні)?",
+    "options": [
+      "dager",
+      "dagene",
+      "daga",
+      "daget"
+    ],
+    "correct": 1,
+    "exp": "Означена множина більшості іменників чоловічого та жіночого роду закінчується на -ene → «dagene»."
+  },
+  {
+    "level": "A1",
+    "q": "11. Оберіть правильний порядок слів у питанні: «Hvorfor ___ til Norge?»",
+    "options": [
+      "dere flyttet",
+      "flyttet dere",
+      "dere flytter ikke",
+      "flytte dere"
+    ],
+    "correct": 1,
+    "exp": "У спеціальному питанні з питальним словом (Hvorfor) дієслово стоїть на 2-му місці перед підметом: «Hvorfor flyttet dere...»."
+  },
+  {
+    "level": "A1",
+    "q": "12. Оберіть правильну форму наказового способу (Imperativ) від «å komme»:",
+    "options": [
+      "Kommer!",
+      "Kom!",
+      "Komme!",
+      "Kommet!"
+    ],
+    "correct": 1,
+    "exp": "Наказовий спосіб утворюється відкиданням кінцевого -e від інфінітива: å komme → Kom!"
+  },
+  {
+    "level": "A1",
+    "q": "13. Який сполучник означає «але»?",
+    "options": [
+      "og",
+      "eller",
+      "men",
+      "for"
+    ],
+    "correct": 2,
+    "exp": "«men» означає «але» (сурядний сполучник протиставлення)."
+  },
+  {
+    "level": "A1",
+    "q": "14. Як сказати «Він іде додому зараз» (рух у напрямку)?",
+    "options": [
+      "Han går hjemme nå.",
+      "Han går hjem nå.",
+      "Han er hjem nå.",
+      "Han går til hjemme."
+    ],
+    "correct": 1,
+    "exp": "«hjem» означає рух додому (куди?), а «hjemme» — перебування вдома (де?)."
+  },
+  {
+    "level": "A1",
+    "q": "15. Оберіть правильний прийменник для днів тижня: «Vi har norskkurs ___ mandag.»",
+    "options": [
+      "i",
+      "på",
+      "om",
+      "til"
+    ],
+    "correct": 1,
+    "exp": "Із днями тижня вживається прийменник «på»: på mandag, på fredag."
+  },
+  {
+    "level": "A1",
+    "q": "16. Як правильно сказати «У мене троє дітей» (множина від et barn)?",
+    "options": [
+      "tre barner",
+      "tre barn",
+      "tre barna",
+      "tre barns"
+    ],
+    "correct": 1,
+    "exp": "Слово «et barn» у неозначеній множині не змінюється: «ett barn — tre barn» (означена множина: barna)."
+  },
+  {
+    "level": "A1",
+    "q": "17. Оберіть правильну відповідь на загальне питання: «Snakker du norsk?»",
+    "options": [
+      "Ja, jeg gjør.",
+      "Ja, det gjør jeg.",
+      "Ja, jeg snakke.",
+      "Ja, snakker jeg."
+    ],
+    "correct": 1,
+    "exp": "У коротких відповідях на питання без питального слова норвежці використовують «å gjøre»: «Ja, det gjør jeg»."
+  },
+  {
+    "level": "A2",
+    "q": "18. Оберіть правильний варіант підрядного речення: «Hun sier at hun ___ komme i dag.»",
+    "options": [
+      "kan ikke",
+      "ikke kan",
+      "ikke kunne",
+      "kunne ikke"
+    ],
+    "correct": 1,
+    "exp": "У підрядному реченні (після «at») заперечення «ikke» завжди стоїть ПЕРЕД дієсловом."
+  },
+  {
+    "level": "A2",
+    "q": "19. Який час дієслова потрібен: «Jeg ___ i Norge siden 2025.»",
+    "options": [
+      "bodde",
+      "bor",
+      "har bodd",
+      "skal bo"
+    ],
+    "correct": 2,
+    "exp": "Дія почалася в минулому (siden 2025) і триває досі → Presens Perfektum: «har bodd»."
+  },
+  {
+    "level": "A2",
+    "q": "20. Вставте правильний прийменник: «Jeg er veldig interessert ___ teknologi.»",
+    "options": [
+      "på",
+      "i",
+      "for",
+      "med"
+    ],
+    "correct": 1,
+    "exp": "Стійкий вираз: «å være interessert i noe» (цікавитися чимось)."
+  },
+  {
+    "level": "A2",
+    "q": "21. Оберіть правильний зворотний присвійний займенник: «Han elsker kona ___.» (свою дружину)",
+    "options": [
+      "hans",
+      "hennes",
+      "si",
+      "sin"
+    ],
+    "correct": 2,
+    "exp": "«Kona» (жіночий рід) належить підмету 3-ї особи «han» → використовуємо «si» (kona si)."
+  },
+  {
+    "level": "A2",
+    "q": "22. Який минулий час (Preteritum) потрібен: «Vi ___ ny bil i august i fjor.»",
+    "options": [
+      "har kjøpt",
+      "kjøper",
+      "kjøpte",
+      "skal kjøpe"
+    ],
+    "correct": 2,
+    "exp": "Є конкретний завершений час у минулому («i august i fjor») → використовуємо Preteritum: «kjøpte»."
+  },
+  {
+    "level": "A2",
+    "q": "23. Оберіть правильний сполучник причини: «Jeg tar bussen ___ bilen står på verksted.»",
+    "options": [
+      "derfor",
+      "fordi",
+      "men",
+      "så"
+    ],
+    "correct": 1,
+    "exp": "«fordi» (тому що) вводить підрядне речення причини. Після «derfor» має бути інверсія (V2)."
+  },
+  {
+    "level": "A2",
+    "q": "24. Оберіть правильний порядок слів після «derfor»: «Det regner mye, derfor ___ paraply.»",
+    "options": [
+      "jeg tar",
+      "tar jeg",
+      "jeg ta",
+      "ikke tar jeg"
+    ],
+    "correct": 1,
+    "exp": "«Derfor» — прислівник-зв'язка на початку частини речення, тому одразу після нього йде дієслово (правило V2): «derfor tar jeg»."
+  },
+  {
+    "level": "A2",
+    "q": "25. Як правильно сказати «Вона з нетерпінням чекає на вихідні» (å glede seg)?",
+    "options": [
+      "Hun gleder henne til helga.",
+      "Hun gleder seg til helga.",
+      "Hun gleder sin til helga.",
+      "Hun seg gleder til helga."
+    ],
+    "correct": 1,
+    "exp": "Для 3-ї особи однини та множини зворотний займенник завжди «seg»."
+  },
+  {
+    "level": "A2",
+    "q": "26. Оберіть правильну форму прикметника у множині: «Vi kjøpte to ___ stoler på Gjenbruk.»",
+    "options": [
+      "billig",
+      "billigt",
+      "billige",
+      "billigere"
+    ],
+    "correct": 2,
+    "exp": "У множині (незалежно від роду) прикметник отримує закінчення -e → «billige stoler»."
+  },
+  {
+    "level": "A2",
+    "q": "27. Вставте правильний прийменник часу: «Kurset begynner ___ to uker.» (через два тижні)",
+    "options": [
+      "for",
+      "i",
+      "om",
+      "på"
+    ],
+    "correct": 2,
+    "exp": "Для позначення «через якийсь час у майбутньому» вживається прийменник «om» → «om to uker»."
+  },
+  {
+    "level": "A2",
+    "q": "28. Як сказати «два роки тому»?",
+    "options": [
+      "om to år",
+      "for to år siden",
+      "i to år",
+      "på to år"
+    ],
+    "correct": 1,
+    "exp": "Конструкція «for ... siden» означає «... тому» і завжди вживається з минулим часом (Preteritum)."
+  },
+  {
+    "level": "A2",
+    "q": "29. Оберіть правильний варіант: «Hvis du ___ tid i morgen, kan vi ta en kaffe.»",
+    "options": [
+      "har",
+      "hadde",
+      "skal ha",
+      "å ha"
+    ],
+    "correct": 0,
+    "exp": "У реальному умовному реченні з «hvis» (якщо) про майбутнє норвежці вживають теперішній час (Presens): «Hvis du har tid...»."
+  },
+  {
+    "level": "A2",
+    "q": "30. Яке слово означає «поки / у той час як» (одночасні дії)?",
+    "options": [
+      "siden",
+      "mens",
+      "hvis",
+      "enn"
+    ],
+    "correct": 1,
+    "exp": "«mens» означає «поки, у той час як» (наприклад: Jeg lager mat mens barna gjør lekser)."
+  },
+  {
+    "level": "A2",
+    "q": "31. Оберіть правильний порядок слів: «Når jeg ___ ferdig på jobb, henter jeg barna.»",
+    "options": [
+      "er",
+      "blir å være",
+      "være",
+      "var å"
+    ],
+    "correct": 0,
+    "exp": "Після часового сполучника «når» про регулярні або майбутні дії вживається Presens: «Når jeg er ferdig...»."
+  },
+  {
+    "level": "A2",
+    "q": "32. Як сказати «Цей будинок більший за той» (вищий ступінь від stor)?",
+    "options": [
+      "mer stor enn",
+      "større enn",
+      "størst enn",
+      "more stor som"
+    ],
+    "correct": 1,
+    "exp": "Неправильний прикметник «stor» має ступені порівняння: stor – større – størst. Для порівняння вживається «enn»."
+  },
+  {
+    "level": "A2",
+    "q": "33. Оберіть правильний прийменник: «Jeg søker ___ en stilling i kommunen.»",
+    "options": [
+      "til",
+      "på",
+      "om",
+      "av"
+    ],
+    "correct": 1,
+    "exp": "Стійке керування дієслова: «å søke på en stilling / en jobb» (подавати заявку на посаду/роботу)."
+  },
+  {
+    "level": "A2",
+    "q": "34. Оберіть правильний варіант: «Han fortalte at han ___ i bank i ti år før han flyttet.»",
+    "options": [
+      "jobber",
+      "har jobbet",
+      "hadde jobbet",
+      "skal jobbe"
+    ],
+    "correct": 2,
+    "exp": "Дія завершилася ще до іншої дії в минулому («før han flyttet») → Preteritum Perfektum: «hadde jobbet»."
+  },
+  {
+    "level": "A2",
+    "q": "35. Яке слово використовується для минулих одноразових подій замість «når»?",
+    "options": [
+      "hvis",
+      "da",
+      "mens",
+      "fordi"
+    ],
+    "correct": 1,
+    "exp": "«Da» вживається для одноразової події в минулому (Da jeg var barn...), а «når» — для теперішнього, майбутнього та повторюваних дій."
+  },
+  {
+    "level": "B1",
+    "q": "36. Оберіть правильний сполучник допусту: «Vi dro på fjelltur ___ det regnet litt.»",
+    "options": [
+      "fordi",
+      "selv om",
+      "derfor",
+      "slik at"
+    ],
+    "correct": 1,
+    "exp": "«Selv om» означає «хоча / попри те що» і вводить підрядне речення допусту."
+  },
+  {
+    "level": "B1",
+    "q": "37. Перетворіть у непряму мову: «Hvor bor du?» → Hun spurte hvor ___.",
+    "options": [
+      "bor jeg",
+      "jeg bor",
+      "jeg bodde",
+      "bodde jeg"
+    ],
+    "correct": 2,
+    "exp": "У непрямому питанні діє прямий порядок слів (підмет перед дієсловом) та узгодження часів: «hvor jeg bodde»."
+  },
+  {
+    "level": "B1",
+    "q": "38. Оберіть правильний сполучник у непрямому загальному питанні: «Han lurte på ___ jeg hadde erfaring med økonomi.»",
+    "options": [
+      "hvis",
+      "om",
+      "at",
+      "som"
+    ],
+    "correct": 1,
+    "exp": "У непрямому питанні без питального слова («чи») у норвезькій обов'язково вживається «om» (не «hvis»!)."
+  },
+  {
+    "level": "B1",
+    "q": "39. Оберіть правильну пасивну форму з модальним дієсловом: «Søknaden må ___ inn før fristen.»",
+    "options": [
+      "sende",
+      "sender",
+      "sendes",
+      "sendte"
+    ],
+    "correct": 2,
+    "exp": "Після модальних дієслів (må, kan, skal, bør) часто використовується s-пасив: «må sendes inn»."
+  },
+  {
+    "level": "B1",
+    "q": "40. Який сполучник означає «щоб / для того щоб» (мета/результат)?",
+    "options": [
+      "selv om",
+      "slik at",
+      "til tross for",
+      "enten"
+    ],
+    "correct": 1,
+    "exp": "«slik at» (або «for at») вводить підрядне речення мети або наслідку: «...slik at alle forstår»."
+  },
+  {
+    "level": "B1",
+    "q": "41. Оберіть правильний парний сполучник: «Du kan velge ___ bussen eller toget.»",
+    "options": [
+      "både",
+      "enten",
+      "verken",
+      "hverken"
+    ],
+    "correct": 1,
+    "exp": "Парний сполучник вибору «або ... або» — «enten ... eller»."
+  },
+  {
+    "level": "B1",
+    "q": "42. Оберіть правильний парний сполучник заперечення: «Han snakker ___ tysk eller fransk.»",
+    "options": [
+      "enten",
+      "både",
+      "verken",
+      "ikke"
+    ],
+    "correct": 2,
+    "exp": "Парний сполучник подвійного заперечення «ні ... ні» — «verken ... eller»."
+  },
+  {
+    "level": "B1",
+    "q": "43. Оберіть правильний порядок слів із «jo ... desto»: «Jo mer du øver, desto ___ blir du i norsk.»",
+    "options": [
+      "god",
+      "bedre",
+      "best",
+      "mer god"
+    ],
+    "correct": 1,
+    "exp": "Конструкція «jo + вищий ступінь, desto + вищий ступінь» (чим більше..., тим краще...): «desto bedre blir du»."
+  },
+  {
+    "level": "B1",
+    "q": "44. Вставте правильний сполучник умови (офіційний стиль): «___ det oppstår problemer, ta kontakt med oss.»",
+    "options": [
+      "Fordi",
+      "Dersom",
+      "Mens",
+      "Derfor"
+    ],
+    "correct": 1,
+    "exp": "«Dersom» — формальніший синонім «hvis» (якщо / у разі якщо), дуже поширений у листах від комуни, NAV та на роботі."
+  },
+  {
+    "level": "B1",
+    "q": "45. Оберіть правильну форму відносного речення: «Bedriften ___ jeg søkte jobb hos, ligger i Stavanger.»",
+    "options": [
+      "hvem",
+      "hva",
+      "som",
+      "hvor"
+    ],
+    "correct": 2,
+    "exp": "Відносний сполучник «som» (який/яка/які) вживається як для людей, так і для предметів та організацій."
+  },
+  {
+    "level": "B1",
+    "q": "46. Оберіть правильний порядок слів у підрядному реченні з прислівником: «Det er viktig at man ___ følger reglene.»",
+    "options": [
+      "følger alltid",
+      "alltid følger",
+      "alltid følge",
+      "følge alltid"
+    ],
+    "correct": 1,
+    "exp": "У підрядному реченні прислівники частоти (alltid, ofte, aldri, ikke) ставляться ПЕРЕД дієсловом: «at man alltid følger»."
+  },
+  {
+    "level": "B1",
+    "q": "47. Як правильно сказати «Незважаючи на погану погоду, ми пішли на прогулянку»?",
+    "options": [
+      "Selv om dårlig vær, gikk vi på tur.",
+      "Til tross for dårlig vær gikk vi på tur.",
+      "Fordi dårlig vær gikk vi på tur.",
+      "Derfor dårlig vær gikk vi på tur."
+    ],
+    "correct": 1,
+    "exp": "«Til tross for» вживається перед іменником (dårlig vær), тоді як «selv om» вимагає цілого підрядного речення з підметом і присудком."
+  },
+  {
+    "level": "B1",
+    "q": "48. Оберіть правильний сполучник: «Jeg skal gi beskjed ___ jeg får svar fra arbeidsgiveren.»",
+    "options": [
+      "så snart",
+      "selv om",
+      "verken",
+      "enn"
+    ],
+    "correct": 0,
+    "exp": "«så snart» означає «щойно / як тільки» (сполучник часу)."
+  },
+  {
+    "level": "B1",
+    "q": "49. Яка форма пасиву вказує на конкретну дію в минулому: «Huset ___ bygget i 1998.»",
+    "options": [
+      "ble",
+      "blir",
+      "har",
+      "var å"
+    ],
+    "correct": 0,
+    "exp": "Для конкретної завершеної дії в минулому в пасиві використовується «ble + perfektum partisipp» → «ble bygget»."
+  },
+  {
+    "level": "B1",
+    "q": "50. Оберіть правильний варіант: «Han jobbet overtid ___ han skulle bli ferdig før helga.»",
+    "options": [
+      "for at",
+      "fordi at",
+      "derfor at",
+      "slik om"
+    ],
+    "correct": 0,
+    "exp": "«for at» (щоб) вводить підрядне речення мети (зазвичай у поєднанні з модальним дієсловом skulle/kunne)."
+  }
+];
 
   // --- DATA: 26 GRAMMAR RULES ---
   const grammarRules = [
@@ -496,6 +936,510 @@
     { id: 26, level: "B1", title: "26. Непряма мова та непряме питання (om / spørreord)", desc: "У непрямому питанні замість «чи» використовується «om», а порядок слів стає прямим (підмет перед дієсловом).", exNo: "Han spurte om jeg hadde erfaring med økonomi.", exUk: "Він запитав, чи маю я досвід в економіці." }
   ];
 
+  // --- DATA: 50 CONJUNCTIONS ---
+  const conjunctionsData = [
+  {
+    "id": 1,
+    "word": "og",
+    "type": "Konjunksjon",
+    "level": "A1",
+    "trans": "і, та, й",
+    "rule": "З'єднує однорідні члени речення або два рівноправні головні речення. Порядок слів не змінюється.",
+    "exNo": "Jeg studerer norsk og søker jobb i Ryfylke.",
+    "exUk": "Я вивчаю норвезьку мову і шукаю роботу в Рюфюльке."
+  },
+  {
+    "id": 2,
+    "word": "men",
+    "type": "Konjunksjon",
+    "level": "A1",
+    "trans": "але, проте",
+    "rule": "Виражає протиставлення між двома головними реченнями. Перед «men» зазвичай ставиться кома.",
+    "exNo": "Det regner ute, men vi går på tur likevel.",
+    "exUk": "Надворі дощить, але ми все одно йдемо на прогулянку."
+  },
+  {
+    "id": 3,
+    "word": "eller",
+    "type": "Konjunksjon",
+    "level": "A1",
+    "trans": "або, чи",
+    "rule": "Виражає вибір або альтернативу.",
+    "exNo": "Vil du ha kaffe eller te til frokost?",
+    "exUk": "Ти хочеш каву чи чай на сніданок?"
+  },
+  {
+    "id": 4,
+    "word": "for",
+    "type": "Konjunksjon",
+    "level": "A1",
+    "trans": "бо, оскільки, адже",
+    "rule": "Пояснює причину в головному реченні (на відміну від «fordi», після «for» зберігається прямий порядок слів: Підмет + Дієслово + ikke).",
+    "exNo": "Jeg tar med jakke, for det blåser kaldt fra fjorden.",
+    "exUk": "Я беру куртку, бо з фіорду дме холодний вітер."
+  },
+  {
+    "id": 5,
+    "word": "så",
+    "type": "Konjunksjon",
+    "level": "A1",
+    "trans": "тому, отже, так що",
+    "rule": "Вказує на наслідок дії у головному реченні.",
+    "exNo": "Bilen er på verksted, så jeg tar bussen i dag.",
+    "exUk": "Машина на сервісі, тому сьогодні я їду автобусом."
+  },
+  {
+    "id": 6,
+    "word": "både ... og",
+    "type": "Konjunksjon",
+    "level": "A1",
+    "trans": "як ... так і / і ... і",
+    "rule": "Парний сполучник, що об'єднує два елементи.",
+    "exNo": "Jeg snakker både ukrainsk, russisk og litt norsk.",
+    "exUk": "Я розмовляю як українською, російською, так і трохи норвезькою."
+  },
+  {
+    "id": 7,
+    "word": "enten ... eller",
+    "type": "Konjunksjon",
+    "level": "A2",
+    "trans": "або ... або",
+    "rule": "Парний сполучник суворого вибору між двома варіантами.",
+    "exNo": "Vi kan enten dra på lørdag eller på søndag.",
+    "exUk": "Ми можемо поїхати або в суботу, або в неділю."
+  },
+  {
+    "id": 8,
+    "word": "verken ... eller",
+    "type": "Konjunksjon",
+    "level": "B1",
+    "trans": "ні ... ні",
+    "rule": "Парний сполучник подвійного заперечення (не потребує додаткового «ikke»).",
+    "exNo": "Han drikker verken kaffe eller energidrikker.",
+    "exUk": "Він не п'є ні кави, ні енергетичних напоїв."
+  },
+  {
+    "id": 9,
+    "word": "at",
+    "type": "Subjunksjon",
+    "level": "A1",
+    "trans": "що",
+    "rule": "Вводить підрядне з'ясувальне речення. Якщо підрядне стоїть на початку всього речення — у головному буде інверсія (V2).",
+    "exNo": "Jeg vet at det ikke er lett å lære et nytt språk.",
+    "exUk": "Я знаю, що вивчити нову мову нелегко. («ikke» перед «er»!)."
+  },
+  {
+    "id": 10,
+    "word": "fordi",
+    "type": "Subjunksjon",
+    "level": "A1",
+    "trans": "тому що, оскільки",
+    "rule": "Вводить підрядне речення причини. У підрядній частині «ikke» ставиться перед дієсловом.",
+    "exNo": "Vi flyttet hit fordi vi liker naturen og roen.",
+    "exUk": "Ми переїхали сюди, тому що нам подобаються природа та спокій."
+  },
+  {
+    "id": 11,
+    "word": "hvis",
+    "type": "Subjunksjon",
+    "level": "A1",
+    "trans": "якщо",
+    "rule": "Вводить умовне підрядне речення. Для реальної умови в майбутньому вживається теперішній час (Presens).",
+    "exNo": "Hvis det ikke regner i ettermiddag, går vi på fjelltur.",
+    "exUk": "Якщо по обіді не буде дощу, ми підемо в похід у гори."
+  },
+  {
+    "id": 12,
+    "word": "når",
+    "type": "Subjunksjon",
+    "level": "A1",
+    "trans": "коли",
+    "rule": "Вживається для теперішнього часу, майбутнього часу та повторюваних дій у минулому.",
+    "exNo": "Når jeg kommer hjem fra kurset, lager vi middag.",
+    "exUk": "Коли я приходжу додому з курсів, ми готуємо вечерю."
+  },
+  {
+    "id": 13,
+    "word": "da",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "коли (одноразово в минулому)",
+    "rule": "Вживається ТІЛЬКИ для одноразової події або періоду в минулому.",
+    "exNo": "Da vi bodde i Ulsteinvik, fisket jeg ofte fra brygga.",
+    "exUk": "Коли ми жили в Ульстейнвіку, я часто рибалив із пірса."
+  },
+  {
+    "id": 14,
+    "word": "mens",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "поки, у той час як",
+    "rule": "Позначає дві дії, що відбуваються одночасно.",
+    "exNo": "Jeg hører på norsk radio mens jeg kjører bil.",
+    "exUk": "Я слухаю норвезьке радіо, поки їду за кермом."
+  },
+  {
+    "id": 15,
+    "word": "før",
+    "type": "Subjunksjon",
+    "level": "A1",
+    "trans": "перш ніж, до того як",
+    "rule": "Вказує, що дія головного речення відбувається раніше за дію підрядного.",
+    "exNo": "Husk å sjekke oljen før du kjører langt.",
+    "exUk": "Не забудь перевірити оливу, перш ніж їхати далеко."
+  },
+  {
+    "id": 16,
+    "word": "etter at",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "після того як",
+    "rule": "Вказує на послідовність подій у часі.",
+    "exNo": "Etter at barna hadde lagt seg, øvde jeg på grammatikk.",
+    "exUk": "Після того як діти лягли спати, я тренував граматику."
+  },
+  {
+    "id": 17,
+    "word": "siden",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "оскільки / з того часу як",
+    "rule": "Має два значення: причина («оскільки») або початок періоду в часі («відтоді як»).",
+    "exNo": "Siden du har erfaring fra økonomi, bør du søke denne stillingen.",
+    "exUk": "Оскільки ти маєш досвід в економіці, тобі варто податися на цю посаду."
+  },
+  {
+    "id": 18,
+    "word": "om",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "чи (у непрямому питанні) / якщо",
+    "rule": "Обов'язково використовується у непрямих питаннях без питального слова (замість «чи»).",
+    "exNo": "Arbeidsgiveren spurte om jeg kunne starte neste måned.",
+    "exUk": "Роботодавець запитав, чи можу я розпочати наступного місяця."
+  },
+  {
+    "id": 19,
+    "word": "som",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "який, яка, яке, які / як",
+    "rule": "Відносний сполучник, що приєднує означення до іменника.",
+    "exNo": "Dette er lampen som jeg designet og printet i går.",
+    "exUk": "Це лампа, яку я спроєктував і надрукував учора."
+  },
+  {
+    "id": 20,
+    "word": "selv om",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "хоча, попри те що",
+    "rule": "Вводить підрядне речення допусту (дія відбувається всупереч обставинам).",
+    "exNo": "Jeg forstår det meste selv om folk snakker dialekt.",
+    "exUk": "Я розумію більшість, хоча люди говорять діалектом."
+  },
+  {
+    "id": 21,
+    "word": "slik at",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "так щоб, щоб, унаслідок чого",
+    "rule": "Вказує на мету або бажаний результат дії.",
+    "exNo": "Jeg skriver ned nye ord slik at jeg husker dem bedre.",
+    "exUk": "Я записую нові слова, щоб краще їх запам'ятати."
+  },
+  {
+    "id": 22,
+    "word": "for at",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "для того щоб",
+    "rule": "Вказує на чітку мету (часто використовується з модальними дієсловами skal/skulle, kan/kunne).",
+    "exNo": "Vi sparer penger for at vi skal kunne kjøpe bolig senere.",
+    "exUk": "Ми заощаджуємо гроші для того, щоб мати змогу купити житло пізніше."
+  },
+  {
+    "id": 23,
+    "word": "dersom",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "якщо, у разі якщо",
+    "rule": "Формальніший аналог «hvis», типовий для офіційних листів, договорів та ділової переписки.",
+    "exNo": "Dersom du ikke kan møte til timen, må du gi beskjed 24 timer før.",
+    "exUk": "У разі якщо ви не можете прийти на прийом, ви повинні попередити за 24 години."
+  },
+  {
+    "id": 24,
+    "word": "så lenge",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "доки, поки, за умови що",
+    "rule": "Виражає часову тривалість або умову.",
+    "exNo": "Alt går bra så lenge vi kommuniserer åpent.",
+    "exUk": "Усе йде добре, доки ми відкрито спілкуємося."
+  },
+  {
+    "id": 25,
+    "word": "så snart",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "щойно, як тільки",
+    "rule": "Вказує на негайну дію одразу після іншої події.",
+    "exNo": "Jeg ringer deg så snart jeg er ferdig hos legen.",
+    "exUk": "Я зателефоную тобі, щойно звільнюся від лікаря."
+  },
+  {
+    "id": 26,
+    "word": "til / inntil",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "доки не, аж поки",
+    "rule": "Позначає межу дії в часі.",
+    "exNo": "Vi venter her til bussen kommer.",
+    "exUk": "Ми чекаємо тут, доки не приїде автобус."
+  },
+  {
+    "id": 27,
+    "word": "uten at",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "без того щоб, не (зробивши щось)",
+    "rule": "Вказує на відсутність супутньої дії (коли підмети різні або в підрядному реченні).",
+    "exNo": "Han gikk ut uten at noen la merke til det.",
+    "exUk": "Він вийшов так, що ніхто цього не помітив."
+  },
+  {
+    "id": 28,
+    "word": "i tilfelle",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "на випадок якщо",
+    "rule": "Виражає підготовку до можливої ситуації.",
+    "exNo": "Ta med ekstra klær i tilfelle været skifter på fjellet.",
+    "exUk": "Візьми додатковий одяг на випадок, якщо погода в горах зміниться."
+  },
+  {
+    "id": 29,
+    "word": "med mindre",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "якщо тільки не, хіба що",
+    "rule": "Виражає виняток з умови.",
+    "exNo": "Vi drar på lørdag, med mindre det blir storm.",
+    "exUk": "Ми їдемо в суботу, якщо тільки не буде шторму."
+  },
+  {
+    "id": 30,
+    "word": "ettersom",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "оскільки, у міру того як",
+    "rule": "Книжний/офіційний синонім «fordi» та «siden».",
+    "exNo": "Ettersom fristen går ut i morgen, må vi sende søknaden i dag.",
+    "exUk": "Оскільки термін спливає завтра, ми мусимо надіслати заявку сьогодні."
+  },
+  {
+    "id": 31,
+    "word": "fordi om",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "навіть якщо / попри те що",
+    "rule": "Розмовний варіант у Західній Норвегії для вираження допусту (як «selv om»).",
+    "exNo": "Han gikk på jobb fordi om han var litt forkjølet.",
+    "exUk": "Він пішов на роботу, попри те що був трохи застуджений."
+  },
+  {
+    "id": 32,
+    "word": "enn",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "ніж (при порівнянні)",
+    "rule": "Використовується після вищого ступеня прикметників і прислівників.",
+    "exNo": "Det er varmere ved fjorden enn oppe på fjellet.",
+    "exUk": "Біля фіорду тепліше, ніж нагорі в горах."
+  },
+  {
+    "id": 33,
+    "word": "som om",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "ніби, наче",
+    "rule": "Вводить уявне порівняння.",
+    "exNo": "Det føles som om vi allerede har bodd her i mange år.",
+    "exUk": "Відчувається так, ніби ми живемо тут уже багато років."
+  },
+  {
+    "id": 34,
+    "word": "jo ... desto",
+    "type": "Subjunksjon",
+    "level": "B1",
+    "trans": "чим ... тим",
+    "rule": "Парна конструкція пропорційної залежності. Після «desto» + прикметник іде дієслово (V2).",
+    "exNo": "Jo mer jeg leser på norsk, desto lettere blir det å snakke.",
+    "exUk": "Чим більше я читаю норвезькою, тим легше стає говорити."
+  },
+  {
+    "id": 35,
+    "word": "hver gang",
+    "type": "Subjunksjon",
+    "level": "A2",
+    "trans": "щоразу коли",
+    "rule": "Вказує на регулярну повторюваність події.",
+    "exNo": "Hver gang jeg tar ferga, nyter jeg den friske sjølufta.",
+    "exUk": "Щоразу, коли я пливу поромом, я насолоджуюся свіжим морським повітрям."
+  },
+  {
+    "id": 36,
+    "word": "derfor",
+    "type": "Konjunksjonal",
+    "level": "A2",
+    "trans": "тому, через це",
+    "rule": "Прислівник-зв'язка! Якщо стоїть на початку речення, одразу після нього ставиться дієслово (правило V2).",
+    "exNo": "Jeg hadde feber i går, derfor ble jeg hjemme.",
+    "exUk": "У мене вчора була температура, тому я залишився вдома. (Не «derfor jeg ble»!)."
+  },
+  {
+    "id": 37,
+    "word": "likevel",
+    "type": "Konjunksjonal",
+    "level": "A2",
+    "trans": "все одно, проте, однак",
+    "rule": "Виражає дію всупереч очікуванням. На початку речення викликає інверсію (V2).",
+    "exNo": "Det var kaldt, likevel badet barna i fjorden.",
+    "exUk": "Було холодно, проте діти купалися у фіорді."
+  },
+  {
+    "id": 38,
+    "word": "dessuten",
+    "type": "Konjunksjonal",
+    "level": "B1",
+    "trans": "крім того, до того ж",
+    "rule": "Додає новий аргумент. Вимагає дієслова на 2-му місці (V2).",
+    "exNo": "Jobben er interessant, og dessuten ligger den nær hjemmet.",
+    "exUk": "Робота цікава, і до того ж вона розташована близько до дому."
+  },
+  {
+    "id": 39,
+    "word": "i tillegg",
+    "type": "Konjunksjonal",
+    "level": "A2",
+    "trans": "додатково, окрім цього",
+    "rule": "Додає важливу інформацію. На початку речення вимагає інверсії (V2).",
+    "exNo": "I tillegg har jeg erfaring med kundeservice og digitalisering.",
+    "exUk": "Окрім цього, я маю досвід обслуговування клієнтів та цифровізації."
+  },
+  {
+    "id": 40,
+    "word": "deretter",
+    "type": "Konjunksjonal",
+    "level": "A2",
+    "trans": "потім, після цього, далі",
+    "rule": "Вказує на наступний крок у послідовності дій (правило V2).",
+    "exNo": "Først fyller du ut skjemaet, deretter laster du opp vedleggene.",
+    "exUk": "Спершу ви заповнюєте форму, потім завантажуєте додатки."
+  },
+  {
+    "id": 41,
+    "word": "samtidig",
+    "type": "Konjunksjonal",
+    "level": "A2",
+    "trans": "водночас, одночасно",
+    "rule": "Поєднує два паралельні факти або дії (правило V2).",
+    "exNo": "Det er krevende, samtidig lærer jeg utrolig mye nytt.",
+    "exUk": "Це непросто, водночас я вчу надзвичайно багато нового."
+  },
+  {
+    "id": 42,
+    "word": "imidlertid",
+    "type": "Konjunksjonal",
+    "level": "B1",
+    "trans": "однак, тим часом, проте",
+    "rule": "Формальніший варіант «men / likevel», часто ставиться після дієслова або на початку речення з V2.",
+    "exNo": "Vi søkte på stillingen; det var imidlertid mange søkere.",
+    "exUk": "Ми подалися на посаду; однак було багато кандидатів."
+  },
+  {
+    "id": 43,
+    "word": "altså",
+    "type": "Konjunksjonal",
+    "level": "A2",
+    "trans": "отже, тобто, таким чином",
+    "rule": "Підсумовує сказане або уточнює висновок (правило V2).",
+    "exNo": "Bussen går om fem minutter, altså må vi skynde oss nå.",
+    "exUk": "Автобус відправляється за п'ять хвилин, отже нам треба поквапитися зараз."
+  },
+  {
+    "id": 44,
+    "word": "ellers",
+    "type": "Konjunksjonal",
+    "level": "A2",
+    "trans": "інакше, в іншому разі / а так",
+    "rule": "Вказує на наслідок невиконання умови (правило V2).",
+    "exNo": "Du må sende meldekort i tide, ellers blir utbetalingen forsinket.",
+    "exUk": "Потрібно вчасно надсилати картку звітності, інакше виплата затримається."
+  },
+  {
+    "id": 45,
+    "word": "nemlig",
+    "type": "Konjunksjonal",
+    "level": "B1",
+    "trans": "адже, річ у тім що, саме",
+    "rule": "Вставляється в середину речення (після дієслова) для пояснення причини.",
+    "exNo": "Jeg kan ikke komme i morgen, jeg skal nemlig på jobbintervju.",
+    "exUk": "Я не зможу прийти завтра, адже я йду на співбесіду."
+  },
+  {
+    "id": 46,
+    "word": "forresten",
+    "type": "Konjunksjonal",
+    "level": "A2",
+    "trans": "до речі",
+    "rule": "Вводить нову думку або пригадану деталь у розмові (правило V2).",
+    "exNo": "Forresten har jeg lagt ut de nye lampene i katalogen i dag.",
+    "exUk": "До речі, я виклав нові лампи в каталог сьогодні."
+  },
+  {
+    "id": 47,
+    "word": "tvert imot",
+    "type": "Konjunksjonal",
+    "level": "B1",
+    "trans": "навпаки",
+    "rule": "Виражає повну протилежність попередньому твердженню (правило V2).",
+    "exNo": "Det var ikke vanskelig; tvert imot gikk det veldig greit.",
+    "exUk": "Це не було складно; навпаки, усе пройшло дуже гладко."
+  },
+  {
+    "id": 48,
+    "word": "til slutt",
+    "type": "Konjunksjonal",
+    "level": "A1",
+    "trans": "зрештою, наприкінці",
+    "rule": "Завершує перелік подій або розповідь (правило V2).",
+    "exNo": "Til slutt fant vi den perfekte løsningen for hele familien.",
+    "exUk": "Зрештою ми знайшли ідеальне рішення для всієї родини."
+  },
+  {
+    "id": 49,
+    "word": "for eksempel",
+    "type": "Konjunksjonal",
+    "level": "A1",
+    "trans": "наприклад",
+    "rule": "Наводить конкретний приклад. На початку речення вимагає дієслова на 2-му місці (V2).",
+    "exNo": "For eksempel kan vi møtes på biblioteket i morgen ettermiddag.",
+    "exUk": "Наприклад, ми можемо зустрітися в бібліотеці завтра по обіді."
+  },
+  {
+    "id": 50,
+    "word": "derimot",
+    "type": "Konjunksjonal",
+    "level": "B1",
+    "trans": "натомість, на противагу цьому",
+    "rule": "Протиставляє один факт іншому (правило V2).",
+    "exNo": "Lørdag blir det regn; søndag derimot blir det strålende sol.",
+    "exUk": "У суботу буде дощ; у неділю натомість буде яскраве сонце."
+  }
+];
+
   // --- DATA: 10 COACH SCENARIOS (RICH VERSION) ---
   const coachScenarios = [{"id": "interview", "title": "1. Співбесіда на роботу", "goal": "Впевнена презентація досвіду, мотивації, адаптації в Норвегії та запитання роботодавцю.", "phrases": [{"no": "Takk for at jeg fikk muligheten til å komme på intervju i dag.", "uk": "Дякую, що дали мені можливість прийти сьогодні на співбесіду."}, {"no": "Jeg har ti års ledererfaring innen økonomi, risikoanalyse og kundedialog.", "uk": "Я маю десятирічний керівний досвід у сфері економіки, аналізу ризиків та діалогу з клієнтами."}, {"no": "Jeg er vant til å jobbe strukturert og holde hodet kaldt i krevende situasjoner.", "uk": "Я звик працювати структуровано та зберігати холодний розум у складних ситуаціях."}, {"no": "Norsken min utvikler seg raskt fordi jeg øver hver dag og deltar aktivt i lokalsamfunnet.", "uk": "Моя норвезька швидко розвивається, бо я практикую щодня і беру активну участь у житті громади."}, {"no": "Jeg setter stor pris på et arbeidsmiljø der man spiller hverandre gode.", "uk": "Я дуже ціную робоче середовище, де колеги підтримують і підсилюють одне одного."}, {"no": "Jeg er fleksibel og kan sette meg raskt inn i nye digitale systemer.", "uk": "Я гнучкий і можу швидко розібратися в нових цифрових системах."}, {"no": "Målet mitt er å bli værende i regionen på lang sikt og bidra med min kompetanse.", "uk": "Моя мета — залишитися в регіоні надовго і зробити внесок своїми компетенціями."}, {"no": "Hvordan vil dere beskrive arbeidsmiljøet og kulturen på avdelingen?", "uk": "Як би ви описали робочу атмосферу та культуру у відділі?"}, {"no": "Hvilke oppgaver er viktigst å komme raskt i gang med de første tre månedene?", "uk": "Які завдання найважливіше швидко опанувати в перші три місяці?"}, {"no": "Når kan jeg forvente å høre fra dere angående veien videre?", "uk": "Коли я можу очікувати зворотний зв'язок від вас щодо подальших кроків?"}], "myQuestions": [{"no": "Hvordan ser en typisk arbeidsuke ut i denne stillingen?", "uk": "Як виглядає типовий робочий тиждень на цій посаді?"}, {"no": "Hvilke digitale verktøy og fagsystemer bruker dere til daglig?", "uk": "Які цифрові інструменти та робочі системи ви використовуєте щодня?"}, {"no": "Hvordan foregår opplæringen den første tiden for en nyansatt?", "uk": "Як відбувається навчання в перший час для нового працівника?"}, {"no": "Er det mulighet for kurs eller videreutdanning innen fagområdet?", "uk": "Чи є можливість проходити курси або підвищувати кваліфікацію у цій сфері?"}, {"no": "Hva er de største utfordringene avdelingen står overfor det neste året?", "uk": "Які найбільші виклики стоять перед відділом наступного року?"}, {"no": "Hvor mange personer jobber i teamet jeg eventuelt blir en del av?", "uk": "Скільки людей працює в команді, частиною якої я можу стати?"}], "theirQuestions": [{"qNo": "Kan du fortelle kort om deg selv og hvorfor du søkte på denne jobben?", "qUk": "Чи можете ви коротко розповісти про себе і чому подалися на цю роботу?", "aNo": "Jeg har mastergrad i økonomi og ti års erfaring med risikostyring og ledelse. Nå bor jeg i Ryfylke med familien min, og denne stillingen passer perfekt fordi jeg får brukt min analytiske bakgrunn i et meningsfylt arbeid.", "aUk": "Я маю ступінь магістра економіки та десять років досвіду в управлінні ризиками й керівництві. Зараз я живу в Рюфюльке з родиною, і ця посада ідеально підходить, бо я можу застосувати свій аналітичний досвід у змістовній роботі."}, {"qNo": "Hvordan går det med norsken din i en hektisk arbeidshverdag?", "qUk": "Як справи з вашою норвезькою в напруженому робочому ритмі?", "aNo": "Jeg forstår det meste i daglig tale og skriftlig kommunikasjon, og jeg er ikke redd for å spørre hvis noe er uklart. Jeg øver aktivt hver dag og tar sikte på B1/B2-prøven.", "aUk": "Я розумію більшість розмовної та письмової комунікації й не боюся перепитати, якщо щось незрозуміло. Я активно практикую щодня і готуюся до іспиту B1/B2."}, {"qNo": "Hva er dine største styrker, og hva kan du bli enda bedre på?", "qUk": "Які ваші найбільші сильні сторони, а в чому ви можете стати ще кращим?", "aNo": "Min styrke er at jeg ser helheten raskt, er nøyaktig og liker å forbedre rutiner. Det jeg jobber mest med nå, er å utvide det norske fagspråket mitt enda mer.", "aUk": "Моя сильна сторона — швидко бачити загальну картину, бути точним і покращувати робочі процеси. Над чим я зараз працюю найбільше — це ще більше розширювати фахову норвезьку лексику."}, {"qNo": "Hvordan håndterer du stress eller mange oppgaver samtidig?", "qUk": "Як ви справляєтеся зі стресом або великою кількістю завдань одночасно?", "aNo": "Jeg lager en tydelig oversikt, prioriterer det som haster mest og kommuniserer åpent med kolleger dersom vi må fordele oppgaver.", "aUk": "Я складаю чіткий план, розставляю пріоритети за терміновістю і відкрито комунікую з колегами, якщо потрібно перерозподілити завдання."}, {"qNo": "Hvilke erfaringer har du med kundekontakt og vanskelige samtaler?", "qUk": "Який у вас досвід спілкування з клієнтами та ведення складних розмов?", "aNo": "I bank jobbet jeg mye med restrukturering og rådgivning. Jeg lærte at ro, respekt og konkrete løsningsforslag nesten alltid skaper tillit.", "aUk": "У банку я багато працював із реструктуризацією та консультуванням. Я засвоїв, що спокій, повага та конкретні пропозиції рішень майже завжди створюють довіру."}, {"qNo": "Når kan du eventuelt tiltre i stillingen?", "qUk": "Коли ви зможете стати до роботи у разі позитивного рішення?", "aNo": "Jeg kan starte på kort varsel, allerede fra første dag i neste måned eller etter avtale.", "aUk": "Я можу розпочати в короткий термін, уже з першого числа наступного місяця або за домовленістю."}], "dialogues": [{"name": "Діалог 1: Знайомство та презентація досвіду", "lines": [{"who": "Інтерв'юер", "me": false, "no": "Velkommen inn! Fant du greit fram hit i dag?", "uk": "Ласкаво просимо! Чи легко ви знайшли дорогу сюди сьогодні?"}, {"who": "Ви", "me": true, "no": "Tusen takk! Ja, det gikk veldig fint. Jeg tok bussen hit og var ute i god tid.", "uk": "Дуже дякую! Так, усе пройшло чудово. Я приїхав автобусом і був тут завчасно."}, {"who": "Інтерв'юер", "me": false, "no": "Så bra. Vi har lest CV-en din med stor interesse. Kan du fortelle litt om bakgrunnen din?", "uk": "Дуже добре. Ми з великим інтересом прочитали ваше резюме. Чи можете трохи розповісти про свій досвід?"}, {"who": "Ви", "me": true, "no": "Gjerne. Jeg har en mastergrad i økonomi og har jobbet ti år som leder i en risikoavdeling i bank. I tillegg drev jeg og kona mi en liten servicebedrift sammen.", "uk": "Із задоволенням. Я маю ступінь магістра економіки й десять років працював керівником у відділі ризиків у банку. Крім того, ми з дружиною разом керували невеликим сервісним бізнесом."}, {"who": "Інтерв'юер", "me": false, "no": "Det er en spennende kombinasjon av analyse og praktisk drift. Hva motiverer deg mest med denne stillingen?", "uk": "Це цікаве поєднання аналітики та практичного управління. Що мотивує вас найбільше в цій посаді?"}, {"who": "Ви", "me": true, "no": "Jeg ønsker å bruke erfaringen min til å skape verdi her i lokalsamfunnet, samtidig som jeg lærer hvordan norske organisasjoner jobber i praksis.", "uk": "Я хочу використати свій досвід, щоб приносити користь тут у місцевій громаді, і водночас вивчати, як норвезькі організації працюють на практиці."}]}, {"name": "Діалог 2: Співбесіда на програму Trainee / стажування в комуні", "lines": [{"who": "Інтерв'юер", "me": false, "no": "Hvorfor søkte du på trainee-stillingen i kommunen vår?", "uk": "Чому ви подалися на посаду стажера (trainee) у нашій комуні?"}, {"who": "Ви", "me": true, "no": "Fordi jeg bor her med familien min og vil bidra aktivt til utviklingen i kommunen. En trainee-stilling gir en unik mulighet til å bli kjent med flere fagområder.", "uk": "Тому що я живу тут із родиною і хочу активно сприяти розвитку комуни. Посада trainee дає унікальну можливість познайомитися з кількома напрямами роботи."}, {"who": "Інтерв'юер", "me": false, "no": "I kommunal sektor er det mange lover, regler og ulike hensyn. Hvordan trives du med det?", "uk": "У муніципальному секторі багато законів, правил і різних інтересів. Як вам працюється в таких умовах?"}, {"who": "Ви", "me": true, "no": "Jeg er veldig vant til det fra banksektoren. Der måtte vi alltid følge strenge retningslinjer og samtidig finne gode, praktiske løsninger for folk.", "uk": "Я дуже звик до цього з банківського сектору. Там ми завжди мали дотримуватися суворих регламентів і водночас знаходити хороші практичні рішення для людей."}, {"who": "Інтерв'юер", "me": false, "no": "Hvordan ser du for deg at språket vil fungere i skriftlige rapporter?", "uk": "Як ви уявляєте роботу з мовою під час написання письмових звітів?"}, {"who": "Ви", "me": true, "no": "Jeg skriver allerede tekster på norsk hver uke, og jeg bruker gode verktøy for kvalitetssikring. Jeg lærer utrolig raskt når jeg jobber i et norskspråklig miljø.", "uk": "Я вже пишу тексти норвезькою щотижня і використовую якісні інструменти для перевірки. Я вчуся надзвичайно швидко, коли працюю в норвезькомовному середовищі."}]}, {"name": "Діалог 3: Практична кейс-ситуація та командна робота", "lines": [{"who": "Інтерв'юер", "me": false, "no": "Tenk deg at du får et prosjekt med kort frist og mangelfull informasjon. Hva gjør du først?", "uk": "Уявіть, що ви отримуєте проєкт із коротким дедлайном і неповною інформацією. Що ви зробите спершу?"}, {"who": "Ви", "me": true, "no": "Først kartlegger jeg hva vi allerede vet, og hva som mangler. Så tar jeg en rask prat med nøkkelpersoner for å avklare forventninger og prioriteringer.", "uk": "Спершу я визначаю, що ми вже знаємо, а чого бракує. Потім проводжу коротку розмову з ключовими людьми, щоб узгодити очікування та пріоритети."}, {"who": "Інтерв'юер", "me": false, "no": "Hva gjør du hvis en kollega er uenig i løsningen din?", "uk": "Що ви робите, якщо колега не згоден із вашим рішенням?"}, {"who": "Ви", "me": true, "no": "Jeg lytter til argumentene hans eller hennes med åpent sinn. Ofte blir resultatet enda bedre når man kombinerer ulike perspektiver.", "uk": "Я вислуховую його чи її аргументи з відкритим розумом. Часто результат стає ще кращим, коли поєднуються різні погляди."}, {"who": "Інтерв'юер", "me": false, "no": "Det er en veldig sunn tilnærming. Har du noen spørsmål til oss om teamet?", "uk": "Це дуже здоровий підхід. Чи маєте ви запитання до нас щодо команди?"}, {"who": "Ви", "me": true, "no": "Ja, hvordan samarbeider dere på tvers av avdelinger i hverdagen?", "uk": "Так, як ви співпрацюєте між різними відділами у повсякденній роботі?"}]}, {"name": "Діалог 4: Питання про умови, графік та зарплату", "lines": [{"who": "Інтерв'юер", "me": false, "no": "Hos oss har vi fleksitid med kjernetid fra klokka ni til tre. Hvordan passer det for deg?", "uk": "У нас гнучкий графік з обов'язковим часом присутності з дев'ятої до третьої. Як вам це підходить?"}, {"who": "Ви", "me": true, "no": "Det passer utmerket, spesielt siden jeg har tre barn og vi har gode rutiner for levering og henting.", "uk": "Це підходить чудово, особливо враховуючи, що у мене троє дітей і в нас налагоджений режим відведення та забирання зі школи й садка."}, {"who": "Інтерв'юер", "me": false, "no": "Har du gjort deg noen tanker om lønnsnivå?", "uk": "Чи думали ви про рівень заробітної плати?"}, {"who": "Ви", "me": true, "no": "Jeg forholder meg til tariffavtalen og lønnsnivået som er vanlig for denne typen stilling og min utdanning.", "uk": "Я орієнтуюся на тарифну угоду та рівень зарплати, який є стандартним для такого типу посади та моєї освіти."}, {"who": "Інтерв'юер", "me": false, "no": "Det høres ryddig ut. Vi følger offentlig regulativ basert på ansiennitet.", "uk": "Це звучить коректно. Ми дотримуємося державної тарифної сітки на основі стажу."}, {"who": "Ви", "me": true, "no": "Det er veldig greit og forutsigbart for meg.", "uk": "Це дуже зручно і передбачувано для мене."}]}, {"name": "Діалог 5: Завершення співбесіди та референції", "lines": [{"who": "Інтерв'юер", "me": false, "no": "Vi nærmer oss slutten. Har du referanser vi kan kontakte hvis du går videre?", "uk": "Ми наближаємося до завершення. Чи маєте ви рекомендації (референції), з якими ми можемо зв'язатися, якщо ви пройдете далі?"}, {"who": "Ви", "me": true, "no": "Ja, jeg har kontaktinformasjon til min norsklærer her i Norge og en tidligere leder som snakker engelsk.", "uk": "Так, у мене є контакти мого викладача норвезької тут у Норвегії та колишнього керівника, який розмовляє англійською."}, {"who": "Інтерв'юер", "me": false, "no": "Kjempefint, send dem gjerne på e-post i løpet av dagen.", "uk": "Чудово, надішліть їх, будь ласка, електронною поштою протягом дня."}, {"who": "Ви", "me": true, "no": "Det skal jeg gjøre med en gang jeg kommer hjem. Tusen takk for en veldig hyggelig samtale!", "uk": "Я зроблю це одразу, як повернуся додому. Дуже дякую за приємну розмову!"}, {"who": "Інтерв'юер", "me": false, "no": "Takk i like måte! Vi tar kontakt i begynnelsen av neste uke.", "uk": "Навзаєм! Ми зв'яжемося з вами на початку наступного тижня."}, {"who": "Ви", "me": true, "no": "Flott, ha en riktig fin dag videre!", "uk": "Чудово, гарного вам продовження дня!"}]}]}, {"id": "kommune", "title": "2. Розмова в комуні та NAV", "goal": "Вирішення питань щодо документів, дитячого садка, школи, пільг та інтеграційних програм.", "phrases": [{"no": "Hei, jeg har bestilt time hos saksbehandler klokka ti.", "uk": "Привіт, я записався на прийом до спеціаліста о десятій годині."}, {"no": "Jeg trenger litt veiledning om hvordan jeg søker digitalt.", "uk": "Мені потрібна невелика консультація, як подати заявку в цифровому вигляді."}, {"no": "Kan du forklare hva dette brevet fra NAV betyr i praksis?", "uk": "Чи можете ви пояснити, що цей лист від NAV означає на практиці?"}, {"no": "Hvilken dokumentasjon må jeg laste opp som vedlegg?", "uk": "Яку документацію мені потрібно завантажити як додаток?"}, {"no": "Vi har flyttet til kommunen og skal melde flytting i Folkeregisteret.", "uk": "Ми переїхали до комуни і маємо зареєструвати зміну адреси в Реєстрі населення."}, {"no": "Hvordan søker vi om redusert foreldrebetaling i barnehagen?", "uk": "Як ми подаємо заявку на зменшену батьківську оплату в дитсадку?"}, {"no": "Jeg har fått vedtaket i Digipost, men lurer på klagefristen.", "uk": "Я отримав рішення в Digipost, але мене цікавить термін оскарження."}, {"no": "Er det mulig å få tolk til neste møte hvis temaet er komplisert?", "uk": "Чи можливо замовити перекладача на наступну зустріч, якщо тема складна?"}, {"no": "Hvor lang saksbehandlingstid er det vanligvis på slike søknader?", "uk": "Який зазвичай термін розгляду таких заявок?"}, {"no": "Tusen takk for hjelpen, nå er alt mye klarere for meg.", "uk": "Дуже дякую за допомогу, тепер мені все набагато зрозуміліше."}], "myQuestions": [{"no": "Hvilke skjemaer må jeg fylle ut på nettsiden til kommunen?", "uk": "Які форми мені потрібно заповнити на сайті комуни?"}, {"no": "Når er hovedopptaket for barnehageplass, og hva med løpende opptak?", "uk": "Коли основний набір у дитсадок, а як щодо поточного набору?"}, {"no": "Har vi rett til bostøtte gjennom Husbanken med vår inntekt?", "uk": "Чи маємо ми право на житлову субсидію через Husbanken з нашим доходом?"}, {"no": "Hvor finner jeg oversikt over fritidstilbud og støtteordninger for barn?", "uk": "Де я можу знайти перелік гуртків і програм підтримки для дітей?"}, {"no": "Kan jeg ettersende dokumentasjon hvis jeg mangler ett vedlegg i dag?", "uk": "Чи можу я дослати документи пізніше, якщо сьогодні бракує одного додатка?"}, {"no": "Hvem er min faste kontaktperson i introduksjonsprogrammet?", "uk": "Хто є моєю постійною контактною особою в інтеграційній програмі?"}], "theirQuestions": [{"qNo": "Har du med deg gyldig legitimasjon og fødselsnummeret ditt?", "qUk": "Чи маєте ви при собі дійсне посвідчення особи та ваш персональний номер?", "aNo": "Ja, jeg har både oppholdskort, pass og BankID på mobilen.", "aUk": "Так, у мене є і карта перебування, і паспорт, і BankID у телефоні."}, {"qNo": "Når flyttet dere til kommunen, og har dere registrert ny adresse hos Skatteetaten?", "qUk": "Коли ви переїхали до комуни і чи зареєстрували нову адресу в Податковій службі?", "aNo": "Vi flyttet hit i juni, og vi meldte adresseendring digitalt med en gang.", "aUk": "Ми переїхали сюди в червні і одразу подали зміну адреси в цифровому вигляді."}, {"qNo": "Hvilket språk ønsker dere at vedtak og informasjon skal sendes på?", "qUk": "Якою мовою ви бажаєте отримувати рішення та інформацію?", "aNo": "Bokmål går helt fint, jeg leser det selv og bruker ordbok ved behov.", "aUk": "Букмол підходить чудово, я читаю сам і за потреби користуюся словником."}, {"qNo": "Har dere sendt inn skattemeldingen for å dokumentere husholdningens inntekt?", "qUk": "Чи подали ви податкову декларацію для підтвердження доходу домогосподарства?", "aNo": "Ja, siste skattemelding er klar, og jeg kan laste den opp som PDF i søknaden.", "aUk": "Так, остання податкова декларація готова, і я можу завантажити її як PDF у заявку."}, {"qNo": "Ønsker barna plass på SFO før og etter skoletid?", "qUk": "Чи потрібне дітям місце на групі продовженого дня (SFO) до та після уроків?", "aNo": "Ja, vi trenger halv plass på SFO for yngstemann fra høsten av.", "aUk": "Так, нам потрібне півставки на SFO для наймолодшого з осені."}, {"qNo": "Har du registrert deg som arbeidssøker hos NAV?", "qUk": "Чи зареєструвалися ви як шукач роботи в NAV?", "aNo": "Ja, jeg er registrert og oppdaterer CV-en min på arbeidsplassen.no.", "aUk": "Так, я зареєстрований і оновлюю своє резюме на arbeidsplassen.no."}], "dialogues": [{"name": "Діалог 1: Оформлення дитсадка (Barnehage) та SFO після переїзду", "lines": [{"who": "Працівник комуни", "me": false, "no": "Hei og velkommen til servicetorget! Hva kan jeg hjelpe deg med?", "uk": "Привіт і ласкаво просимо до сервіс-центру! Чим я можу вам допомогти?"}, {"who": "Ви", "me": true, "no": "Hei! Vi har nylig flyttet til bygda og trenger barnehageplass til ett barn og SFO-plass til et skolebarn.", "uk": "Привіт! Ми нещодавно переїхали в селище і потребуємо місця в дитсадку для однієї дитини та місця в SFO для школяра."}, {"who": "Працівник комуни", "me": false, "no": "Så hyggelig at dere har flyttet hit! Begge deler søkes elektronisk via foreldrePortalen på nettsiden vår.", "uk": "Як приємно, що ви переїхали сюди! На обидва місця заявка подається електронно через батьківський портал на нашому сайті."}, {"who": "Ви", "me": true, "no": "Jeg har sjekket portalen, men jeg lurer på om det er ledig plass nå midt i året?", "uk": "Я перевіряв портал, але мене цікавить, чи є вільні місця зараз посеред року?"}, {"who": "Працівник комуни", "me": false, "no": "Ja, her i kommunen har vi som regel god kapasitet. Dere får vanligvis tilbud i løpet av to uker.", "uk": "Так, тут у комуні зазвичай достатньо місць. Ви зазвичай отримаєте пропозицію протягом двох тижнів."}, {"who": "Ви", "me": true, "no": "Kjempebra! Kan jeg også søke om redusert betaling samtidig, eller må jeg vente til plassen er tildelt?", "uk": "Чудово! Чи можу я також подати заявку на знижену оплату одночасно, чи треба чекати, поки місце буде призначено?"}]}, {"name": "Діалог 2: Консультація з куратором NAV щодо пошуку роботи", "lines": [{"who": "Куратор NAV", "me": false, "no": "Hei Serhii! Hvordan har den siste måneden gått med norskkurs og jobbsøking?", "uk": "Привіт, Сергію! Як пройшов останній місяць із курсами норвезької та пошуком роботи?"}, {"who": "Ви", "me": true, "no": "Hei! Det går fremover. Jeg har sendt flere søknader og var på karriereveiledning i Stavanger forrige uke.", "uk": "Привіт! Справи рухаються вперед. Я надіслав кілька заявок і був на кар'єрній консультації в Ставангері минулого тижня."}, {"who": "Куратор NAV", "me": false, "no": "Veldig bra initiativ! Har du vurdert språkpraksis i en lokal bedrift eller i kommunen?", "uk": "Дуже хороша ініціатива! Чи розглядали ви мовну практику в місцевій компанії або в комуні?"}, {"who": "Ви", "me": true, "no": "Ja, absolutt. Jeg ønsker helst praksis innen administrasjon, økonomi eller kundeservice slik at jeg får brukt utdanningen min.", "uk": "Так, безумовно. Я найбільше хотів би практику у сфері адміністрування, економіки чи обслуговування клієнтів, щоб застосувати свою освіту."}, {"who": "Куратор NAV", "me": false, "no": "La oss se på noen aktuelle arbeidsgivere i området som vi kan kontakte sammen.", "uk": "Давайте подивимося на кількох актуальних роботодавців у районі, з якими ми можемо зв'язатися разом."}, {"who": "Ви", "me": true, "no": "Det setter jeg stor pris på. Jeg har oppdatert CV-en min på norsk og kan sende den til deg i dag.", "uk": "Я дуже це ціную. Я оновив своє резюме норвезькою і можу надіслати його вам сьогодні."}]}, {"name": "Діалог 3: Уточнення листа / рішення (Vedtak) у Digipost", "lines": [{"who": "Ви", "me": true, "no": "Unnskyld, jeg fikk et vedtak i Digipost i går og vil være helt sikker på at jeg har forstått det riktig.", "uk": "Вибачте, я отримав рішення в Digipost учора і хочу бути повністю впевненим, що зрозумів його правильно."}, {"who": "Спеціаліст", "me": false, "no": "Selvsagt, la oss se på det sammen. Hvilket avsnitt er uklart?", "uk": "Звісно, давайте подивимося разом. Який абзац незрозумілий?"}, {"who": "Ви", "me": true, "no": "Her står det at utbetalingen justeres fra neste måned. Betyr det at jeg må sende inn meldekort hver fjortende dag?", "uk": "Тут написано, що виплата коригується з наступного місяця. Чи означає це, що я маю надсилати картку звітності (meldekort) кожні два тижні?"}, {"who": "Спеціаліст", "me": false, "no": "Ja, det stemmer. Husk å sende meldekortet i tide på nav.no, ellers blir utbetalingen forsinket.", "uk": "Так, це вірно. Не забувайте надсилати meldekort вчасно на nav.no, інакше виплата затримається."}, {"who": "Ви", "me": true, "no": "Takk for oppklaringen! Da legger jeg inn en påminnelse på mobilen med en gang.", "uk": "Дякую за роз'яснення! Тоді я одразу поставлю нагадування на телефоні."}, {"who": "Спеціаліст", "me": false, "no": "Lurt! Bare ta kontakt igjen hvis det dukker opp flere spørsmål.", "uk": "Розумно! Просто звертайтеся знову, якщо виникнуть ще запитання."}]}, {"name": "Діалог 4: Запис на іспит із норвезької мови (Norskprøve)", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg ønsker å melde meg opp til norskprøven på nivå B1/B2 til våren. Hvor gjør jeg det?", "uk": "Привіт! Я хочу зареєструватися на іспит із норвезької мови на рівень B1/B2 навесні. Де це можна зробити?"}, {"who": "Адміністратор", "me": false, "no": "Påmeldingen skjer på nettsiden til Direktoratet for høyere utdanning og kompetanse, og du velger vårt testsenter.", "uk": "Реєстрація відбувається на сайті Директорату вищої освіти та компетенцій, і ви обираєте наш тестовий центр."}, {"who": "Ви", "me": true, "no": "Når åpner påmeldingen, og hvor fort blir plassene fylt opp?", "uk": "Коли відкривається реєстрація і як швидко заповнюються місця?"}, {"who": "Адміністратор", "me": false, "no": "Den åpner i februar, og det lønner seg å melde seg på første dag fordi plassene går fort.", "uk": "Вона відкривається в лютому, і варто зареєструватися в перший день, бо місця швидко розбирають."}, {"who": "Ви", "me": true, "no": "Må jeg betale prøveavgift selv, eller dekkes det gjennom ordningen jeg er i?", "uk": "Чи маю я сам оплачувати збір за іспит, чи це покривається програмою, в якій я перебуваю?"}, {"who": "Адміністратор", "me": false, "no": "Første forsøk er gratis når du har rett og plikt til opplæring. Vi sender deg en kode før påmeldingen.", "uk": "Перша спроба безкоштовна, якщо ви маєте право та обов'язок на навчання. Ми надішлемо вам код перед реєстрацією."}]}, {"name": "Діалог 5: Підтримка підприємництва та реєстрація ENK", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg vurderer å starte et enkeltpersonforetak ved siden av studier og jobb. Har kommunen noen rådgivning for gründere?", "uk": "Привіт! Я розглядаю можливість відкрити ФОП (ENK) паралельно з навчанням і роботою. Чи є в комуні консультації для підприємців?"}, {"who": "Радник", "me": false, "no": "Ja, vi samarbeider med et regionalt næringsfond som tilbyr gratis oppstartskurs og veiledning.", "uk": "Так, ми співпрацюємо з регіональним бізнес-фондом, який пропонує безкоштовні курси для початківців і консультації."}, {"who": "Ви", "me": true, "no": "Så bra! Jeg lager 3D-printede interiørprodukter og lurer på regler for merverdiavgift og regnskap.", "uk": "Як добре! Я виготовляю 3D-друковані предмети інтер'єру і цікавлюся правилами щодо ПДВ (MVA) та бухгалтерії."}, {"who": "Радник", "me": false, "no": "MVA-registrering gjelder først når du passerer 50 000 kroner i omsetning i løpet av tolv måneder.", "uk": "Реєстрація платником ПДВ потрібна лише тоді, коли ви перевищуєте 50 000 крон обороту протягом дванадцяти місяців."}, {"who": "Ви", "me": true, "no": "Det gir god tid til å teste markedet først. Kan du sende meg lenken til næringsrådgiveren?", "uk": "Це дає достатньо часу, щоб спершу протестувати ринок. Чи можете надіслати мені посилання на бізнес-радника?"}, {"who": "Радник", "me": false, "no": "Selvsagt, jeg sender det på e-post til deg nå med en gang.", "uk": "Звісно, я надсилаю його вам на електронну пошту прямо зараз."}]}]}, {"id": "doctor", "title": "3. У лікаря (Fastlege) та аптеці", "goal": "Точний опис симптомів, тривалості хвороби, аналізів, рецептів та лікарняного.", "phrases": [{"no": "Jeg har bestilt legetime hos fastlegen min i dag.", "uk": "Я записався на прийом до свого сімейного лікаря сьогодні."}, {"no": "Jeg har hatt høy feber, frysninger og vondt i hele kroppen siden i forgårs.", "uk": "У мене висока температура, озноб і біль у всьому тілі з позавчорашнього дня."}, {"no": "Smertene blir verre når jeg puster dypt eller hoster.", "uk": "Біль посилюється, коли я глибоко вдихаю або кашляю."}, {"no": "Jeg har prøvd vanlig paracetamol, men det hjelper bare i et par timer.", "uk": "Я пробував звичайний парацетамол, але він допомагає лише на пару годин."}, {"no": "Jeg har ingen kjente allergier mot medisiner.", "uk": "У мене немає відомих алергій на ліки."}, {"no": "Kan du sende en e-resept slik at jeg kan hente medisinen på apoteket?", "uk": "Чи можете ви надіслати електронний рецепт, щоб я міг забрати ліки в аптеці?"}, {"no": "Jeg klarer dessverre ikke å jobbe i denne tilstanden og trenger sykemelding.", "uk": "Я, на жаль, не можу працювати в такому стані й потребую лікарняного."}, {"no": "Bør jeg komme tilbake til kontroll hvis det ikke blir bedre innen en uke?", "uk": "Чи варто мені прийти на повторний огляд, якщо не стане краще протягом тижня?"}, {"no": "Jeg har også bestilt time for barnet mitt som har øreverk.", "uk": "Я також записав на прийом свою дитину, у якої болить вухо."}, {"no": "Hvor betaler jeg egenandelen etter timen?", "uk": "Де я оплачую власну частку (egenandel) після прийому?"}], "myQuestions": [{"no": "Er dette en virusinfeksjon, eller trenger jeg antibiotika?", "uk": "Це вірусна інфекція, чи мені потрібні антибіотики?"}, {"no": "Hvor mange ganger om dagen skal jeg ta denne medisinen?", "uk": "Скільки разів на день мені приймати ці ліки?"}, {"no": "Skal tablettene tas sammen med mat eller på tom mage?", "uk": "Таблетки потрібно приймати під час їжі чи натщесерце?"}, {"no": "Finnes det noen bivirkninger jeg bør være oppmerksom på?", "uk": "Чи є якісь побічні ефекти, на які мені варто звернути увагу?"}, {"no": "Når får jeg svar på blodprøvene i Helsenorge?", "uk": "Коли я отримаю результати аналізів крові в Helsenorge?"}, {"no": "Trenger jeg henvisning til spesialist eller fysioterapeut?", "uk": "Чи потрібне мені направлення до спеціаліста або фізіотерапевта?"}], "theirQuestions": [{"qNo": "Hvor lenge har du hatt disse symptomene, og startet det plutselig?", "qUk": "Як довго у вас ці симптоми і чи почалося це раптово?", "aNo": "Det startet for fire dager siden med sår hals, og i går fikk jeg feber på 38,8 grader.", "aUk": "Це почалося чотири дні тому з болю в горлі, а вчора піднялася температура до 38,8 градуса."}, {"qNo": "Har du noen kroniske sykdommer eller bruker du faste medisiner?", "qUk": "Чи маєте ви хронічні захворювання або чи приймаєте постійні ліки?", "aNo": "Nei, jeg er vanligvis frisk og bruker ingen faste medisiner.", "aUk": "Ні, я зазвичай здоровий і не приймаю постійних ліків."}, {"qNo": "Hvor på en skala fra én til ti vil du beskrive smerten?", "qUk": "Як би ви описали біль за шкалою від одного до десяти?", "aNo": "Når jeg sitter i ro er det rundt fire, men når jeg beveger meg er det sju.", "aUk": "Коли я сиджу спокійно — десь чотири, але коли рухаюся — сім."}, {"qNo": "Har du vært i kontakt med noen som har vært syke nylig?", "qUk": "Чи контактували ви з кимось, хто нещодавно хворів?", "aNo": "Ja, barna våre hadde forkjølelse forrige uke.", "aUk": "Так, наші діти мали застуду минулого тижня."}, {"qNo": "Hvilken jobb har du, og krever den mye fysisk belastning?", "qUk": "Яка у вас робота і чи вимагає вона великого фізичного навантаження?", "aNo": "Jeg jobber mest foran PC, men jeg klarer ikke å konsentrere meg på grunn av hodepinen.", "aUk": "Я працюю переважно за комп'ютером, але не можу зосередитися через головний біль."}, {"qNo": "Ønsker du sykemelding elektronisk sendt til arbeidsgiver?", "qUk": "Чи бажаєте ви, щоб лікарняний був надісланий роботодавцю електронно?", "aNo": "Ja takk, send den digitalt så bekrefter jeg den på nav.no.", "aUk": "Так, дякую, надішліть його в цифровому вигляді, а я підтверджу на nav.no."}], "dialogues": [{"name": "Діалог 1: Гостра застуда, біль у горлі та аналіз крові (CRP)", "lines": [{"who": "Лікар", "me": false, "no": "God dag! Kom inn og sett deg. Hva kan jeg hjelpe deg med i dag?", "uk": "Добрий день! Заходь і сідай. Чим я можу тобі допомогти сьогодні?"}, {"who": "Ви", "me": true, "no": "Hei! Jeg har hatt veldig vondt i halsen, tungt hode og feber siden søndag. Det gjør vondt å svelge.", "uk": "Привіт! У мене дуже болить горло, важка голова і температура з неділі. Боляче ковтати."}, {"who": "Лікар", "me": false, "no": "La meg titte i halsen din og lytte på lungene først. Gap opp og si «aaa».", "uk": "Дай мені зазирнути в горло і послухати легені спершу. Відкрий широко рот і скажи «ааа»."}, {"who": "Ви", "me": true, "no": "Tror du det er halsbetennelse som krever antibiotika?", "uk": "Як ви думаєте, це ангіна, яка потребує антибіотиків?"}, {"who": "Лікар", "me": false, "no": "Halsen er ganske rød, så vi tar et lite stikk i fingeren for å måle CRP på laboratoriet.", "uk": "Горло досить червоне, тому зробимо маленький прокол пальця, щоб виміряти CRP (С-реактивний білок) у лабораторії."}, {"who": "Ви", "me": true, "no": "Fint! Hvor lang tid tar det å få svaret på den prøven?", "uk": "Добре! Скільки часу займає отримання результату цього аналізу?"}]}, {"name": "Діалог 2: Прийом із дитиною (біль у вусі та температура)", "lines": [{"who": "Лікар", "me": false, "no": "Hei! Hvordan har det gått med lillemann i natt?", "uk": "Привіт! Як минула ніч у малюка?"}, {"who": "Ви", "me": true, "no": "Han sov veldig dårlig, våknet flere ganger og tok seg til høyre øre. Han hadde 39 i feber.", "uk": "Він спав дуже погано, прокидався кілька разів і тримався за праве вухо. У нього була температура 39."}, {"who": "Лікар", "me": false, "no": "Da skal jeg se forsiktig inn i begge ørene med otoskop. Har han spist og drukket noe i dag?", "uk": "Тоді я обережно подивлюся в обидва вуха отоскопом. Чи їв і пив він щось сьогодні?"}, {"who": "Ви", "me": true, "no": "Han ville ikke ha frokost, men han har drukket en del vann og eplejuice.", "uk": "Він не захотів снідати, але випив чимало води та яблучного соку."}, {"who": "Лікар", "me": false, "no": "Det viktigste er at han får i seg nok væske. Det er en mild ørebetennelse som ofte går over på to-tre dager med smertestillende.", "uk": "Найважливіше, щоб він отримував достатньо рідини. Це легке запалення вуха, яке часто минає за два-три дні зі знеболювальним."}, {"who": "Ви", "me": true, "no": "Skjønner. Kan vi gi både paracetamol og ibux ved høy feber, eller bare én av delene?", "uk": "Зрозуміло. Чи можемо ми давати і парацетамол, і ібупрофен при високій температурі, чи тільки щось одне?"}]}, {"name": "Діалог 3: Біль у спині та направлення до фізіотерапевта", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg har hatt vondt i korsryggen i snart tre uker etter at jeg løftet noe tungt.", "uk": "Привіт! У мене болить поперек уже майже три тижні після того, як я підняв щось важке."}, {"who": "Лікар", "me": false, "no": "Stråler smerten nedover i beina, eller sitter den bare i ryggen?", "uk": "Чи віддає біль униз у ноги, чи тримається лише в спині?"}, {"who": "Ви", "me": true, "no": "Den sitter mest på venstre side i korsryggen, spesielt når jeg sitter lenge eller bøyer meg.", "uk": "Він тримається переважно з лівого боку в попереку, особливо коли я довго сиджу або нахиляюся."}, {"who": "Лікар", "me": false, "no": "Det høres ut som en muskulær strekk. Bevegelse og lette gåturer er faktisk bedre enn å ligge helt i ro.", "uk": "Це схоже на розтягнення м'язів. Рух і легкі прогулянки насправді кращі, ніж лежати зовсім нерухомо."}, {"who": "Ви", "me": true, "no": "Bør jeg oppsøke fysioterapeut for å få riktige øvelser?", "uk": "Чи варто мені звернутися до фізіотерапевта, щоб отримати правильні вправи?"}, {"who": "Лікар", "me": false, "no": "Ja, det er en god idé. I Norge trenger du ikke henvisning lenger for å bestille time hos fysioterapeut med driftstilskudd.", "uk": "Так, це хороша ідея. У Норвегії вам більше не потрібне направлення, щоб записатися до фізіотерапевта з державною дотацією."}]}, {"name": "Діалог 4: В аптеці — отримання ліків за e-resept", "lines": [{"who": "Фармацевт", "me": false, "no": "Hei! Hva kan jeg hjelpe deg med?", "uk": "Привіт! Чим я можу вам допомогти?"}, {"who": "Ви", "me": true, "no": "Hei! Legen har sendt en e-resept til meg i dag. Her er legitimasjonen min.", "uk": "Привіт! Лікар надіслав мені електронний рецепт сьогодні. Ось моє посвідчення особи."}, {"who": "Фармацевт", "me": false, "no": "Takk. Jeg finner resepten her. Vi har et synonympreparat med samme virkestoff som er litt billigere. Ønsker du det?", "uk": "Дякую. Я бачу рецепт тут. У нас є препарат-аналог із тією самою діючою речовиною, який трохи дешевший. Бажаєте його?"}, {"who": "Ви", "me": true, "no": "Ja, gjerne, hvis virkningen er helt den samme.", "uk": "Так, будь ласка, якщо дія абсолютно така сама."}, {"who": "Фармацевт", "me": false, "no": "Ja, det er identisk. Du skal ta én tablett morgen og kveld i sju dager, og fullføre hele kuren.", "uk": "Так, він ідентичний. Потрібно приймати по одній таблетці вранці та ввечері протягом семи днів і завершити весь курс."}, {"who": "Ви", "me": true, "no": "Tusen takk for god forklaring!", "uk": "Дуже дякую за хороше пояснення!"}]}, {"name": "Діалог 5: Дзвінок на терміновий прийом (Øyeblikkelig hjelp) вранці", "lines": [{"who": "Медсестра", "me": false, "no": "Årdal legekontor, god morgen.", "uk": "Медичний центр Ордал, доброго ранку."}, {"who": "Ви", "me": true, "no": "God morgen! Jeg ringer fordi jeg har akutt vondt i magen og kvalme, og lurer på om dere har en akuttime i dag?", "uk": "Доброго ранку! Я телефоную, бо в мене гострий біль у животі та нудота, і цікавлюся, чи є у вас терміновий прийом сьогодні?"}, {"who": "Медсестра", "me": false, "no": "Kan jeg få fødselsdatoen og navnet ditt, så sjekker jeg timeboka til legen?", "uk": "Чи можу я дізнатися вашу дату народження та ім'я, щоб перевірити графік лікаря?"}, {"who": "Ви", "me": true, "no": "Ja, det er tolvte april nitten nittifire, Serhii Furdui.", "uk": "Так, дванадцяте квітня тисяча дев'ятсот дев'яносто четвертого, Сергій Фурдуй."}, {"who": "Медсестра", "me": false, "no": "Vi har en akuttime ledig klokka kvart over elleve. Klarer du å komme da?", "uk": "У нас є вільний терміновий прийом об одинадцятій п'ятнадцять. Чи зможете прийти тоді?"}, {"who": "Ви", "me": true, "no": "Ja, jeg kommer klokka kvart over elleve. Tusen takk!", "uk": "Так, я прийду об одинадцятій п'ятнадцять. Дуже дякую!"}]}]}, {"id": "shop", "title": "4. У магазині, на касі та обмін товару", "goal": "Пошук продуктів і будматеріалів, акції, обмін розміру та повернення грошей.", "phrases": [{"no": "Unnskyld, hvor i butikken finner jeg tørrgjær og kardemomme?", "uk": "Вибачте, де в магазині я можу знайти сухі дріжджі та кардамон?"}, {"no": "Er denne varen på tilbud denne uka, eller gjelder det bare for medlemmer?", "uk": "Цей товар зі знижкою цього тижня, чи це діє лише для учасників програми лояльності?"}, {"no": "Jeg vil gjerne bytte denne genseren til en størrelse større.", "uk": "Я хотів би обміняти цей светр на розмір більший."}, {"no": "Jeg har kvitteringen her, og prislappen henger fortsatt på.", "uk": "У мене є чек, і цінник досі на місці."}, {"no": "Er det åpent kjøp på denne varen hvis den ikke passer?", "uk": "Чи діє право повернення (åpent kjøp) на цей товар, якщо він не підійде?"}, {"no": "Jeg trenger ikke kvittering, og jeg har med eget handlenett.", "uk": "Мені не потрібен чек, і я маю власну сумку для покупок."}, {"no": "Kan jeg betale med Vipps eller kort her i kassa?", "uk": "Чи можу я оплатити через Vipps або карткою тут на касі?"}, {"no": "Beklager, det ser ut som prisen i kassa er høyere enn på hylla.", "uk": "Вибачте, схоже, ціна на касі вища, ніж на полиці."}, {"no": "Har dere denne malingen eller skruene på lager?", "uk": "Чи є у вас ця фарба або шурупи на складі?"}, {"no": "Når stenger butikken på lørdager?", "uk": "О котрій годині зачиняється магазин по суботах?"}], "myQuestions": [{"no": "Hvor mange dagers bytterett har dere på klær og sko?", "uk": "Скільки днів у вас діє право на обмін одягу та взуття?"}, {"no": "Får jeg pengene tilbake på kortet, eller får jeg en tilgodelapp?", "uk": "Я отримаю гроші назад на картку чи ваучер на наступну покупку (tilgodelapp)?"}, {"no": "Har dere en annen farge av denne modellen på lager?", "uk": "Чи є у вас інший колір цієї моделі на складі?"}, {"no": "Hvor står pantautomaten for flasker og bokser?", "uk": "Де стоїть автомат для здачі пляшок і бляшанок (pant)?"}, {"no": "Gjelder tre-for-to-tilbudet også hvis jeg blander ulike typer?", "uk": "Чи діє акція «три за ціною двох», якщо я змішую різні види?"}, {"no": "Kan dere bestille inn denne varen til neste uke?", "uk": "Чи можете ви замовити цей товар на наступний тиждень?"}], "theirQuestions": [{"qNo": "Trenger du pose til varene, eller har du med deg selv?", "qUk": "Тобі потрібен пакет для товарів, чи ти взяв із собою?", "aNo": "Takk, jeg har med egen sekk og handlenett.", "aUk": "Дякую, я маю власний рюкзак і сумку."}, {"qNo": "Er du Trumf-medlem eller bruker du Æ-appen?", "qUk": "Ви учасник програми Trumf чи користуєтеся додатком Æ?", "aNo": "Ja, jeg skanner strekkoden i appen nå.", "aUk": "Так, я сканую штрихкод у додатку зараз."}, {"qNo": "Har du kvittering eller kontoutskrift som viser når varen ble kjøpt?", "qUk": "Чи є у вас чек або виписка з рахунку, яка показує, коли товар було куплено?", "aNo": "Ja, jeg har digital kvittering i nettbanken og papirkvitteringen her.", "aUk": "Так, у мене є цифровий чек в інтернет-банкінгу та паперовий чек ось тут."}, {"qNo": "Er det noe feil med varen, eller passet den bare ikke?", "qUk": "З товаром є якийсь дефект, чи він просто не підійшов?", "aNo": "Den fungerer helt fint, men størrelsen ble dessverre litt for liten.", "aUk": "Він працює чудово, але розмір, на жаль, виявився трохи замалим."}, {"qNo": "Skal dette pakkes inn som gave med byttelapp?", "qUk": "Запакувати це як подарунок із биркою для обміну?", "aNo": "Ja takk, det er en bursdagsgave, så byttelapp er veldig fint.", "aUk": "Так, будь ласка, це подарунок на день народження, тож бирка для обміну дуже доречна."}, {"qNo": "Vil du ha kvitteringen med deg?", "qUk": "Хочете забрати чек із собою?", "aNo": "Ja takk, det er greit å ha den.", "aUk": "Так, дякую, добре мати його при собі."}], "dialogues": [{"name": "Діалог 1: Обмін взуття та повернення різниці/коштів", "lines": [{"who": "Продавець", "me": false, "no": "Hei! Hva kan jeg hjelpe deg med i dag?", "uk": "Привіт! Чим я можу допомогти тобі сьогодні?"}, {"who": "Ви", "me": true, "no": "Hei! Jeg kjøpte disse vinterskoene til sønnen min på lørdag, men de er litt for trange over vristen.", "uk": "Привіт! Я купив ці зимові черевики синові в суботу, але вони трохи затісні в підйомі."}, {"who": "Продавець", "me": false, "no": "Det ordner vi. Har du med kvitteringen, og er skoene ubrukt ute?", "uk": "Ми це владнаємо. Ти взяв чек, і чи взуття не ношене на вулиці?"}, {"who": "Ви", "me": true, "no": "Ja, de er bare prøvd inne på stuegulvet. Her er kvitteringen. Har dere dem i størrelse 37?", "uk": "Так, їх міряли лише вдома на підлозі у вітальні. Ось чек. Чи є вони у вас у 37-му розмірі?"}, {"who": "Продавець", "me": false, "no": "La meg sjekke på lageret... Beklager, vi er dessverre utsolgt for 37 i denne modellen.", "uk": "Дай перевірю на складі... Вибач, на жаль, 37-й розмір у цій моделі вже розпродано."}, {"who": "Ви", "me": true, "no": "Det var synd. Kan jeg få pengene tilbake på kortet, så ser vi på en annen modell etterpå?", "uk": "Шкода. Чи можу я повернути гроші на картку, а ми потім подивимося іншу модель?"}]}, {"name": "Діалог 2: Помилка з ціною на касі в супермаркеті", "lines": [{"who": "Ви", "me": true, "no": "Unnskyld, jeg tror det ble slått inn feil pris på laksen. På skiltet ved disken sto det 89 kroner.", "uk": "Вибачте, я думаю, що на лосось пробилася неправильна ціна. На ціннику біля прилавка було написано 89 крон."}, {"who": "Касир", "me": false, "no": "Oi, la meg sjekke det med en gang. Var det den ferske pakken på 500 gram?", "uk": "Ой, дайте перевірю це негайно. Це була свіжа упаковка на 500 грамів?"}, {"who": "Ви", "me": true, "no": "Ja, akkurat den. Det sto uketilbud på hylla.", "uk": "Так, саме вона. На полиці було написано «тижнева пропозиція»."}, {"who": "Касир", "me": false, "no": "Du har helt rett, kampanjen hadde ikke blitt oppdatert i kassa. Jeg refunderer mellomlegget til deg nå.", "uk": "Ви абсолютно праві, акція ще не оновилася на касі. Я повертаю вам різницю зараз."}, {"who": "Ви", "me": true, "no": "Tusen takk for rask hjelp!", "uk": "Дуже дякую за швидку допомогу!"}, {"who": "Касир", "me": false, "no": "Bare hyggelig, og takk for at du sa ifra!", "uk": "Будь ласка, і дякую, що повідомили!"}]}, {"name": "Діалог 3: У магазині Gjenbruk (секонд-хенд меблів і декору)", "lines": [{"who": "Ви", "me": true, "no": "Hei! Vi kikker på den trehylla som står borte ved vinduet. Er den fortsatt ledig?", "uk": "Привіт! Ми дивимося на ту дерев'яну полицю, що стоїть біля вікна. Вона ще вільна?"}, {"who": "Працівник", "me": false, "no": "Ja, den kom inn i går! Den er i heltre furu og veldig solid.", "uk": "Так, вона надійшла вчора! Вона з масиву сосни й дуже міцна."}, {"who": "Ви", "me": true, "no": "Den passer perfekt i gangen vår. Kan jeg betale for den nå og hente den med tilhenger i morgen?", "uk": "Вона ідеально підійде в наш коридор. Чи можу я оплатити її зараз і забрати з причепом завтра?"}, {"who": "Працівник", "me": false, "no": "Ja, det går helt fint. Vi setter en «solgt»-lapp på den med navnet ditt.", "uk": "Так, це цілком можливо. Ми повісимо на неї табличку «продано» з вашим ім'ям."}, {"who": "Ви", "me": true, "no": "Kjempefint! Har dere også skruer eller beslag her, eller må jeg kjøpe det på byggevarehuset?", "uk": "Супер! Чи є у вас тут також шурупи або кріплення, чи мені треба купити їх у будівельному магазині?"}, {"who": "Працівник", "me": false, "no": "Vi har en liten kasse med diverse beslag ved kassa som du kan ta gratis.", "uk": "У нас є невелика коробка з різними кріпленнями біля каси, які ви можете взяти безкоштовно."}]}, {"name": "Діалог 4: Пошук продуктів для випічки та риболовлі", "lines": [{"who": "Ви", "me": true, "no": "Unnskyld, jeg leter etter fersk gjær og sammalt hvete. Hvilken hylle ligger det i?", "uk": "Вибачте, я шукаю свіжі дріжджі та цільнозернове пшеничне борошно. На якій полиці це лежить?"}, {"who": "Працівник", "me": false, "no": "Melet finner du i gang tre rett frem, og fersk gjær ligger i kjøledisken ved meieriproduktene.", "uk": "Борошно ви знайдете в третьому ряду прямо, а свіжі дріжджі лежать у холодильній вітрині біля молочних продуктів."}, {"who": "Ви", "me": true, "no": "Takk! Og selger dere også enkle sluker eller fiskesnøre her i bygda?", "uk": "Дякую! А чи продаєте ви також прості блешні або волосінь тут у селищі?"}, {"who": "Працівник", "me": false, "no": "Ja, vi har et lite stativ med fiskeutstyr helt bakerst ved kassa.", "uk": "Так, у нас є невелика стійка з рибальським спорядженням у самому кінці біля каси."}, {"who": "Ви", "me": true, "no": "Så praktisk! Da slipper jeg å kjøre helt til byen for det.", "uk": "Як зручно! Тоді мені не доведеться їхати аж у місто заради цього."}, {"who": "Працівник", "me": false, "no": "Bare si ifra hvis du ikke finner det!", "uk": "Просто скажіть, якщо не знайдете!"}]}, {"name": "Діалог 5: Покупка техніки та гарантія (Reklamasjonsrett)", "lines": [{"who": "Ви", "me": true, "no": "Hei! Vi kjøpte en robotstøvsuger her for åtte måneder siden, men nå vil den ikke lade lenger.", "uk": "Привіт! Ми купили тут робот-пилосос вісім місяців тому, але тепер він більше не заряджається."}, {"who": "Консультант", "me": false, "no": "Det var kjedelig å høre. Har du rengjort ladekontaktene under maskinen?", "uk": "Прикро це чути. Ви чистили контакти зарядки під пристроєм?"}, {"who": "Ви", "me": true, "no": "Ja, jeg har sjekket både kontaktene og stikkontakten, så feilen ligger nok i batteriet eller ladestasjonen.", "uk": "Так, я перевірив і контакти, і розетку, тож несправність, мабуть, в акумуляторі або зарядній станції."}, {"who": "Консультант", "me": false, "no": "Da tar vi den inn på reklamasjon. I Norge har du fem års reklamasjonsrett på slike produkter.", "uk": "Тоді ми приймаємо його по рекламації (гарантії). У Норвегії у вас є п'ять років права на рекламацію на такі товари."}, {"who": "Ви", "me": true, "no": "Hvor lang tid tar service, og får vi låne en erstatningsmaskin i mellomtiden?", "uk": "Скільки часу триває сервіс і чи можемо ми позичити підмінний апарат на цей час?"}, {"who": "Консультант", "me": false, "no": "Hvis reparasjonen tar mer enn én uke, har du krav på låneprodukt. Jeg sjekker lageret vårt nå.", "uk": "Якщо ремонт триває більше одного тижня, ви маєте право на підмінний товар. Я перевірю наш склад зараз."}]}]}, {"id": "weather", "title": "5. Погода та норвезький Small Talk", "goal": "Природне спілкування з сусідами, колегами та знайомими про погоду, природу і пори року.", "phrases": [{"no": "For et fantastisk vær vi har i dag! Endelig fikk vi litt skikkelig sol.", "uk": "Яка фантастична погода у нас сьогодні! Нарешті ми отримали трохи справжнього сонця."}, {"no": "Det har regnet i ett kjør hele uka, så nå er det godt med oppholdsvær.", "uk": "Дощ лив безперервно цілий тиждень, тож зараз приємно, коли сухо."}, {"no": "Det blåser skikkelig surt fra fjorden i dag.", "uk": "Сьогодні з фіорду дме справді пронизливий холодний вітер."}, {"no": "Ifølge Yr skal det klarne opp utover ettermiddagen.", "uk": "Згідно з прогнозом Yr, ближче до другої половини дня має прояснитися."}, {"no": "Det var underkjølt regn i natt, så det er speilglatt på sideveiene.", "uk": "Уночі був крижаний дощ, тому на другорядних дорогах слизько, як на дзеркалі."}, {"no": "I Norge sier vi at det ikke finnes dårlig vær, bare dårlige klær!", "uk": "У Норвегії ми кажемо, що не буває поганої погоди, буває лише поганий одяг!"}, {"no": "Dagene blir merkbart lengre nå som vi nærmer oss våren.", "uk": "Дні стають помітно довшими тепер, коли ми наближаємося до весни."}, {"no": "Det kom ganske mye nysnø i høyden i natt.", "uk": "Уночі на висоті випало чимало свіжого снігу."}, {"no": "Det er skikkelig ruskevær ute, perfekt for å fyre i vedovnen.", "uk": "Надворі справжня негода — ідеально, щоб розтопити дров'яну піч."}, {"no": "Håper finværet holder seg helt til søndag!", "uk": "Сподіваюся, гарна погода протримається аж до неділі!"}], "myQuestions": [{"no": "Har du sjekket værmeldingen på Yr for helga?", "uk": "Ти перевіряв прогноз погоди на Yr на вихідні?"}, {"no": "Pleier det å ligge mye snø her nede ved fjorden om vinteren?", "uk": "Чи зазвичай лежить багато снігу тут унизу біля фіорду взимку?"}, {"no": "Hvordan var kjøreforholdene over fjellet i morges?", "uk": "Якими були дорожні умови через гори сьогодні вранці?"}, {"no": "Når pleier våren og varmen å komme hit til Ryfylke?", "uk": "Коли зазвичай весна і тепло приходять сюди в Рюфюльке?"}, {"no": "Er det meldt mye vind i kveld?", "uk": "Чи прогнозують сильний вітер сьогодні ввечері?"}, {"no": "Tror du det blir bart på turstiene til helga?", "uk": "Як думаєш, чи зійде сніг на туристичних стежках до вихідних?"}], "theirQuestions": [{"qNo": "Hvordan takler dere det vestlandske regnværet etter å ha flyttet hit?", "qUk": "Як ви справляєтеся з дощовою погодою Західної Норвегії після переїзду сюди?", "aNo": "Vi har kjøpt gode regnklær og vanntette sko til hele familien, så vi går ut nesten uansett vær.", "aUk": "Ми купили хороший дощовий одяг і водонепроникне взуття для всієї родини, тож виходимо надвір майже за будь-якої погоди."}, {"qNo": "Var det glatt da du kjørte til jobb i dag morges?", "qUk": "Чи було слизько, коли ти їхав на роботу сьогодні вранці?", "aNo": "Hovedveien var saltet og fin, men det var litt isete i svingene oppe hos oss.", "aUk": "Головна дорога була посипана сіллю і нормальна, але на поворотах у нас нагорі було трохи крижано."}, {"qNo": "Liker du best vinter med snø eller mild vestlandsvinter?", "qUk": "Тобі більше подобається зима зі снігом чи м'яка зима Західної Норвегії?", "aNo": "Jeg liker veldig godt når det er et par minusgrader, snø og vindstille, men mild vinter er praktisk for bilkjøring.", "aUk": "Мені дуже подобається, коли є пара градусів морозу, сніг і безвітряно, але м'яка зима практичніша для їзди на машині."}, {"qNo": "Fikk dere nyte sola i helga?", "qUk": "Чи вдалося вам насолодитися сонцем на вихідних?", "aNo": "Ja! Vi var ute i flere timer, grillet pølser og nøt utsikten.", "aUk": "Так! Ми були надворі кілька годин, смажили сосиски на вогні та насолоджувалися краєвидом."}, {"qNo": "Har dere nok ved til vinteren?", "qUk": "Чи вистачає вам дров на зиму?", "aNo": "Ja, vi har stablet tørr bjørkeved i boden, så det er godt og varmt inne.", "aUk": "Так, ми склали сухі березові дрова в сараї, тож удома тепло й затишно."}, {"qNo": "Skal dere ut på tur til tross for tåka?", "qUk": "Чи підете ви на прогулянку попри туман?", "aNo": "Vi holder oss langs fjorden i dag i stedet for å gå høyt til fjells.", "aUk": "Сьогодні ми триматимемося вздовж фіорду замість того, щоб підніматися високо в гори."}], "dialogues": [{"name": "Діалог 1: Ранкова зустріч із сусідом біля поштової скриньки", "lines": [{"who": "Сусід", "me": false, "no": "God morgen! For en frisk og fin start på dagen!", "uk": "Доброго ранку! Який свіжий і гарний початок дня!"}, {"who": "Ви", "me": true, "no": "God morgen! Ja, det var deilig å våkne til blå himmel etter tre dager med øsende regn.", "uk": "Доброго ранку! Так, було приємно прокинутися під блакитним небом після трьох днів проливного дощу."}, {"who": "Сусід", "me": false, "no": "Helt enig. Men det var ganske kjølig i natt, det lå litt rim på bilruta.", "uk": "Повністю згоден. Але вночі було досить прохолодно, на склі машини лежав легкий іній."}, {"who": "Ви", "me": true, "no": "Ja, jeg måtte skrape frontruta før jeg kjørte barna på skolen. Håper det holder seg tørt utover dagen.", "uk": "Так, мені довелося зішкрібати лід із лобового скла, перш ніж везти дітей до школи. Сподіваюся, протягом дня буде сухо."}, {"who": "Сусід", "me": false, "no": "Yr melder oppholdsvær helt til i kveld, så i dag er dagen for å få gjort ting ute.", "uk": "Yr прогнозує суху погоду аж до вечора, тож сьогодні чудовий день, щоб зробити справи надворі."}, {"who": "Ви", "me": true, "no": "Absolutt! Ha en strålende dag videre!", "uk": "Безумовно! Гарного вам продовження дня!"}]}, {"name": "Діалог 2: Розмова на роботі про плани на вихідні та погоду", "lines": [{"who": "Колега", "me": false, "no": "Har du sett varselet for helga? Det ser ut til å bli skikkelig stormkast på lørdag.", "uk": "Ти бачив прогноз на вихідні? Схоже, у суботу будуть справжні штормові пориви вітру."}, {"who": "Ви", "me": true, "no": "Ja, jeg så det! Vi hadde egentlig tenkt oss en tur opp mot fjellet, men vi må nok endre planene.", "uk": "Так, я бачив це! Ми насправді планували похід у бік гір, але, мабуть, доведеться змінити плани."}, {"who": "Колега", "me": false, "no": "Ja, i sterk vind er det mye tryggere å gå en tur nede i skogen eller langs vannet.", "uk": "Так, при сильному вітрі набагато безпечніше прогулятися внизу в лісі або вздовж озера."}, {"who": "Ви", "me": true, "no": "Godt poeng. Eller så blir det en rolig innedag med brettspill og vafler med barna.", "uk": "Слушна думка. Або ж буде спокійний день удома з настільними іграми та вафлями з дітьми."}, {"who": "Колега", "me": false, "no": "Nystekte vafler i ruskevær er jo selve definisjonen på norsk helgekos!", "uk": "Свіжоспечені вафлі в негоду — це ж саме визначення норвезького затишку на вихідних!"}, {"who": "Ви", "me": true, "no": "Det har vi allerede lært oss å sette stor pris på!", "uk": "Ми вже навчилися дуже це цінувати!"}]}, {"name": "Діалог 3: Зимова ожеледиця та безпека на дорогах", "lines": [{"who": "Знайомий", "me": false, "no": "Kjørte du over brua i morges? Jeg hørte det var veldig glatt der.", "uk": "Ти їхав через міст сьогодні вранці? Я чув, там було дуже слизько."}, {"who": "Ви", "me": true, "no": "Ja, det var null grader og våt asfalt som frøs på, så jeg tok det veldig rolig i svingene.", "uk": "Так, був нуль градусів і мокрий асфальт, який підмерз, тому я їхав дуже спокійно на поворотах."}, {"who": "Знайомий", "me": false, "no": "Har du piggdekk eller piggfrie vinterdekk på bilen?", "uk": "У тебе шипована чи нешипована зимова гума на машині?"}, {"who": "Ви", "me": true, "no": "Jeg har piggfrie vinterdekk. De sitter veldig godt på snø, men på blank is må man alltid holde ekstra god avstand.", "uk": "У мене нешипована зимова гума. Вона дуже добре тримає на снігу, але на голому льоду завжди треба тримати більшу дистанцію."}, {"who": "Знайомий", "me": false, "no": "Helt riktig. De fleste ulykker skjer når folk kjører etter fartsgrensa i stedet for etter forholdene.", "uk": "Цілком вірно. Більшість аварій трапляється, коли люди їдуть за обмеженням швидкості, а не за погодними умовами."}, {"who": "Ви", "me": true, "no": "Enig, det er bedre å komme fem minutter senere fram enn å ta unødvendige sjanser.", "uk": "Згоден, краще приїхати на п'ять хвилин пізніше, ніж невиправдано ризикувати."}]}, {"name": "Діалог 4: Весняне сонце та перше тепло в Ругаланні", "lines": [{"who": "Сусідка", "me": false, "no": "Se på den sola! Nå kjenner man virkelig at den begynner å varme.", "uk": "Подивися на це сонце! Тепер справді відчувається, що воно починає гріти."}, {"who": "Ви", "me": true, "no": "Ja, i solveggen på terrassen føles det nesten som sommer allerede!", "uk": "Так, біля сонячної стіни на терасі відчувається майже як літо вже!"}, {"who": "Сусідка", "me": false, "no": "Har dere fått tatt fram hagemøblene ennå?", "uk": "Ви вже дістали садові меблі?"}, {"who": "Ви", "me": true, "no": "Ikke helt ennå, vi venter til etter påske i tilfelle det kommer et siste snøfall.", "uk": "Ще не зовсім, ми чекаємо до Великодня на випадок, якщо випаде останній сніг."}, {"who": "Сусідка", "me": false, "no": "Det er nok lurt, aprilværet her på Vestlandet kan skifte på ti minutter.", "uk": "Це, мабуть, розумно, квітнева погода тут у Західній Норвегії може змінитися за десять хвилин."}, {"who": "Ви", "me": true, "no": "Ja, vi har opplevd sol, hagl og regnbue i løpet av én og samme gåtur!", "uk": "Так, ми бачили сонце, град і веселку протягом однієї й тієї самої прогулянки!"}]}, {"name": "Діалог 5: Розмова біля фіорду про риболовлю та припливи", "lines": [{"who": "Місцевий рибалка", "me": false, "no": "Fint fiskevær i dag! Lite vind og overskyet – det pleier fisken å like.", "uk": "Гарна рибальська погода сьогодні! Слабкий вітер і хмарно — рибі це зазвичай подобається."}, {"who": "Ви", "me": true, "no": "Ja, fjorden er nesten helt blikkstille! Er det flo eller fjære akkurat nå?", "uk": "Так, фіорд майже зовсім спокійний, як дзеркало! Зараз приплив чи відплив?"}, {"who": "Місцевий рибалка", "me": false, "no": "Det er på vei opp mot flo om en times tid. Det er den beste tida å stå her på odden.", "uk": "Вода піднімається до припливу приблизно за годину. Це найкращий час стояти тут на мисі."}, {"who": "Ви", "me": true, "no": "Takk for tipset! Jeg fisker med sluk fra land og håper å få lyr eller torsk til middag.", "uk": "Дякую за підказку! Я ловлю на блешню з берега і сподіваюся спіймати сайду (lyr) або тріску на вечерю."}, {"who": "Місцевий рибалка", "me": false, "no": "Det burde være gode muligheter i dag. Skitt fiske!", "uk": "Сьогодні мають бути хороші шанси. Ні хвоста, ні луски!"}, {"who": "Ви", "me": true, "no": "Takk i like måte!", "uk": "Дякую, навзаєм!"}]}]}, {"id": "school", "title": "6. Школа, дитсадок та батьківські збори", "goal": "Спілкування з учителями та вихователями про адаптацію дітей, навчання, друзів та розклад.", "phrases": [{"no": "Takk for at dere tar så godt imot barna våre i klassen.", "uk": "Дякую, що так тепло приймаєте наших дітей у класі."}, {"no": "Hvordan går det med språkutviklingen og forståelsen i timene?", "uk": "Як справи з розвитком мови та розумінням на уроках?"}, {"no": "Vi følger med på ukeplanen i Vigilo og øver på leseleksene hjemme.", "uk": "Ми стежимо за тижневим планом у Vigilo і тренуємо завдання з читання вдома."}, {"no": "Har han fått noen faste venner å leke med i friminuttene?", "uk": "Чи знайшов він постійних друзів, з якими грається на перервах?"}, {"no": "Vi vil gjerne gi beskjed om at vi blir ti minutter forsinket til henting i dag.", "uk": "Ми хочемо повідомити, що сьогодні запізнимося на десять хвилин, щоб забрати дитину."}, {"no": "Hvilket ekstra skiftetøy og regntøy mangler i garderoben hans?", "uk": "Якого змінного та дощового одягу бракує в його шафці?"}, {"no": "Er det planlagt uteskole denne uka, slik at vi må pakke med ved og ekstra niste?", "uk": "Чи запланована цього тижня школа на природі (uteskole), щоб ми спакували дрова та додатковий перекус?"}, {"no": "Vi setter stor pris på ærlige tilbakemeldinger på hva vi kan støtte med hjemme.", "uk": "Ми дуже цінуємо чесний зворотний зв'язок щодо того, в чому ми можемо підтримати вдома."}, {"no": "Barnet vårt har legetime i morgen klokka ti og kommer på skolen etterpå.", "uk": "Наша дитина має запис до лікаря завтра о десятій і прийде до школи після цього."}, {"no": "Tusen takk for et veldig konstruktivt og hyggelig møte.", "uk": "Дуже дякую за конструктивну та приємну зустріч."}], "myQuestions": [{"no": "Får barnet vårt tilpasset norskopplæring eller tospråklig støtte på skolen?", "uk": "Чи отримує наша дитина адаптовану норвезьку мову або двомовну підтримку в школі?"}, {"no": "Hvordan fungerer det sosiale miljøet i klassen?", "uk": "Як складається соціальне середовище в класі?"}, {"no": "Hvilke fag synes dere hun mestrer best, og hvor trenger hun mer øving?", "uk": "Які предмети, на вашу думку, їй вдаються найкраще, а де потрібно більше практики?"}, {"no": "Hva bør vi ha med til turdagen på torsdag?", "uk": "Що нам потрібно взяти на день походу в четвер?"}, {"no": "Hvordan melder vi fravær på riktig måte i appen?", "uk": "Як правильно повідомити про відсутність дитини в додатку?"}, {"no": "Arrangeres det vennegrupper eller klassekvelder snart?", "uk": "Чи організовуються найближчим часом групи дружби (vennegrupper) або вечори класу?"}], "theirQuestions": [{"qNo": "Hvordan opplever dere at barnet deres trives etter flyttingen?", "qUk": "Як, на вашу думку, почувається ваша дитина після переїзду?", "aNo": "Han gleder seg til å gå på skolen hver morgen og forteller mye om det de gjør i timene.", "aUk": "Він із радістю йде до школи щоранку і багато розповідає про те, що вони роблять на уроках."}, {"qNo": "Snakker dere mest morsmål hjemme, eller øver dere også på norsk?", "qUk": "Ви розмовляєте вдома переважно рідною мовою чи також практикуєте норвезьку?", "aNo": "Vi snakker morsmål for å bevare språket, men vi leser norske barnebøker og gjør lekser sammen på norsk.", "aUk": "Ми говоримо рідною мовою, щоб зберегти її, але читаємо норвезькі дитячі книжки й робимо уроки разом норвезькою."}, {"qNo": "Er det noe spesielt skolen bør ta hensyn til når det gjelder mat eller allergier?", "qUk": "Чи є щось особливе, що школа має враховувати щодо їжі або алергій?", "aNo": "Nei, ingen allergier, og vi sender med sunn matpakke og drikkeflaske hver dag.", "aUk": "Ні, жодних алергій немає, і ми щодня даємо з собою здоровий ланчбокс і пляшку для води."}, {"qNo": "Har dere fått tilgang til alle meldinger og ukeplaner i Vigilo?", "qUk": "Чи отримали ви доступ до всіх повідомлень і тижневих планів у Vigilo?", "aNo": "Ja, begge foreldrene er logget inn og følger med hver uke.", "aUk": "Так, обоє батьків увійшли в систему і стежать за оновленнями щотижня."}, {"qNo": "Har dere mulighet til å delta på dugnad eller foreldremøte neste måned?", "qUk": "Чи маєте ви можливість взяти участь у толоці (dugnad) або батьківських зборах наступного місяця?", "aNo": "Ja, minst én av oss stiller opp, det er en fin måte å bli kjent med andre foreldre på.", "aUk": "Так, принаймні один із нас прийде, це чудовий спосіб познайомитися з іншими батьками."}, {"qNo": "Hvordan går det med leksene hjemme?", "qUk": "Як просуваються домашні завдання вдома?", "aNo": "Det går bra, men av og til trenger vi å oversette noen instruksjoner for å være sikre på oppgaven.", "aUk": "Усе добре, але іноді нам потрібно перекласти деякі інструкції, щоб бути впевненими в суті завдання."}], "dialogues": [{"name": "Діалог 1: Індивідуальна зустріч з учителем (Utviklingssamtale)", "lines": [{"who": "Вчитель", "me": false, "no": "Velkommen til utviklingssamtalen! Vi har gledet oss til å fortelle hvor fin utvikling vi ser hos sønnen deres.", "uk": "Ласкаво просимо на індивідуальну бесіду! Ми з нетерпінням чекали, щоб розповісти, який чудовий прогрес ми бачимо у вашого сина."}, {"who": "Ви", "me": true, "no": "Tusen takk! Vi merker også hjemme at han bruker stadig flere norske ord og uttrykk.", "uk": "Дуже дякую! Ми вдома також помічаємо, що він використовує дедалі більше норвезьких слів і виразів."}, {"who": "Вчитель", "me": false, "no": "I matematikk og gym deltar han på lik linje med alle andre, og i norsk har han ekstra støttetimer tre ganger i uka.", "uk": "На математиці та фізкультурі він бере участь на рівні з усіма, а з норвезької має додаткові заняття підтримки тричі на тиждень."}, {"who": "Ви", "me": true, "no": "Så flott! Hvordan fungerer det i friminuttene – blir han inkludert i leken?", "uk": "Як чудово! А як справи на перервах — чи долучають його до ігор?"}, {"who": "Вчитель", "me": false, "no": "Ja, han spiller fotball med guttene hver dag og er veldig godt likt i klassen.", "uk": "Так, він грає у футбол із хлопцями щодня і його дуже люблять у класі."}, {"who": "Ви", "me": true, "no": "Det gjør oss veldig glade å høre. Si bare ifra hvis det er noe mer vi kan øve på hjemme.", "uk": "Нам дуже радісно це чути. Просто повідомляйте, якщо є ще щось, що ми можемо потренувати вдома."}]}, {"name": "Діалог 2: Ранкова розмова в дитячому садку (Barnehage)", "lines": [{"who": "Вихователь", "me": false, "no": "God morgen! Hvordan har morgenen vært i dag?", "uk": "Доброго ранку! Як пройшов ранок сьогодні?"}, {"who": "Ви", "me": true, "no": "God morgen! Alt fint, men hun sovnet litt sent i går, så hun kan være litt trøtt etter lunsj.", "uk": "Доброго ранку! Усе добре, але вона заснула трохи пізно вчора, тож може бути трохи втомленою після обіду."}, {"who": "Вихователь", "me": false, "no": "Takk for at du sier ifra, da passer vi på at hun får en god hvil.", "uk": "Дякую, що попередили, тоді ми подбаємо, щоб вона добре відпочила."}, {"who": "Ви", "me": true, "no": "Jeg har også lagt ekstra ullundertøy og tørre votter i kurven hennes.", "uk": "Я також поклав додаткову вовняну термобілизну та сухі рукавиці в її кошик."}, {"who": "Вихователь", "me": false, "no": "Kjempefint, vi skal ut i skogen etter samlingsstunden.", "uk": "Чудово, ми підемо в ліс після ранкового кола."}, {"who": "Ви", "me": true, "no": "Så koselig! Ha en fin dag, vi sees klokka fire!", "uk": "Як затишно! Гарного дня, побачимося о четвертій!"}]}, {"name": "Діалог 3: Підготовка до дня на природі (Uteskole / Turdag)", "lines": [{"who": "Ви", "me": true, "no": "Hei! Vi leste på ukeplanen at klassen skal ha bål på turdagen i morgen. Skal barna ta med egen mat til grilling?", "uk": "Привіт! Ми прочитали в тижневому плані, що клас розводитиме багаття на дні походу завтра. Чи мають діти брати власну їжу для смаження?"}, {"who": "Вчитель", "me": false, "no": "Ja, de kan gjerne ta med pølser, ostesmørbrød i folie eller pinnebrøddeig.", "uk": "Так, вони можуть взяти сосиски, гарячі бутерброди у фользі або тісто для хліба на паличці (pinnebrød)."}, {"who": "Ви", "me": true, "no": "Trenger de å ta med vedkubbe i sekken også?", "uk": "Чи потрібно їм також взяти поліно дров у рюкзаку?"}, {"who": "Вчитель", "me": false, "no": "Hvis alle tar med én tørr vedkubbe hver, har vi nok bål hele dagen.", "uk": "Якщо кожен візьме по одному сухому поліну, нам вистачить вогнища на цілий день."}, {"who": "Ви", "me": true, "no": "Den er grei! Vi pakker også med varm kakao på termos og sitteunderlag.", "uk": "Домовилися! Ми також спакуємо тепле какао в термосі та сидушку."}, {"who": "Вчитель", "me": false, "no": "Perfekt, da er dere helt klare for norsk uteskole!", "uk": "Ідеально, тоді ви повністю готові до норвезької школи на природі!"}]}, {"name": "Діалог 4: Запрошення однокласника додому (Vennegruppe / Playdate)", "lines": [{"who": "Ви", "me": true, "no": "Hei! Sønnen vår har veldig lyst til å invitere Lukas hjem til oss etter skolen på fredag. Passer det for dere?", "uk": "Привіт! Наш син дуже хоче запросити Лукаса до нас додому після школи в п'ятницю. Чи підходить це вам?"}, {"who": "Інший батько", "me": false, "no": "Hei! Så hyggelig! Det vil Lukas helt sikkert bli kjempeglad for.", "uk": "Привіт! Як приємно! Лукас точно буде надзвичайно радий цьому."}, {"who": "Ви", "me": true, "no": "Jeg henter begge to på SFO klokka halv fire, og så spiser vi middag sammen hos oss.", "uk": "Я заберу обох із SFO о пів на четверту, а потім ми повечеряємо разом у нас."}, {"who": "Інший батько", "me": false, "no": "Tusen takk! Er det noe vi bør sende med, og når skal vi hente ham?", "uk": "Дуже дякую! Чи треба щось передати з ним і коли нам його забрати?"}, {"who": "Ви", "me": true, "no": "Nei, han trenger ingenting. Dere kan hente ham rundt klokka sju, eller så kan jeg kjøre ham hjem.", "uk": "Ні, йому нічого не потрібно. Ви можете забрати його близько сьомої, або я можу відвезти його додому."}, {"who": "Інший батько", "me": false, "no": "Vi henter ham klokka sju. Gi beskjed på Vigilo til læreren at du henter begge på fredag.", "uk": "Ми заберемо його о сьомій. Повідомте вчителя у Vigilo, що ви забираєте обох у п'ятницю."}]}, {"name": "Діалог 5: Повідомлення про хворобу дитини та домашні завдання", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg har registrert fravær i Vigilo fordi dattera vår har feber i dag. Kan vi hente arbeidsbøkene hennes i ettermiddag?", "uk": "Привіт! Я зареєстрував відсутність у Vigilo, бо в нашої доньки температура сьогодні. Чи можемо ми забрати її робочі зошити по обіді?"}, {"who": "Вчитель", "me": false, "no": "God bedring til henne! Hun trenger ikke å gjøre lekser mens hun har feber, men jeg kan legge bøkene i hylla hennes.", "uk": "Швидкого їй одужання! Їй не потрібно робити уроки, поки є температура, але я можу покласти книжки на її поличку."}, {"who": "Ви", "me": true, "no": "Takk! Hvis hun føler seg bedre på torsdag, er det greit å gjøre litt matte sammen.", "uk": "Дякую! Якщо в четвер вона почуватиметься краще, буде добре зробити трохи математики разом."}, {"who": "Вчитель", "me": false, "no": "Helt fint. Husk at hun må være feberfri én hel dag før hun kommer tilbake på skolen.", "uk": "Цілком добре. Пам'ятайте, що вона має бути без температури один повний день перед поверненням до школи."}, {"who": "Ви", "me": true, "no": "Ja, det følger vi selvsagt. Takk for raskt svar!", "uk": "Так, ми, звісно, цього дотримуємося. Дякую за швидку відповідь!"}, {"who": "Вчитель", "me": false, "no": "Bare hyggelig, god bedring!", "uk": "Будь ласка, одужуйте!"}]}]}, {"id": "car", "title": "7. Автосервіс, техогляд та шиномонтаж", "goal": "Діагностика несправностей авто, EU-kontroll, узгодження вартості ремонту та заміна шин.", "phrases": [{"no": "Jeg vil gjerne bestille time til EU-kontroll før fristen går ut.", "uk": "Я хотів би записатися на техогляд (EU-kontroll) до закінчення терміну."}, {"no": "Det lyser en oransje varsellampe for motor eller håndbrekk på dashbordet.", "uk": "На панелі приладів світиться помаранчева лампочка двигуна або ручного гальма."}, {"no": "Det kommer en ulyd fra forstillingen når jeg kjører over humper.", "uk": "З'являється сторонній звук із передньої підвіски, коли я проїжджаю нерівності."}, {"no": "Kan dere gi meg et uforpliktende prisoverslag før dere bytter deler?", "uk": "Чи можете ви дати мені попередній кошторис без зобов'язань, перш ніж міняти деталі?"}, {"no": "Jeg trenger å legge om fra sommerdekk til vinterdekk og sjekke lufttrykket.", "uk": "Мені потрібно перевзути машину з літньої гуми на зимову та перевірити тиск у шинах."}, {"no": "Bilen trekker litt mot høyre når jeg slipper rattet på rett vei.", "uk": "Машину трохи тягне праворуч, коли я відпускаю кермо на рівній дорозі."}, {"no": "Har dere en lånebil tilgjengelig mens bilen min står på verksted?", "uk": "Чи є у вас підмінне авто на час, поки моя машина стоїть на сервісі?"}, {"no": "Hvor mange mangler ble funnet på EU-kontrollen, og er det 2-er feil?", "uk": "Скільки недоліків знайшли на техогляді і чи є помилки 2-ї категорії (які вимагають повторної перевірки)?"}, {"no": "Jeg har med nye vindusviskere og spylervæske i bagasjerommet.", "uk": "У мене в багажнику є нові двірники та омивач скла."}, {"no": "Send meg gjerne en SMS så snart bilen er klar til henting.", "uk": "Надішліть мені, будь ласка, SMS, щойно машина буде готова до видачі."}], "myQuestions": [{"no": "Hva koster en vanlig feilsøking med diagnoseutstyr?", "uk": "Скільки коштує звичайна діагностика діагностичним обладнанням?"}, {"no": "Må jeg bestille etterkontroll innen en bestemt dato?", "uk": "Чи маю я записатися на повторний огляд після ремонту до певної дати?"}, {"no": "Er det trygt å kjøre med bilen frem til verkstedtimen?", "uk": "Чи безпечно їздити на машині до часу візиту на сервіс?"}, {"no": "Bruker dere originale deler eller rimeligere alternativer av god kvalitet?", "uk": "Ви використовуєте оригінальні запчастини чи дешевші аналоги хорошої якості?"}, {"no": "Hvor mange millimeter mønsterdybde er det igjen på vinterdekkene mine?", "uk": "Скільки міліметрів глибини протектора залишилося на моїх зимових шинах?"}, {"no": "Kan jeg betale med kort eller faktura når jeg henter bilen?", "uk": "Чи можу я оплатити карткою або рахунком-фактурою, коли забиратиму авто?"}], "theirQuestions": [{"qNo": "Hva er registreringsnummeret på bilen, og hvilken modell er det?", "qUk": "Який реєстраційний номер автомобіля і яка це модель?", "aNo": "Det er en Peugeot 3008 diesel fra 2012 med manuelt gir.", "aUk": "Це дизельний Peugeot 3008 2012 року з механічною коробкою передач."}, {"qNo": "Skjer feilen hele tiden, eller bare når motoren er kald?", "qUk": "Несправність виникає постійно чи лише коли двигун холодний?", "aNo": "Det skjer mest når det er fuktig vær og bilen har stått over natta.", "aUk": "Це трапляється переважно коли волога погода і машина простояла ніч."}, {"qNo": "Ligger hjulboltene og låsebolten i bagasjerommet?", "qUk": "Чи лежать колісні болти та секретка в багажнику?", "aNo": "Ja, de ligger i en liten pose ved siden av reservehjulet.", "aUk": "Так, вони лежать у маленькому пакеті біля запасного колеса."}, {"qNo": "Vil du at vi skal kontakte deg før vi gjør arbeid over et visst beløp?", "qUk": "Бажаєте, щоб ми зв'язалися з вами, перш ніж виконувати роботи понад певну суму?", "aNo": "Ja takk, ring meg hvis det overstiger tre tusen kroner.", "aUk": "Так, дякую, зателефонуйте мені, якщо сума перевищить три тисячі крон."}, {"qNo": "Skal vi lagre sommerdekkene på dekkhotell, eller tar du dem med hjem?", "qUk": "Залишити літні шини на зберігання в шинному готелі, чи ви заберете їх додому?", "aNo": "Jeg tar dem med hjem i bagasjerommet, jeg har god plass i boden.", "aUk": "Я заберу їх додому в багажнику, у мене достатньо місця в коморі."}, {"qNo": "Når på dagen passer det best for deg å levere bilen?", "qUk": "О котрій годині дня вам найзручніше привезти машину?", "aNo": "Jeg kan sette den fra meg klokka halv åtte på vei til jobb og legge nøkkelen i nøkkelboksen.", "aUk": "Я можу залишити її о пів на восьму дорогою на роботу і покласти ключ у скриньку для ключів."}], "dialogues": [{"name": "Діалог 1: Запис на техогляд (EU-kontroll) та обговорення зауважень", "lines": [{"who": "Ви", "me": true, "no": "Hei! Bilen min skal på EU-kontroll innen slutten av måneden. Har dere ledig time neste uke?", "uk": "Привіт! Моя машина має пройти техогляд до кінця місяця. Чи є у вас вільний час наступного тижня?"}, {"who": "Приймальник", "me": false, "no": "La meg sjekke kalenderen. Vi har ledig på tirsdag klokka ni. Passer det?", "uk": "Дай перевірю календар. У нас є вільний час у вівторок о дев'ятій. Підходить?"}, {"who": "Ви", "me": true, "no": "Tirsdag klokka ni passer veldig bra. Hvor lang tid tar selve kontrollen?", "uk": "Вівторок о дев'ятій підходить дуже добре. Скільки часу займає сам огляд?"}, {"who": "Приймальник", "me": false, "no": "Den tar cirka én time. Du kan enten vente på venterommet med en kopp kaffe, eller komme tilbake senere.", "uk": "Він займає близько однієї години. Ви можете або почекати в кімнаті очікування з чашкою кави, або повернутися пізніше."}, {"who": "Ви", "me": true, "no": "Supert, jeg venter gjerne her. Hvis dere finner en liten feil som kan fikses raskt, kan dere ta det med en gang?", "uk": "Супер, я із задоволенням почекаю тут. Якщо ви знайдете дрібну несправність, яку можна швидко виправити, чи зможете зробити це одразу?"}, {"who": "Приймальник", "me": false, "no": "Ja, mindre ting som lyspærer eller vindusviskere ordner vi på stedet etter avtale med deg.", "uk": "Так, дрібні речі, як-от лампочки чи двірники, ми лагодимо на місці за погодженням із вами."}]}, {"name": "Діалог 2: Попередження на панелі приладів (Електронне ручне гальмо / тиск)", "lines": [{"who": "Ви", "me": true, "no": "Hei! I går dukket det opp en feilmelding på dashbordet om elektrisk parkeringsbrems, og lampa blinker.", "uk": "Привіт! Учора на панелі приладів з'явилося повідомлення про помилку електронного стоянкового гальма, і лампочка блимає."}, {"who": "Механік", "me": false, "no": "Fungerer bremsen fortsatt når du trykker på knappen, eller har den låst seg?", "uk": "Гальмо ще працює, коли ви натискаєте кнопку, чи воно заблокувалося?"}, {"who": "Ви", "me": true, "no": "Den løser ut når jeg kjører, men varsellampa kommer tilbake etter noen minutter.", "uk": "Воно розблоковується, коли я їду, але попереджувальна лампочка повертається через кілька хвилин."}, {"who": "Механік", "me": false, "no": "Det kan være en sensor ved bakhjulet eller lav spenning på batteriet. Vi bør lese ut feilkodene.", "uk": "Це може бути датчик біля заднього колеса або низька напруга акумулятора. Нам варто зчитати коди помилок."}, {"who": "Ви", "me": true, "no": "Hvor fort kan dere ta en feilsøking? Jeg er avhengig av bilen for å kjøre barna.", "uk": "Як швидко ви можете провести діагностику? Я залежу від машини, щоб возити дітей."}, {"who": "Механік", "me": false, "no": "Kom innom i morgen klokka åtte, så kobler vi til diagnoseverktøyet mens du venter.", "uk": "Заїжджайте завтра о восьмій, ми підключимо діагностичний прилад, поки ви чекаєте."}]}, {"name": "Діалог 3: Заміна шин (Dekkskift) та оцінка стану гуми", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg har time til dekkskift klokka ti. Vinterdekkene ligger baki bilen.", "uk": "Привіт! У мене запис на шиномонтаж о десятій. Зимові шини лежать ззаду в машині."}, {"who": "Механік", "me": false, "no": "Flott, bare kjør bilen inn i port nummer to. Vi sjekker samtidig mønsterdybden og balanseringen.", "uk": "Чудово, просто заїжджайте машиною у ворота номер два. Ми водночас перевіримо глибину протектора та балансування."}, {"who": "Ви", "me": true, "no": "Takk! Jeg lurer på om vinterdekkene holder én sesong til, eller om jeg bør kjøpe to nye.", "uk": "Дякую! Мене цікавить, чи витримають зимові шини ще один сезон, чи мені варто купити дві нові."}, {"who": "Механік", "me": false, "no": "Kravet på vinterdekk i Norge er minst tre millimeter. Jeg måler dem nå og gir deg beskjed.", "uk": "Вимога до зимових шин у Норвегії — щонайменше три міліметри. Я поміряю їх зараз і повідомлю вам."}, {"who": "Ви", "me": true, "no": "Husk også å ettertrekke hjulboltene etter femti kilometer, ikke sant?", "uk": "Пам'ятаю, що треба також підтягнути колісні болти через п'ятдесят кілометрів, правда?"}, {"who": "Механік", "me": false, "no": "Helt riktig! Bare sving innom her så gjør vi det gratis på to minutter.", "uk": "Абсолютно вірно! Просто заїдьте сюди, і ми зробимо це безкоштовно за дві хвилини."}]}, {"name": "Діалог 4: Узгодження кошторису після діагностики", "lines": [{"who": "Механік (телефоном)", "me": false, "no": "Hei, dette er fra verkstedet. Vi har funnet årsaken til lyden i forstillingen på Peugeoten din.", "uk": "Привіт, це з автосервісу. Ми знайшли причину стуку в передній підвісці вашого Пежо."}, {"who": "Ви", "me": true, "no": "Så bra! Hva er det som må byttes, og hva blir totalprisen?", "uk": "Як добре! Що саме потрібно замінити і яка буде загальна ціна?"}, {"who": "Механік", "me": false, "no": "Det er ett endeledd og bremseskiver foran som er slitt. Totalt med arbeid og deler kommer det på 5 400 kroner.", "uk": "Зношений один рульовий наконечник і передні гальмівні диски. Разом із роботою та деталями це вийде 5 400 крон."}, {"who": "Ви", "me": true, "no": "Er merverdiavgift inkludert i den prisen, og har dere delene på lager?", "uk": "Чи включено ПДВ у цю ціну і чи є у вас запчастини на складі?"}, {"who": "Механік", "me": false, "no": "Ja, det er inkludert moms, og vi får delene levert i morgen tidlig.", "uk": "Так, це з урахуванням ПДВ, і деталі нам доставлять завтра вранці."}, {"who": "Ви", "me": true, "no": "Greit, da setter dere i gang med reparasjonen. Takk for at du ringte!", "uk": "Добре, тоді починайте ремонт. Дякую, що зателефонували!"}]}, {"name": "Діалог 5: Купівля запчастин або лампочок в автомагазині", "lines": [{"who": "Ви", "me": true, "no": "Hei! Nærlyset på venstre side foran har gått. Har dere riktig pære til denne bilen?", "uk": "Привіт! Перегоріло ближнє світло з лівого боку спереду. Чи є у вас потрібна лампочка до цієї машини?"}, {"who": "Продавець", "me": false, "no": "Ja, bare gi meg registreringsnummeret så slår jeg det opp i systemet.", "uk": "Так, просто дайте мені реєстраційний номер, і я перевірю в системі."}, {"who": "Ви", "me": true, "no": "Det er KH 45821. Jeg tror det er en H7-pære.", "uk": "Це KH 45821. Я думаю, що це лампочка H7."}, {"who": "Продавець", "me": false, "no": "Stemmer, det er H7. Det lønner seg ofte å bytte begge sider samtidig siden den andre også snart ryker.", "uk": "Вірно, це H7. Часто варто міняти обидві сторони одночасно, бо інша теж скоро перегорить."}, {"who": "Ви", "me": true, "no": "Godt tips, da tar jeg en pakke med to pærer.", "uk": "Хороша порада, тоді я візьму упаковку з двома лампочками."}, {"who": "Продавець", "me": false, "no": "Vær så god, her er den. Husk å ikke ta på selve glasset med fingrene når du monterer den.", "uk": "Будь ласка, ось вона. Пам'ятайте не торкатися самого скла пальцями під час встановлення."}]}]}, {"id": "transport", "title": "8. Громадський транспорт, пором та поїздки", "goal": "Уточнення розкладу, стикувань автобуса й порома, зональних квитків та маршрутів.", "phrases": [{"no": "Unnskyld, går denne bussen via Tau og gjennom Ryfast-tunnelen til Stavanger?", "uk": "Вибачте, цей автобус іде через Тау і через тунель Рюфаст до Ставангера?"}, {"no": "Hvor må jeg bytte buss for å komme til Sandnes sentrum?", "uk": "Де мені потрібно пересісти на інший автобус, щоб дістатися центру Саннеса?"}, {"no": "Jeg har kjøpt periodebillett for én sone i Kolumbus-appen.", "uk": "Я купив проїзний на одну зону в додатку Kolumbus."}, {"no": "Må jeg kjøpe tilleggsbillett når jeg reiser over til neste sone?", "uk": "Чи потрібно мені купувати додатковий квиток, коли я їду в наступну зону?"}, {"no": "Venter ferga hvis bussen blir noen minutter forsinket på grunn av veiarbeid?", "uk": "Чи чекає пором, якщо автобус запізниться на кілька хвилин через дорожні роботи?"}, {"no": "Hvor mange holdeplasser er det igjen til sykehuset?", "uk": "Скільки зупинок залишилося до лікарні?"}, {"no": "Kan jeg ta med barnevogn eller sykkel om bord på denne bussen?", "uk": "Чи можу я взяти дитячий візок або велосипед на борт цього автобуса?"}, {"no": "Beklager, jeg trykket på stoppknappen litt sent – kan jeg gå av på neste?", "uk": "Вибачте, я натиснув кнопку зупинки трохи пізно — чи можу вийти на наступній?"}, {"no": "Hvilken plattform går ekspressbussen fra på terminalen?", "uk": "З якої платформи відправляється експрес-автобус на терміналі?"}, {"no": "Tusen takk for hjelpen og god tur videre!", "uk": "Дуже дякую за допомогу і щасливої дороги далі!"}], "myQuestions": [{"no": "Gjelder denne billetten også på hurtigbåten eller lokaltoget?", "uk": "Чи діє цей квиток також на швидкісному катері або місцевому потязі?"}, {"no": "Hvor lang tid tar turen fra Årdal til Stavanger sentrum?", "uk": "Скільки часу займає поїздка з Ордала до центру Ставангера?"}, {"no": "Når går siste buss tilbake om kvelden på hverdager?", "uk": "О котрій годині йде останній автобус назад увечері в будні дні?"}, {"no": "Får barn under seks år reise gratis sammen med en voksen?", "uk": "Чи подорожують діти до шести років безкоштовно разом із дорослим?"}, {"no": "Kan jeg kjøpe billett med kort om bord, eller er det billigere i appen?", "uk": "Чи можу я купити квиток карткою на борту, чи в додатку дешевше?"}, {"no": "Hvilken side av veien går bussen i motsatt retning fra?", "uk": "З якого боку дороги відправляється автобус у зворотному напрямку?"}], "theirQuestions": [{"qNo": "Kan du vise gyldig billett eller QR-kode i appen?", "qUk": "Чи можете ви показати дійсний квиток або QR-код у додатку?", "aNo": "Ja, her er QR-koden på mobilen min.", "aUk": "Так, ось QR-код на моєму телефоні."}, {"qNo": "Hvor langt skal du reise i dag?", "qUk": "Як далеко ви їдете сьогодні?", "aNo": "Jeg skal helt til endeholdeplassen ved Byterminalen.", "aUk": "Я їду аж до кінцевої зупинки біля Міського терміналу."}, {"qNo": "Reiser du som fotpassasjer eller har du med bil på ferga?", "qUk": "Ви подорожуєте як піший пасажир чи берете машину на пором?", "aNo": "Jeg reiser uten bil i dag, bare med ryggsekk.", "aUk": "Сьогодні я подорожую без машини, лише з рюкзаком."}, {"qNo": "Har du sjekket reiseplanleggeren i Entur eller Kolumbus-appen?", "qUk": "Ви перевіряли планувальник маршрутів у додатку Entur або Kolumbus?", "aNo": "Ja, jeg så overgangen der, men ville bare dobbeltsjekke med deg.", "aUk": "Так, я бачив пересадку там, але хотів просто ще раз уточнити у вас."}, {"qNo": "Skal dere av på denne holdeplassen?", "qUk": "Ви виходите на цій зупинці?", "aNo": "Nei, vi skal av på neste stopp ved skolen.", "aUk": "Ні, ми виходимо на наступній зупинці біля школи."}, {"qNo": "Har dere billett til alle barna over seks år?", "qUk": "Чи є у вас квитки для всіх дітей старше шести років?", "aNo": "Ja, jeg har kjøpt barnebillett til begge de eldste i appen.", "aUk": "Так, я купив дитячі квитки для обох старших у додатку."}], "dialogues": [{"name": "Діалог 1: Пересадка з автобуса на пором (Hjelmeland – Nesvik)", "lines": [{"who": "Ви", "me": true, "no": "Unnskyld, rekker vi ferga over til Nesvik hvis denne bussen er ti minutter forsinket?", "uk": "Вибачте, чи встигнемо ми на пором до Несвіка, якщо цей автобус запізнюється на десять хвилин?"}, {"who": "Водій", "me": false, "no": "Ja, slapp helt av. Fergemannskapet får beskjed og venter på korresponderende buss.", "uk": "Так, не хвилюйтеся. Екіпаж порома отримує повідомлення і чекає на стикувальний автобус."}, {"who": "Ви", "me": true, "no": "Så betryggende! Og når vi kommer over på andre siden, står bussen videre klar der?", "uk": "Як заспокійливо! А коли ми переправимося на інший бік, автобус далі вже стоїть там готовий?"}, {"who": "Водій", "me": false, "no": "Ja, den står rett ved fergekaia og venter til alle fotpassasjerene har gått om bord.", "uk": "Так, він стоїть прямо біля причалу порома і чекає, поки всі піші пасажири сядуть на борт."}, {"who": "Ви", "me": true, "no": "Tusen takk for god informasjon!", "uk": "Дуже дякую за хорошу інформацію!"}, {"who": "Водій", "me": false, "no": "Bare hyggelig, ha en fin reise!", "uk": "Будь ласка, гарної подорожі!"}]}, {"name": "Діалог 2: Покупка квитка через Ryfast та запитання про зони", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg har månedskort for én sone. Holder det når jeg tar bussen gjennom tunnelen til Stavanger?", "uk": "Привіт! У мене місячний проїзний на одну зону. Чи вистачає його, коли я їду автобусом через тунель до Ставангера?"}, {"who": "Водій", "me": false, "no": "Nei, da krysser du sonegrensen, så du må kjøpe en tilleggsbillett for én ekstra sone i appen.", "uk": "Ні, тоді ви перетинаєте межу зони, тож потрібно купити додатковий квиток на одну зону в додатку."}, {"who": "Ви", "me": true, "no": "Skjønner. Hvordan velger jeg det i Kolumbus-appen?", "uk": "Зрозуміло. Як мені обрати це в додатку Kolumbus?"}, {"who": "Водій", "me": false, "no": "Du trykker på periodebilletten din og velger «Kjøp tillegg», så koster det bare rundt tjue kroner.", "uk": "Ви натискаєте на свій проїзний і обираєте «Купити доповнення», це коштує лише близько двадцяти крон."}, {"who": "Ви", "me": true, "no": "Så enkelt og billig! Jeg gjør det med en gang før jeg setter meg.", "uk": "Так просто і дешево! Я зроблю це одразу, перш ніж сісти."}, {"who": "Водій", "me": false, "no": "Flott, god tur!", "uk": "Чудово, щасливої дороги!"}]}, {"name": "Діалог 3: Подорож з родиною та пільги на вихідних", "lines": [{"who": "Ви", "me": true, "no": "Hei! Stemmer det at man kan ta med barn gratis på bussen i helgene i Rogaland?", "uk": "Привіт! Чи правда, що у вихідні в Ругаланні можна брати дітей безкоштовно в автобус?"}, {"who": "Водій", "me": false, "no": "Ja, på lørdager og søndager kan en voksen med gyldig billett ta med opptil fire barn under 18 år gratis.", "uk": "Так, по суботах і неділях один дорослий із дійсним квитком може взяти до чотирьох дітей віком до 18 років безкоштовно."}, {"who": "Ви", "me": true, "no": "Det er jo fantastisk for familier! Trenger jeg å trykke inn noe spesielt i appen for barna?", "uk": "Це ж фантастично для сімей! Чи потрібно мені натискати щось особливе в додатку для дітей?"}, {"who": "Водій", "me": false, "no": "Nei, det holder at du har din egen billett klar ved eventuell billettkontroll.", "uk": "Ні, достатньо, щоб у вас був готовий власний квиток на випадок перевірки."}, {"who": "Ви", "me": true, "no": "Tusen takk! Da blir det mye rimeligere for oss å ta turer til byen.", "uk": "Дуже дякую! Тоді нам буде набагато вигідніше їздити в місто."}, {"who": "Водій", "me": false, "no": "Ja, det er et kjempebra tilbud. Velkommen om bord!", "uk": "Так, це чудова пропозиція. Ласкаво просимо на борт!"}]}, {"name": "Діалог 4: Забута річ в автобусі (Hittegods)", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg glemte dessverre en blå ryggsekk på buss nummer 100 for en halvtime siden. Hvem kan jeg kontakte?", "uk": "Привіт! Я, на жаль, забув синій рюкзак в автобусі номер 100 пів години тому. З ким я можу зв'язатися?"}, {"who": "Диспетчер", "me": false, "no": "Hvilken holdeplass gikk du av på, og hvilken retning kjørte bussen?", "uk": "На якій зупинці ви вийшли і в якому напрямку їхав автобус?"}, {"who": "Ви", "me": true, "no": "Jeg gikk av ved Jørpeland terminal klokka kvart over to.", "uk": "Я вийшов біля терміналу Йорпеланд о чотирнадцятій п'ятнадцять."}, {"who": "Диспетчер", "me": false, "no": "Da ringer jeg sjåføren direkte nå så han kan sjekke bakerst i bussen ved neste stopp.", "uk": "Тоді я зателефоную водієві напряму зараз, щоб він перевірив у кінці автобуса на наступній зупинці."}, {"who": "Ви", "me": true, "no": "Tusen takk! Det ligger noen viktige bøker og en lader i sekken.", "uk": "Дуже дякую! У рюкзаку лежать важливі книжки та зарядний пристрій."}, {"who": "Диспетчер", "me": false, "no": "Sjåføren fant den! Du kan hente den på bussgarasjen eller når bussen returnerer klokka fire.", "uk": "Водій знайшов його! Ви можете забрати його в автобусному парку або коли автобус повернеться о четвертій."}]}, {"name": "Діалог 5: Поїздка потягом (Jærbanen / Sørlandsbanen) та вибір місця", "lines": [{"who": "Ви", "me": true, "no": "Unnskyld, er dette setet ledig, eller er det reservert?", "uk": "Вибачте, це місце вільне чи зарезервоване?"}, {"who": "Пасажир", "me": false, "no": "Det er helt ledig, det er bare å sette seg!", "uk": "Воно абсолютно вільне, сміливо сідайте!"}, {"who": "Ви", "me": true, "no": "Takk! Vet du om dette toget stopper på Bryne før det går videre sørover?", "uk": "Дякую! Чи знаєте ви, чи зупиняється цей потяг у Брюне, перш ніж їхати далі на південь?"}, {"who": "Пасажир", "me": false, "no": "Ja, det stopper på Sandnes, Klepp og Bryne. Det tar cirka tjuefem minutter fra Stavanger.", "uk": "Так, він зупиняється в Саннесі, Клеппі та Брюне. Це займає близько двадцяти п'яти хвилин від Ставангера."}, {"who": "Ви", "me": true, "no": "Flott, jeg skal nemlig besøke noen venner der.", "uk": "Чудово, я якраз їду провідати там друзів."}, {"who": "Пасажир", "me": false, "no": "Så hyggelig, god tur!", "uk": "Як приємно, гарної поїздки!"}]}]}, {"id": "neighbors", "title": "9. Сусіди, оренда житла та побут", "goal": "Знайомство з сусідами, сортування сміття, прибирання снігу, дрібний ремонт та оренда.", "phrases": [{"no": "Hei! Vi er de nye naboene deres som nettopp har flyttet inn i huset ved siden av.", "uk": "Привіт! Ми ваші нові сусіди, які щойно заселилися в будинок поруч."}, {"no": "Hvilken ukedag tømmes dunkene for restavfall, papir og matavfall?", "uk": "У який день тижня вивозять баки для змішаних відходів, паперу та харчових відходів?"}, {"no": "Hvor leverer man spesialavfall, maling og gammel elektronikk her i kommunen?", "uk": "Куди тут у комуні здають спеціальні відходи, фарбу та стару електроніку?"}, {"no": "Si bare ifra hvis dere trenger hjelp til å måke snø eller bære noe tungt.", "uk": "Просто дайте знати, якщо вам потрібна допомога розчистити сніг або перенести щось важке."}, {"no": "Vi skal ha en liten familiebursdag på lørdag, håper det går fint med litt ekstra lyd.", "uk": "У нас буде невеликий сімейний день народження в суботу, сподіваюся, ви не проти невеликого додаткового шуму."}, {"no": "Det har begynt å dryppe litt fra krana på badet – bør vi kontakte rørlegger?", "uk": "Із крана у ванній почало трохи капати — чи варто нам звернутися до сантехніка?"}, {"no": "Jeg har klippet plenen på vår side – skal jeg ta kanten mot hekken samtidig?", "uk": "Я підстриг газон на нашому боці — чи підстригти край біля живоплоту водночас?"}, {"no": "Kan jeg låne en stige eller en høytrykksspyler av deg en liten time?", "uk": "Чи можу я позичити в тебе драбину або мийку високого тиску на одну годинку?"}, {"no": "Vi reiser bort i helga, så det er fint om dere kaster et blikk på huset.", "uk": "Ми їдемо на вихідні, тож буде чудово, якщо ви приглянете за будинком."}, {"no": "Det er så stille, trygt og hyggelig å bo her i nabolaget.", "uk": "Тут у районі так тихо, безпечно і приємно жити."}], "myQuestions": [{"no": "Har dere en felles snøfreser i gata, eller måker hver enkelt sin oppkjørsel?", "uk": "У вас на вулиці є спільний снігоприбирач, чи кожен розчищає свій під'їзд сам?"}, {"no": "Hvilken strømleverandør og internettløsning fungerer best her i området?", "uk": "Який постачальник електроенергії та інтернет-рішення працюють найкраще тут у районі?"}, {"no": "Hvor er nærmeste gjenvinningsstasjon, og når har den åpent?", "uk": "Де найближча станція переробки відходів і коли вона відчинена?"}, {"no": "Er det greit at vi parkerer gjestebilen langs kanten her på lørdag?", "uk": "Чи нормально, якщо ми припаркуємо гостьову машину вздовж краю тут у суботу?"}, {"no": "Hvem har ansvaret for vedlikehold av varmepumpa i utleieboligen?", "uk": "Хто відповідає за обслуговування теплового насоса в орендованому житлі?"}, {"no": "Arrangeres det felles vårdugnad i nabolaget?", "uk": "Чи організовується спільна весняна толока в районі?"}], "theirQuestions": [{"qNo": "Velkommen til gata! Hvor kommer dere fra, og hvordan trives dere så langt?", "qUk": "Ласкаво просимо на нашу вулицю! Звідки ви і як вам тут поки що подобається?", "aNo": "Tusen takk! Vi er fra Ukraina, og vi stortrives allerede med naturen og roen her.", "aUk": "Дуже дякую! Ми з України, і нам уже надзвичайно подобаються природа та спокій тут."}, {"qNo": "Har dere fått tømmekalenderen for søppel i postkassa eller på app?", "qUk": "Чи отримали ви календар вивозу сміття в поштову скриньку або в додатку?", "aNo": "Ja, jeg lastet ned appen som sender varsel kvelden før tømming.", "aUk": "Так, я завантажив додаток, який надсилає сповіщення ввечері перед вивозом."}, {"qNo": "Har dere nok ved til vinteren, eller vet dere hvor man får kjøpt tørr ved lokalt?", "qUk": "Чи вистачає вам дров на зиму, чи знаєте, де купити сухі дрова поблизу?", "aNo": "Vi har fått tak i bjørkeved, men tar gjerne imot tips om gode lokale leverandører.", "aUk": "Ми вже дістали березові дрова, але із задоволенням приймемо поради щодо хороших місцевих постачальників."}, {"qNo": "Går barna på skolen her i bygda?", "qUk": "Чи ходять діти до школи тут у селищі?", "aNo": "Ja, de to eldste går på barneskolen her, og minstemann går i barnehagen rett nedi veien.", "aUk": "Так, двоє старших ходять до початкової школи тут, а наймолодший — у дитсадок трохи нижче по дорозі."}, {"qNo": "Fungerer varmepumpa og vedovnen som de skal i huset?", "qUk": "Чи працюють тепловий насос і дров'яна піч як слід у будинку?", "aNo": "Ja, begge deler varmer veldig godt, og vi lufter ut jevnlig for godt inneklima.", "aUk": "Так, обидва гріють дуже добре, і ми регулярно провітрюємо для хорошого мікроклімату."}, {"qNo": "Si ifra hvis dere mangler noe verktøy nå i innflyttingsfasen!", "qUk": "Дайте знати, якщо вам бракує якихось інструментів зараз на етапі заселення!", "aNo": "Tusen takk, det er utrolig snilt av dere!", "aUk": "Дуже дякую, це неймовірно люб'язно з вашого боку!"}], "dialogues": [{"name": "Діалог 1: Знайомство з сусідами та розмова про сортування сміття", "lines": [{"who": "Сусід", "me": false, "no": "Hei! Jeg tenkte jeg måtte hilse på dere nå som dere har flyttet inn. Jeg heter Anders og bor i huset over veien.", "uk": "Привіт! Я подумав, що маю привітатися з вами тепер, коли ви заселилися. Мене звати Андерс, і я живу в будинку через дорогу."}, {"who": "Ви", "me": true, "no": "Hei Anders! Veldig hyggelig å hilse på deg, jeg heter Serhii. Vi har akkurat fått det meste på plass inne.", "uk": "Привіт, Андерсе! Дуже приємно познайомитися, мене звати Сергій. Ми щойно розставили майже все всередині."}, {"who": "Сусід", "me": false, "no": "Så bra! Bare spør hvis det er noe praktisk dere lurer på her i bygda.", "uk": "Дуже добре! Просто питайте, якщо вас цікавить щось практичне тут у селищі."}, {"who": "Ви", "me": true, "no": "Takk! Faktisk lurer jeg på én ting: hvor kaster vi glass og metallemballasje?", "uk": "Дякую! Насправді мене цікавить одна річ: куди ми викидаємо скло та металеву упаковку?"}, {"who": "Сусід", "me": false, "no": "Det står returpunkter nede ved matbutikken. Hjemme sorterer vi bare matavfall, papir, plast og restavfall.", "uk": "Пункти прийому стоять унизу біля продуктового магазину. Вдома ми сортуємо лише харчові відходи, папір, пластик і змішане сміття."}, {"who": "Ви", "me": true, "no": "Kjempefint, da har vi full kontroll på det!", "uk": "Чудово, тоді ми все тримаємо під контролем!"}]}, {"name": "Діалог 2: Спільна робота біля будинку — сніг та позика інструменту", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg ser du har en skikkelig god snøfreser. Har du tid til å ta den lille kanten nederst i innkjørselen vår også?", "uk": "Привіт! Я бачу, у тебе справді хороший снігоприбирач. Чи маєш ти час прибрати той невеликий вал снігу внизу нашого заїзду також?"}, {"who": "Сусід", "me": false, "no": "Selvsagt! Den brøytekanten fra traktoren er blytung å ta med spade. Jeg fikser det på to minutter.", "uk": "Звісно! Цей сніговий вал від трактора важкий як свинець, щоб прибирати лопатою. Я зроблю це за дві хвилини."}, {"who": "Ви", "me": true, "no": "Tusen takk! Jeg har måkt resten for hånd, men akkurat den isklumpen var hard.", "uk": "Дуже дякую! Я розчистив решту вручну, але саме ця крижана брила була твердою."}, {"who": "Сусід", "me": false, "no": "Bare hyggelig! Du kan forresten låne isskrapa og snøskuffa mi når som helst.", "uk": "Будь ласка! До речі, ти можеш позичати мій льодоруб і снігову лопату в будь-який час."}, {"who": "Ви", "me": true, "no": "Takk for det! Si ifra hvis dere trenger hjelp med noe i hagen til våren.", "uk": "Дякую за це! Дай знати, якщо вам знадобиться допомога з чимось у саду навесні."}, {"who": "Сусід", "me": false, "no": "Det skal jeg huske på, god nabohjelp er gull verdt!", "uk": "Я запам'ятаю це, хороша сусідська допомога на вагу золота!"}]}, {"name": "Діалог 3: Повідомлення орендодавцю (Utleier) про побутову проблему", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg ringer for å gi beskjed om at varmtvannsberederen i kjelleren drypper litt fra sikkerhetsventilen.", "uk": "Привіт! Я телефоную, щоб повідомити, що бойлер у підвалі трохи капає із запобіжного клапана."}, {"who": "Орендодавець", "me": false, "no": "Takk for at du sier ifra med en gang! Er det mye vann på gulvet?", "uk": "Дякую, що повідомили одразу! Чи багато води на підлозі?"}, {"who": "Ви", "me": true, "no": "Nei, jeg satte en bøtte under så gulvet er helt tørt, men ventilen bør nok sjekkes.", "uk": "Ні, я поставив відро знизу, тож підлога суха, але клапан, мабуть, варто перевірити."}, {"who": "Орендодавець", "me": false, "no": "Veldig lurt! Jeg ringer rørleggeren i morgen tidlig så han kan komme og bytte ventilen.", "uk": "Дуже розумно! Я зателефоную сантехніку завтра вранці, щоб він прийшов і замінив клапан."}, {"who": "Ви", "me": true, "no": "Passer det at han kommer etter klokka tre når jeg er hjemme fra skolen?", "uk": "Чи підійде, якщо він прийде після третьої години, коли я буду вдома після навчання?"}, {"who": "Орендодавець", "me": false, "no": "Ja, jeg gir ham nummeret ditt slik at dere avtaler nøyaktig tidspunkt.", "uk": "Так, я дам йому ваш номер, щоб ви узгодили точний час."}]}, {"name": "Діалог 4: Попередження сусідів про гостей та дитяче свято", "lines": [{"who": "Ви", "me": true, "no": "Hei! Jeg ville bare si ifra at vi feirer bursdagen til sønnen vår på lørdag ettermiddag fra klokka to til seks.", "uk": "Привіт! Я просто хотів попередити, що ми святкуємо день народження нашого сина в суботу по обіді з другої до шостої години."}, {"who": "Сусідка", "me": false, "no": "Så koselig! Gratulerer så mye med dagen til ham!", "uk": "Як затишно! Щиро вітаємо його з днем народження!"}, {"who": "Ви", "me": true, "no": "Takk! Det kommer rundt åtte barn, så det kan bli litt liv og lek i hagen hvis været er fint.", "uk": "Дякую! Прийде близько восьми дітей, тож у саду може бути трохи гамірно та весело, якщо погода буде гарною."}, {"who": "Сусідка", "me": false, "no": "Det er bare hyggelig med barnelatter i gata! Det gjør ingenting i det hele tatt.", "uk": "Дитячий сміх на вулиці — це лише приємно! Це зовсім не заважає."}, {"who": "Ви", "me": true, "no": "Så fint at du sier det. Ha en riktig god helg!", "uk": "Як приємно, що ви це кажете. Гарних вам вихідних!"}, {"who": "Сусідка", "me": false, "no": "Takk i like måte, og kos dere masse på festen!", "uk": "Навзаєм, і чудово вам повеселитися на святі!"}]}, {"name": "Діалог 5: Розмова про дрова та ефективне опалення взимку", "lines": [{"who": "Сусід", "me": false, "no": "Jeg ser dere fyrer godt i ovnen om kveldene! Har dere fått tak i nok bjørkeved?", "uk": "Я бачу, ви добре топите піч вечорами! Чи дістали ви достатньо березових дров?"}, {"who": "Ви", "me": true, "no": "Ja, vi kjøpte to storsekker i høst, og bjørk brenner veldig jevnt og gir mye varme.", "uk": "Так, ми купили два великі мішки восени, і береза горить дуже рівно та дає багато тепла."}, {"who": "Сусід", "me": false, "no": "Helt enig. Jeg blander litt furu og osp når jeg tenner opp, og så legger jeg på bjørk når det er god glør.", "uk": "Повністю згоден. Я змішую трохи сосни й осики, коли розпалюю, а потім кладу березу, коли вже є хороший жар."}, {"who": "Ви", "me": true, "no": "Det gjør jeg også! Og jeg passer alltid på å ha god trekk i starten så det ikke ryker.", "uk": "Я теж так роблю! І завжди стежу, щоб на початку була хороша тяга, аби не диміло."}, {"who": "Сусід", "me": false, "no": "Det er det viktigste for både pipa og miljøet. Si ifra hvis dere vil være med på felles vedbestilling til neste år.", "uk": "Це найважливіше і для димоходу, і для довкілля. Дайте знати, якщо захочете долучитися до спільного замовлення дров наступного року."}, {"who": "Ви", "me": true, "no": "Ja gjerne, det blir sikkert billigere med felles levering!", "uk": "Так, із задоволенням, зі спільною доставкою точно буде дешевше!"}]}]}, {"id": "hobby", "title": "10. Хобі, природа (Friluftsliv) та творчість", "goal": "Розмова про походи в гори, риболовлю, 3D-друк, місцеві традиції та активний відпочинок.", "phrases": [{"no": "I helga liker vi å dra på fjelltur med hele familien og registrere topper.", "uk": "На вихідних ми любимо ходити в гори всією родиною та реєструвати вершини."}, {"no": "Vi har alltid med oss matpakke, kvikklunsj og varm drikke i sekken.", "uk": "Ми завжди беремо із собою бутерброди, шоколадку Kvikklunsj та гарячий напій у рюкзаку."}, {"no": "Hvilken tursti vil du anbefale hvis vi vil ha fin utsikt uten at det er for bratt?", "uk": "Яку туристичну стежку ви б порекомендували, якщо ми хочемо гарний краєвид, але щоб не було надто круто?"}, {"no": "På fritida driver jeg med 3D-printing og designer egne lamper og dekor.", "uk": "У вільний час я займаюся 3D-друком і проєктую власні лампи та декор."}, {"no": "Jeg liker også å fiske fra land i fjorden med sluk eller pilk.", "uk": "Я також люблю рибалити з берега у фіорді на блешню або пілкер."}, {"no": "Utsikten over fjorden fra toppen var helt magisk i dag!", "uk": "Краєвид на фіорд із вершини був сьогодні просто магічним!"}, {"no": "Husk å lukke grinda etter deg når du går gjennom beitemark med sauer.", "uk": "Не забувайте зачиняти хвіртку за собою, коли йдете через пасовище з вівцями."}, {"no": "Vi deltok på julemarkedet med håndlagde produkter, og folk var veldig nysgjerrige.", "uk": "Ми брали участь у різдвяному ярмарку з виробами ручної роботи, і людям було дуже цікаво."}, {"no": "Har du noen gode tips til fiskeplasser der det er dypt nok fra land?", "uk": "Чи маєш ти якісь хороші поради щодо рибальських місць, де достатньо глибоко з берега?"}, {"no": "Det er utrolig fint hvordan naturen her gir energi etter en lang uke.", "uk": "Неймовірно приємно, як тутешня природа заряджає енергією після довгого тижня."}], "myQuestions": [{"no": "Hvor lang tid tar det å gå opp til toppen i normalt tempo med barn?", "uk": "Скільки часу займає підйом на вершину у звичайному темпі з дітьми?"}, {"no": "Er stien godt merket med røde T-er eller varder hele veien?", "uk": "Чи добре промаркована стежка червоними літерами T або турами з каміння на всьому шляху?"}, {"no": "Hvor er det best å parkere ved startpunktet for turen?", "uk": "Де найкраще припаркуватися біля стартової точки маршруту?"}, {"no": "Hvilken fisk biter best i fjorden på denne tiden av året?", "uk": "Яка риба найкраще клює у фіорді в цю пору року?"}, {"no": "Trenger man fiskekort for å fiske i det ferskvannet oppe i dalen?", "uk": "Чи потрібна рибальська ліцензія (fiskekort), щоб ловити в тому прісному озері в долині?"}, {"no": "Hvilke lokale arrangementer eller markeder pleier å være populære her?", "uk": "Які місцеві заходи або ярмарки зазвичай популярні тут?"}], "theirQuestions": [{"qNo": "Hvilke fjelltopper i området har dere allerede vært på?", "qUk": "На яких гірських вершинах у цьому районі ви вже побували?", "aNo": "Vi har gått flere fine turer rundt Årdal, Helgøy og mot Ådnanesnuten, og vi bruker Fjelltoppjakten.", "aUk": "Ми сходили в кілька чудових походів навколо Ордала, Хельгьой та в бік Однеснутен, і користуємося додатком Fjelltoppjakten."}, {"qNo": "Hva slags ting lager du på 3D-printeren din?", "qUk": "Які саме речі ти виготовляєш на своєму 3D-принтері?", "aNo": "Jeg designer og printer moderne bordlamper, sesongpynt, magneter og leker under navnet Lagvis.", "aUk": "Я проєктую та друкую сучасні настільні лампи, сезонний декор, магніти та іграшки під назвою Lagvis."}, {"qNo": "Har du fått noen stor fangst i fjorden i det siste?", "qUk": "Чи спіймав ти якийсь великий улов у фіорді останнім часом?", "aNo": "Jeg har fått fin makrell og lyr fra land, som ble kjempegod til middag.", "aUk": "Я спіймав хорошу скумбрію та сайду з берега, які вийшли надзвичайно смачними на вечерю."}, {"qNo": "Liker barna å gå på tur i skog og mark?", "qUk": "Чи люблять діти ходити в походи в ліс і гори?", "aNo": "Ja, spesielt når vi finner bær underveis eller tenner bål på rastplassen.", "aUk": "Так, особливо коли ми знаходимо ягоди дорогою або розводимо багаття на місці привалу."}, {"qNo": "Bruker du UT.no for å planlegge nye turruter?", "qUk": "Чи користуєшся ти UT.no для планування нових туристичних маршрутів?", "aNo": "Ja, UT.no er kjempenyttig for å se lengde, høydemeter og vanskelighetsgrad.", "aUk": "Так, UT.no надзвичайно корисний, щоб подивитися довжину, набір висоти та рівень складності."}, {"qNo": "Har du prøvd å fiske i fjellvann også, eller mest i sjøen?", "qUk": "Чи пробував ти рибалити в гірських озерах також, чи переважно в морі?", "aNo": "Mest i sjøen siden det er gratis for alle, men jeg har lyst til å prøve fjellørret til sommeren.", "aUk": "Переважно в морі, оскільки це безкоштовно для всіх, але влітку хочу спробувати зловити гірську форель."}], "dialogues": [{"name": "Діалог 1: Зустріч на гірській стежці та обговорення маршруту", "lines": [{"who": "Турист", "me": false, "no": "Hei! Er det langt igjen opp til toppen herfra?", "uk": "Привіт! Чи далеко ще до вершини звідси?"}, {"who": "Ви", "me": true, "no": "Hei! Nei, det er bare rundt femten minutter igjen. Etter den neste kneika ser du varden og hele fjorden.", "uk": "Привіт! Ні, залишилося лише близько п'ятнадцяти хвилин. Після наступного підйому ви побачите кам'яний тур і весь фіорд."}, {"who": "Турист", "me": false, "no": "Så deilig å høre! Hvordan er stien nedover på den andre siden?", "uk": "Як приємно це чути! Яка стежка вниз з іншого боку?"}, {"who": "Ви", "me": true, "no": "Den er litt bratt og sleip på grunn av regnet i går, så det er lurt å gå forsiktig over svabergene.", "uk": "Вона трохи крута і слизька через учорашній дощ, тож варто йти обережно по гладких скелях."}, {"who": "Турист", "me": false, "no": "Takk for advarselen! Har dere hatt en fin tur?", "uk": "Дякую за попередження! У вас була гарна прогулянка?"}, {"who": "Ви", "me": true, "no": "Ja, helt topp! God tur videre oppover!", "uk": "Так, просто супер! Гарного підйому далі!"}]}, {"name": "Діалог 2: На різдвяному ярмарку — презентація власних 3D-виробів", "lines": [{"who": "Відвідувач", "me": false, "no": "Hei! For noen stilige lamper! Er det du som har laget disse selv?", "uk": "Привіт! Які стильні лампи! Це ти сам їх зробив?"}, {"who": "Ви", "me": true, "no": "Hei og takk! Ja, jeg designer modellene og 3D-printer dem hjemme i Årdal med miljøvennlig materiale.", "uk": "Привіт і дякую! Так, я сам проєктую моделі та друкую їх на 3D-принтері вдома в Ордалі з екологічного матеріалу."}, {"who": "Відвідувач", "me": false, "no": "Så imponerende! Lyset gjennom mønsteret gir en veldig varm og koselig stemning.", "uk": "Як вражаюче! Світло крізь візерунок створює дуже теплу й затишну атмосферу."}, {"who": "Ви", "me": true, "no": "Ja, det passer perfekt til mørke vinterkvelder. Du kan også skanne QR-koden her for å se hele katalogen vår.", "uk": "Так, це ідеально підходить для темних зимових вечорів. Ви також можете відсканувати QR-код тут, щоб переглянути весь наш каталог."}, {"who": "Відвідувач", "me": false, "no": "Lager du også spesialbestillinger med firmalogo eller egne farger?", "uk": "Чи робиш ти також спецзамовлення з логотипом компанії або у власних кольорах?"}, {"who": "Ви", "me": true, "no": "Absolutt! Det er bare å ta kontakt, så lager vi et forslag tilpasset deres ønsker.", "uk": "Безумовно! Просто звертайтеся, і ми підготуємо пропозицію відповідно до ваших побажань."}]}, {"name": "Діалог 3: Риболовля з пірса — обмін досвідом із місцевими", "lines": [{"who": "Ви", "me": true, "no": "Hei! Har det vært noe bett her i kveld?", "uk": "Привіт! Чи був якийсь кльов тут сьогодні ввечері?"}, {"who": "Рибалка", "me": false, "no": "Ja, jeg dro opp to fine lyr for tjue minutter siden. De sto ganske dypt ute ved marbakken.", "uk": "Так, я витягнув дві гарні сайди двадцять хвилин тому. Вони стояли досить глибоко біля підводного схилу."}, {"who": "Ви", "me": true, "no": "Hvilken vekt på pilken bruker du når det er litt strøm her?", "uk": "Яку вагу пілкера ти використовуєш, коли тут є невелика течія?"}, {"who": "Рибалка", "me": false, "no": "Jeg bruker en blank eller grønn pilk på 40 til 60 gram og lar den synke helt til bunns før jeg sveiver inn.", "uk": "Я використовую блискучий або зелений пілкер на 40–60 грамів і даю йому опуститися на саме дно, перш ніж підмотувати."}, {"who": "Ви", "me": true, "no": "Jeg har akkurat en 50-grams sluk i skrinet mitt, så jeg prøver den med en gang!", "uk": "У мене якраз є 50-грамова блешня в коробці, тож спробую її негайно!"}, {"who": "Рибалка", "me": false, "no": "Gjør det! Husk å sjekke minstemålet hvis du får torsk.", "uk": "Зроби це! Не забудь перевірити мінімальний дозволений розмір, якщо зловиш тріску."}]}, {"name": "Діалог 4: Запис дітей на спортивну секцію (Idrettslag) та BUA", "lines": [{"who": "Ви", "me": true, "no": "Hei! Sønnen vår har lyst til å begynne på fotball eller ski i idrettslaget. Hvordan melder vi ham på?", "uk": "Привіт! Наш син хоче почати займатися футболом або лижами в спортивному клубі. Як нам його записати?"}, {"who": "Тренер", "me": false, "no": "Så gøy! Dere registrerer ham bare i Spond-appen, og de første treningene er helt gratis å prøve.", "uk": "Як класно! Просто зареєструйте його в додатку Spond, а перші тренування абсолютно безкоштовні для проби."}, {"who": "Ви", "me": true, "no": "Vi har ikke kjøpt langrennski ennå siden barna vokser så fort. Finnes det utlånsordning her?", "uk": "Ми ще не купили бігові лижі, бо діти так швидко ростуть. Чи є тут прокат спорядження?"}, {"who": "Тренер", "me": false, "no": "Ja! På BUA i kommunen kan dere låne ski, skøyter og annet sportsutstyr helt gratis i én uke av gangen.", "uk": "Так! У пункті BUA в комуні ви можете позичати лижі, ковзани та інше спортивне спорядження абсолютно безкоштовно на один тиждень за раз."}, {"who": "Ви", "me": true, "no": "BUA er virkelig en fantastisk ordning. Da stikker vi innom der før treningen!", "uk": "BUA — це справді фантастична система. Тоді ми заскочимо туди перед тренуванням!"}, {"who": "Тренер", "me": false, "no": "Velkommen på trening på torsdag klokka fem!", "uk": "Ласкаво просимо на тренування в четвер о п'ятій!"}]}, {"name": "Діалог 5: Сімейний пікнік біля багаття (Bålpanne) у вихідні", "lines": [{"who": "Знайомий", "me": false, "no": "For en koselig plass dere har funnet her ved vannet!", "uk": "Яке затишне місце ви знайшли тут біля води!"}, {"who": "Ви", "me": true, "no": "Ja, vi tok med ved og grillpølser for å nyte fridagen ute med barna.", "uk": "Так, ми взяли дрова та сосиски для гриля, щоб насолодитися вихідним днем надворі з дітьми."}, {"who": "Знайомий", "me": false, "no": "Husk at det er generelt bålforbud i skog og utmark fra 15. april til 15. september, så det er fint å bruke bålplassen nå.", "uk": "Пам'ятайте, що діє загальна заборона на багаття в лісі з 15 квітня по 15 вересня, тож добре користуватися обладнаним місцем для вогнища зараз."}, {"who": "Ви", "me": true, "no": "Ja, vi passer alltid på å slukke glørne skikkelig med vann før vi går.", "uk": "Так, ми завжди стежимо, щоб ретельно залити жар водою перед тим, як піти."}, {"who": "Знайомий", "me": false, "no": "Kjempebra! Har dere med lompe eller pølsebrød til pølsene?", "uk": "Чудово! Ви взяли картопляні коржики (lompe) чи булочки до сосисок?"}, {"who": "Ви", "me": true, "no": "Begge deler – barna liker pølsebrød, og jeg har begynt å like lompe med sprøstekt løk!", "uk": "І те, і інше — діти люблять булочки, а мені почали подобатися lompe із хрусткою смаженою цибулею!"}]}]}];
 
@@ -522,6 +1466,7 @@
     document.getElementById('tab-cards').classList.toggle('hidden', tab !== 'cards');
     document.getElementById('tab-quiz').classList.toggle('hidden', tab !== 'quiz');
     document.getElementById('tab-grammar').classList.toggle('hidden', tab !== 'grammar');
+    document.getElementById('tab-conjunctions').classList.toggle('hidden', tab !== 'conjunctions');
     document.getElementById('tab-coach').classList.toggle('hidden', tab !== 'coach');
     document.getElementById('levelFilter').style.visibility = (tab === 'coach') ? 'hidden' : 'visible';
   }
@@ -539,6 +1484,7 @@
     resetQuiz();
 
     renderGrammar();
+    renderConjunctions();
   }
 
   // --- FLASHCARDS ---
@@ -546,7 +1492,6 @@
     if (!filteredVocab.length) return;
     const item = filteredVocab[fcIndex];
     isFlipped = false;
-    setAudioStatus('');
     document.getElementById('fc-counter').textContent = `Картка ${fcIndex + 1} / ${filteredVocab.length}`;
     document.getElementById('fc-level').textContent = item.level;
     document.getElementById('fc-word').textContent = item.word;
@@ -650,35 +1595,64 @@
         </div>
         <div class="grammar-desc">${r.desc}</div>
         <div class="rule-box">
-          <div><strong>🇳🇴 ${r.exNo}</strong> <button type="button" class="mini-speak">🔊</button></div>
+          <div><strong>🇳🇴 ${r.exNo}</strong></div>
           <div class="rule-uk">🇺🇦 ${r.exUk}</div>
         </div>
       `;
-      div.querySelector('.mini-speak').addEventListener('click', () => speakNorwegian(r.exNo, 0.92));
+      listEl.appendChild(div);
+    });
+  }
+
+
+  // --- CONJUNCTIONS RENDER ---
+  function renderConjunctions() {
+    const query = (document.getElementById('conjSearch').value || '').toLowerCase().trim();
+    const typeFilter = document.getElementById('conjTypeFilter').value || 'ALL';
+    const listEl = document.getElementById('conjunctionList');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+
+    const items = conjunctionsData.filter(c => {
+      const matchLvl = currentLevel === 'ALL' || c.level === currentLevel;
+      const matchType = typeFilter === 'ALL' || c.type === typeFilter;
+      const matchText = !query ||
+        c.word.toLowerCase().includes(query) ||
+        c.trans.toLowerCase().includes(query) ||
+        c.rule.toLowerCase().includes(query) ||
+        c.exNo.toLowerCase().includes(query) ||
+        c.exUk.toLowerCase().includes(query);
+      return matchLvl && matchType && matchText;
+    });
+
+    if (!items.length) {
+      listEl.innerHTML = '<p style="color:var(--muted);">Сполучників за цим фільтром не знайдено.</p>';
+      return;
+    }
+
+    items.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'grammar-item';
+      const badgeClass = c.level === 'A2' ? 'badge badge-a2' : (c.level === 'B1' ? 'badge badge-b1' : 'badge');
+      const typeBg = c.type === 'Subjunksjon' ? '#fef3c7;color:#92400e' : (c.type === 'Konjunksjonal' ? '#e0e7ff;color:#1e40af' : '#dcfce7;color:#166534');
+      div.innerHTML = `
+        <div class="grammar-header">
+          <div>
+            <h3 style="display:inline-block; margin-right:8px;">${c.id}. ${c.word} — <span style="color:var(--accent);">${c.trans}</span></h3>
+            <span style="display:inline-block;padding:2px 8px;border-radius:12px;font-size:0.74rem;font-weight:700;background:${typeBg};">${c.type}</span>
+          </div>
+          <span class="${badgeClass}">${c.level}</span>
+        </div>
+        <div class="grammar-desc">${c.rule}</div>
+        <div class="rule-box">
+          <div><strong>🇳🇴 ${c.exNo}</strong></div>
+          <div class="rule-uk">🇺🇦 ${c.exUk}</div>
+        </div>
+      `;
       listEl.appendChild(div);
     });
   }
 
   // --- COACH RENDER ---
-  function playDialogueSequence(lines) {
-    if (!('speechSynthesis' in window) || !lines.length) return;
-    stopAllAudio();
-    dialogueStopFlag = false;
-    let idx = 0;
-    function speakNext() {
-      if (dialogueStopFlag || idx >= lines.length) {
-        setAudioStatus('');
-        return;
-      }
-      const line = lines[idx];
-      setAudioStatus(`🔊 Репліка ${idx + 1}/${lines.length}: «${line.no}»`);
-      speakNorwegian(line.no, 0.93, () => {
-        idx++;
-        setTimeout(speakNext, 350);
-      }, true);
-    }
-    speakNext();
-  }
 
   function renderCoach() {
     const grid = document.getElementById('topicGrid');
@@ -709,7 +1683,7 @@
       <div class="sub-tabs" id="dialogueTabs"></div>
       <div class="dialogue-header-bar">
         <strong style="color:var(--primary);font-size:0.95rem;">${currentDialogue.name}</strong>
-        <button type="button" class="btn btn-primary" style="padding:6px 12px;font-size:0.84rem;" id="btnPlayFullDialogue">▶️ Прослухати весь діалог</button>
+        <span style="font-size:0.82rem;color:var(--muted);font-weight:600;">5 варіантів на вибір</span>
       </div>
       <div id="coachDialogue"></div>
 
@@ -737,10 +1711,6 @@
       dTabs.appendChild(b);
     });
 
-    document.getElementById('btnPlayFullDialogue').addEventListener('click', () => {
-      playDialogueSequence(currentDialogue.lines);
-    });
-
     // Render active dialogue lines
     const dlContainer = document.getElementById('coachDialogue');
     currentDialogue.lines.forEach(line => {
@@ -749,16 +1719,10 @@
       d.innerHTML = `
         <div class="speaker-tag">
           <span>${line.me ? '👤 ' + line.who : '💬 ' + line.who}</span>
-          <span>
-            <button type="button" class="mini-speak btn-d-norm">🔊 Озвучити</button>
-            <button type="button" class="mini-speak btn-d-slow">🐢</button>
-          </span>
         </div>
         <div class="phrase-no">🇳🇴 ${line.no}</div>
         <div class="phrase-uk">🇺🇦 ${line.uk}</div>
       `;
-      d.querySelector('.btn-d-norm').addEventListener('click', () => speakNorwegian(line.no, 0.94));
-      d.querySelector('.btn-d-slow').addEventListener('click', () => speakNorwegian(line.no, 0.72));
       dlContainer.appendChild(d);
     });
 
@@ -772,13 +1736,7 @@
           <div class="phrase-no">❓ 🇳🇴 ${q.no}</div>
           <div class="phrase-uk">🇺🇦 ${q.uk}</div>
         </div>
-        <div style="display:flex; gap:5px; flex-shrink:0;">
-          <button type="button" class="audio-btn btn-norm">🔊</button>
-          <button type="button" class="audio-btn btn-slow">🐢</button>
-        </div>
       `;
-      row.querySelector('.btn-norm').addEventListener('click', () => speakNorwegian(q.no, 0.94));
-      row.querySelector('.btn-slow').addEventListener('click', () => speakNorwegian(q.no, 0.72));
       myQContainer.appendChild(row);
     });
 
@@ -788,27 +1746,15 @@
       const card = document.createElement('div');
       card.className = 'qa-card';
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-          <div>
-            <div class="qa-q">💬 Запитання: 🇳🇴 ${item.qNo}</div>
-            <div class="phrase-uk">🇺🇦 ${item.qUk}</div>
-          </div>
-          <button type="button" class="mini-speak btn-q-speak" style="flex-shrink:0;">🔊 Питання</button>
+        <div>
+          <div class="qa-q">💬 Запитання: 🇳🇴 ${item.qNo}</div>
+          <div class="phrase-uk">🇺🇦 ${item.qUk}</div>
         </div>
-        <div class="qa-a" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-          <div>
-            <div class="phrase-no">👤 Ваша відповідь: 🇳🇴 ${item.aNo}</div>
-            <div class="phrase-uk">🇺🇦 ${item.aUk}</div>
-          </div>
-          <div style="display:flex;gap:4px;flex-shrink:0;">
-            <button type="button" class="mini-speak btn-a-norm">🔊</button>
-            <button type="button" class="mini-speak btn-a-slow">🐢</button>
-          </div>
+        <div class="qa-a">
+          <div class="phrase-no">👤 Ваша відповідь: 🇳🇴 ${item.aNo}</div>
+          <div class="phrase-uk">🇺🇦 ${item.aUk}</div>
         </div>
       `;
-      card.querySelector('.btn-q-speak').addEventListener('click', () => speakNorwegian(item.qNo, 0.94));
-      card.querySelector('.btn-a-norm').addEventListener('click', () => speakNorwegian(item.aNo, 0.94));
-      card.querySelector('.btn-a-slow').addEventListener('click', () => speakNorwegian(item.aNo, 0.72));
       theirQContainer.appendChild(card);
     });
 
@@ -822,13 +1768,7 @@
           <div class="phrase-no">🇳🇴 ${p.no}</div>
           <div class="phrase-uk">🇺🇦 ${p.uk}</div>
         </div>
-        <div style="display:flex; gap:5px; flex-shrink:0;">
-          <button type="button" class="audio-btn btn-norm">🔊</button>
-          <button type="button" class="audio-btn btn-slow">🐢</button>
-        </div>
       `;
-      row.querySelector('.btn-norm').addEventListener('click', () => speakNorwegian(p.no, 0.94));
-      row.querySelector('.btn-slow').addEventListener('click', () => speakNorwegian(p.no, 0.72));
       phContainer.appendChild(row);
     });
   }
@@ -846,36 +1786,16 @@
   document.getElementById('btnNextCard').addEventListener('click', nextCard);
   document.getElementById('btnShuffle').addEventListener('click', shuffleCards);
 
-  document.getElementById('btnSpeakWord').addEventListener('click', e => {
-    e.stopPropagation();
-    lastSpokenType = 'word';
-    const item = filteredVocab[fcIndex];
-    speakNorwegian(item.speakWord || item.word, 0.95);
-  });
-  document.getElementById('btnSpeakExample').addEventListener('click', e => {
-    e.stopPropagation();
-    lastSpokenType = 'example';
-    if (!isFlipped) flipCard();
-    speakNorwegian(filteredVocab[fcIndex].exNo, 0.92);
-  });
-  document.getElementById('btnSpeakSlow').addEventListener('click', e => {
-    e.stopPropagation();
-    const item = filteredVocab[fcIndex];
-    if (lastSpokenType === 'example') {
-      if (!isFlipped) flipCard();
-      speakNorwegian(item.exNo, 0.72);
-    } else {
-      speakNorwegian(item.speakWord || item.word, 0.72);
-    }
-  });
-
   document.getElementById('btnResetQuiz').addEventListener('click', resetQuiz);
   document.getElementById('q-next-btn').addEventListener('click', nextQuestion);
   document.getElementById('grammarSearch').addEventListener('input', renderGrammar);
+  document.getElementById('conjSearch').addEventListener('input', renderConjunctions);
+  document.getElementById('conjTypeFilter').addEventListener('change', renderConjunctions);
 
   renderCard();
   renderQuestion();
   renderGrammar();
+  renderConjunctions();
   renderCoach();
 })();
 </script>
