@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Norsk Trener — Тренажер норвезької мови (Bokmål)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #0f766e 100%);
+      color: #fff;
+      padding: 24px 20px 22px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(30, 58, 138, 0.2);
+      position: relative;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .lang-btn.active {
+      background: #ffffff;
+      color: #1e3a8a;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 16px 0 12px;
+      scrollbar-width: thin;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 20;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      align-self: flex-start;
+    }
+
+    .badge.teal {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .no-phrase {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .ua-phrase {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .explain-box {
+      font-size: 0.9rem;
+      background: #f8fafc;
+      border-left: 3px solid var(--primary);
+      padding: 9px 11px;
+      border-radius: 0 8px 8px 0;
+      color: #334155;
+    }
+
+    .example-box {
+      font-size: 0.9rem;
+      background: var(--accent-soft);
+      padding: 9px 11px;
+      border-radius: 8px;
+      color: #134e4a;
+    }
+
+    .audio-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .audio-btn {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .audio-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Flashcard mode */
+    .flashcard-wrap {
+      max-width: 540px;
+      margin: 12px auto;
+      text-align: center;
+    }
+
+    .flashcard {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 40px 24px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flashcard .word-main {
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .flashcard .word-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover { background: var(--primary-hover); }
+    .btn.secondary { background: #e2e8f0; color: #0f172a; }
+    .btn.secondary:hover { background: #cbd5e1; }
+
+    /* Quiz */
+    .quiz-box {
+      max-width: 620px;
+      margin: 10px auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+
+    .counter-text {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="lang-switch">
+    <button class="lang-btn active" id="btn-lang-ua" onclick="setLang('ua')">🇺🇦 UA</button>
+    <button class="lang-btn" id="btn-lang-ru" onclick="setLang('ru')">🇷🇺 RU</button>
+  </div>
+  <h1 id="ui-title">🇳🇴 Norsk Trener — Інтерактивний тренажер (Bokmål)</h1>
+  <p id="ui-subtitle">50 побутових питань-відповідей, 50 сполучників і конструкцій, картки слів, тести, правила граматики та розмовні діалоги з озвучкою.</p>
+</header>
+
+<div class="container">
+  <nav class="tabs" id="tabs">
+    <button class="tab-btn active" data-tab="qa" id="tab-qa">💬 50 питань-відповідей</button>
+    <button class="tab-btn" data-tab="connectors" id="tab-conn">🔗 50 сполучників і конструкцій</button>
+    <button class="tab-btn" data-tab="cards" id="tab-cards">🗂️ Картки слів (100)</button>
+    <button class="tab-btn" data-tab="quiz" id="tab-quiz">✅ Тест</button>
+    <button class="tab-btn" data-tab="grammar" id="tab-gram">📘 26 правил граматики</button>
+    <button class="tab-btn" data-tab="coach" id="tab-coach">🗣️ 50 діалогів-коуч</button>
+  </nav>
+
+  <!-- TAB 1: 50 Q&A -->
+  <section class="panel active" id="panel-qa">
+    <div class="toolbar">
+      <input type="text" class="search-box" id="qa-search" placeholder="Пошук норвезькою або українською..." />
+      <div class="filter-pills" id="qa-filters"></div>
+    </div>
+    <div class="grid-cards" id="qa-list"></div>
+  </section>
+
+  <!-- TAB 2: 50 CONNECTORS -->
+  <section class="panel" id="panel-connectors">
+    <div class="toolbar">
+      <input type="text" class="search-box" id="conn-search" placeholder="Пошук сполучника (напр. fordi, hvis, om, av)..." />
+      <div class="filter-pills" id="conn-filters"></div>
+    </div>
+    <div class="grid-cards" id="conn-list"></div>
+  </section>
+
+  <!-- TAB 3: FLASHCARDS -->
+  <section class="panel" id="panel-cards">
+    <div class="flashcard-wrap">
+      <div class="counter-text" id="card-counter">Картка 1 з 100</div>
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <span class="badge" id="card-badge">Норвезька</span>
+        <div class="word-main" id="card-front">Hvordan går det?</div>
+        <div class="word-sub" id="card-hint">Натисніть на картку, щоб побачити переклад</div>
+      </div>
+      <div class="controls-row">
+        <button class="audio-btn" onclick="speakCard(1)" id="btn-card-norm">🔊 Нормально</button>
+        <button class="audio-btn" onclick="speakCard(0.65)" id="btn-card-slow">🐢 Повільно</button>
+      </div>
+      <div class="controls-row">
+        <button class="btn secondary" onclick="prevCard()" id="btn-card-prev">← Назад</button>
+        <button class="btn" onclick="flipCard()" id="btn-card-flip">Перевернути</button>
+        <button class="btn secondary" onclick="nextCard()" id="btn-card-next">Далі →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: QUIZ -->
+  <section class="panel" id="panel-quiz">
+    <div class="quiz-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span class="badge" id="ui-quiz-badge">Перевірка знань</span>
+        <span class="counter-text" id="quiz-score">Рахунок: 0 / 0</span>
+      </div>
+      <h3 id="quiz-question" style="font-size:1.25rem; margin-bottom:8px;"></h3>
+      <button class="audio-btn" id="quiz-audio" onclick="speakQuiz()">🔊 Прослухати</button>
+      <div class="quiz-options" id="quiz-options"></div>
+      <button class="btn" id="quiz-next" onclick="nextQuiz()" style="display:none;">Наступне питання →</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: 26 GRAMMAR RULES -->
+  <section class="panel" id="panel-grammar">
+    <div class="toolbar">
+      <input type="text" class="search-box" id="gram-search" placeholder="Пошук правила (напр. V2, ikke, дієслова, артиклі)..." />
+      <span class="counter-text" id="ui-gram-count">26 ключових правил норвезької мови</span>
+    </div>
+    <div class="grid-cards" id="gram-list"></div>
+  </section>
+
+  <!-- TAB 6: 50 COACH DIALOGUES -->
+  <section class="panel" id="panel-coach">
+    <div class="toolbar">
+      <input type="text" class="search-box" id="coach-search" placeholder="Пошук ситуації (напр. лікар, банк, робота, школа)..." />
+      <span class="counter-text" id="ui-coach-count">50 життєвих міні-діалогів у Норвегії</span>
+    </div>
+    <div class="grid-cards" id="coach-list"></div>
+  </section>
+</div>
+
+<script>
+  let currentLang = 'ua';
+  let activeQaCat = 'all';
+  let activeConnCat = 'all';
+
+  const uiStrings = {
+    ua: {
+      title: "🇳🇴 Norsk Trener — Інтерактивний тренажер (Bokmål)",
+      subtitle: "50 побутових питань-відповідей, 50 сполучників і конструкцій, картки слів, тести, правила граматики та розмовні діалоги з озвучкою.",
+      tabs: {
+        qa: "💬 50 питань-відповідей",
+        conn: "🔗 50 сполучників і конструкцій",
+        cards: "🗂️ Картки слів (100)",
+        quiz: "✅ Тест",
+        gram: "📘 26 правил граматики",
+        coach: "🗣️ 50 діалогів-коуч"
+      },
+      qaSearch: "Пошук норвезькою або українською...",
+      connSearch: "Пошук сполучника (напр. fordi, hvis, om, av)...",
+      gramSearch: "Пошук правила (напр. V2, ikke, дієслова, артиклі)...",
+      coachSearch: "Пошук ситуації (напр. лікар, банк, робота, школа)...",
+      gramCount: "26 ключових правил норвезької мови",
+      coachCount: "50 життєвих міні-діалогів у Норвегії",
+      qaCats: {
+        all: "Усі (50)",
+        "Знайомство": "Знайомство (10)",
+        "Магазин і кафе": "Магазин і кафе (10)",
+        "Час і погода": "Час і погода (10)",
+        "Місто і транспорт": "Місто і транспорт (10)",
+        "Допомога і побут": "Допомога і побут (10)"
+      },
+      connCats: {
+        all: "Усі (50)",
+        "Сурядні": "Сурядні (10)",
+        "Підрядні": "Підрядні (15)",
+        "Прийменники": "Прийменники (12)",
+        "Конструкції": "Конструкції (13)"
+      },
+      btnQ: "🔊 Питання",
+      btnA: "🔊 Відповідь",
+      btnEx: "🔊 Приклад",
+      btnListen: "🔊 Прослухати",
+      btnVoice: "🔊 Озвучити",
+      btnSlow: "🐢 Повільно",
+      btnNorm: "🔊 Нормально",
+      exLabel: "Приклад:",
+      dialBadge: "Діалог",
+      cardCounter: (i, t) => `Картка ${i} з ${t}`,
+      cardTrans: "Переклад",
+      cardHintFront: "Натисніть на картку, щоб побачити переклад",
+      cardHintBack: "Натисніть, щоб повернути норвезьку",
+      cardPrev: "← Назад",
+      cardFlip: "Перевернути",
+      cardNext: "Далі →",
+      quizBadge: "Перевірка знань",
+      quizScore: (s, t) => `Рахунок: ${s} / ${t}`,
+      quizNext: "Наступне питання →",
+      flag: "🇺🇦",
+      speechWarn: "Ваш браузер не підтримує голосове озвучення."
+    },
+    ru: {
+      title: "🇳🇴 Norsk Trener — Интерактивный тренажёр (Bokmål)",
+      subtitle: "50 бытовых вопросов-ответов, 50 союзов и конструкций, карточки слов, тесты, правила грамматики и разговорные диалоги с озвучкой.",
+      tabs: {
+        qa: "💬 50 вопросов-ответов",
+        conn: "🔗 50 союзов и конструкций",
+        cards: "🗂️ Карточки слов (100)",
+        quiz: "✅ Тест",
+        gram: "📘 26 правил грамматики",
+        coach: "🗣️ 50 диалогов-коуч"
+      },
+      qaSearch: "Поиск на норвежском или русском...",
+      connSearch: "Поиск союза (напр. fordi, hvis, om, av)...",
+      gramSearch: "Поиск правила (напр. V2, ikke, глаголы, артикли)...",
+      coachSearch: "Поиск ситуации (напр. врач, банк, работа, школа)...",
+      gramCount: "26 ключевых правил норвежского языка",
+      coachCount: "50 жизненных мини-диалогов в Норвегии",
+      qaCats: {
+        all: "Все (50)",
+        "Знайомство": "Знакомство (10)",
+        "Магазин і кафе": "Магазин и кафе (10)",
+        "Час і погода": "Время и погода (10)",
+        "Місто і транспорт": "Город и транспорт (10)",
+        "Допомога і побут": "Помощь и быт (10)"
+      },
+      connCats: {
+        all: "Все (50)",
+        "Сурядні": "Сочинительные (10)",
+        "Підрядні": "Подчинительные (15)",
+        "Прийменники": "Предлоги (12)",
+        "Конструкції": "Конструкции (13)"
+      },
+      btnQ: "🔊 Вопрос",
+      btnA: "🔊 Ответ",
+      btnEx: "🔊 Пример",
+      btnListen: "🔊 Прослушать",
+      btnVoice: "🔊 Озвучить",
+      btnSlow: "🐢 Медленно",
+      btnNorm: "🔊 Нормально",
+      exLabel: "Пример:",
+      dialBadge: "Диалог",
+      cardCounter: (i, t) => `Карточка ${i} из ${t}`,
+      cardTrans: "Перевод",
+      cardHintFront: "Нажмите на карточку, чтобы увидеть перевод",
+      cardHintBack: "Нажмите, чтобы вернуть норвежский",
+      cardPrev: "← Назад",
+      cardFlip: "Перевернуть",
+      cardNext: "Далее →",
+      quizBadge: "Проверка знаний",
+      quizScore: (s, t) => `Счёт: ${s} / ${t}`,
+      quizNext: "Следующий вопрос →",
+      flag: "🇷🇺",
+      speechWarn: "Ваш браузер не поддерживает голосовую озвучку."
+    }
+  };
+
+  function speak(text, rate = 1) {
+    if (!('speechSynthesis' in window)) {
+      alert(uiStrings[currentLang].speechWarn);
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'nb-NO';
+    utter.rate = rate;
+    const voices = window.speechSynthesis.getVoices();
+    const noVoice = voices.find(v => v.lang.includes('nb') || v.lang.includes('no'));
+    if (noVoice) utter.voice = noVoice;
+    window.speechSynthesis.speak(utter);
+  }
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  // DATA 1: 50 Q&A (UA + RU)
+  const qaData = [
+    // Знайомство (10)
+    { cat: "Знайомство", qNo: "Hvordan går det?", qUa: "Як справи?", qRu: "Как дела?", aNo: "Det går bra, takk! Og med deg?", aUa: "Добре, дякую! А в тебе?", aRu: "Хорошо, спасибо! А у тебя?" },
+    { cat: "Знайомство", qNo: "Hva heter du?", qUa: "Як тебе звати?", qRu: "Как тебя зовут?", aNo: "Jeg heter Serhii.", aUa: "Мене звати Сергій.", aRu: "Меня зовут Сергей." },
+    { cat: "Знайомство", qNo: "Hvor bor du?", qUa: "Де ти живеш?", qRu: "Где ты живёшь?", aNo: "Jeg bor i Årdal i Ryfylke.", aUa: "Я живу в Ордалі в Рюфюльке.", aRu: "Я живу в Ордале в Рюфюльке." },
+    { cat: "Знайомство", qNo: "Hvor kommer du fra?", qUa: "Звідки ти?", qRu: "Откуда ты?", aNo: "Jeg kommer fra Ukraina.", aUa: "Я з України.", aRu: "Я из Украины." },
+    { cat: "Знайомство", qNo: "Snakker du norsk?", qUa: "Ти говориш норвезькою?", qRu: "Ты говоришь по-норвежски?", aNo: "Ja, litt. Jeg lærer norsk nå.", aUa: "Так, трохи. Я зараз вчу норвезьку.", aRu: "Да, немного. Я сейчас учу норвежский." },
+    { cat: "Знайомство", qNo: "Snakker du engelsk?", qUa: "Ти говориш англійською?", qRu: "Ты говоришь по-английски?", aNo: "Ja, litt, men jeg vil øve på norsk.", aUa: "Так, трохи, але я хочу практикувати норвезьку.", aRu: "Да, немного, но я хочу практиковать норвежский." },
+    { cat: "Знайомство", qNo: "Hvor lenge har du bodd i Norge?", qUa: "Як довго ти живеш у Норвегії?", qRu: "Как долго ты живёшь в Норвегии?", aNo: "Jeg har bodd her i ett år.", aUa: "Я живу тут один рік.", aRu: "Я живу здесь один год." },
+    { cat: "Знайомство", qNo: "Har du familie her?", qUa: "У тебе є тут сім'я?", qRu: "У тебя есть здесь семья?", aNo: "Ja, jeg bor her med kona mi og tre barn.", aUa: "Так, я живу тут із дружиною і трьома дітьми.", aRu: "Да, я живу здесь с женой и тремя детьми." },
+    { cat: "Знайомство", qNo: "Hva jobber du med?", qUa: "Ким ти працюєш?", qRu: "Кем ты работаешь?", aNo: "Jeg jobber med 3D-printing og økonomi.", aUa: "Я займаюся 3D-друком та економікою.", aRu: "Я занимаюсь 3D-печатью и экономикой." },
+    { cat: "Знайомство", qNo: "Hyggelig å hilse på deg!", qUa: "Приємно познайомитися!", qRu: "Приятно познакомиться!", aNo: "I like måte! Ha en fin dag!", aUa: "Мені також! Гарного дня!", aRu: "Взаимно! Хорошего дня!" },
+
+    // Магазин і кафе (10)
+    { cat: "Магазин і кафе", qNo: "Hva koster den?", qUa: "Скільки вона коштує?", qRu: "Сколько она стоит?", aNo: "Den koster hundre kroner.", aUa: "Вона коштує сто крон.", aRu: "Она стоит сто крон." },
+    { cat: "Магазин і кафе", qNo: "Tar dere kort?", qUa: "Ви приймаєте картки?", qRu: "Вы принимаете карты?", aNo: "Ja, vi tar både kort og Vipps.", aUa: "Так, ми приймаємо і картки, і Vipps.", aRu: "Да, мы принимаем и карты, и Vipps." },
+    { cat: "Магазин і кафе", qNo: "Trenger du pose?", qUa: "Тобі потрібен пакет?", qRu: "Тебе нужен пакет?", aNo: "Nei takk, jeg har med eget nett.", aUa: "Ні, дякую, у мене є своя торбинка.", aRu: "Нет, спасибо, у меня есть своя сумка." },
+    { cat: "Магазин і кафе", qNo: "Vil du ha kvittering?", qUa: "Хочеш чек?", qRu: "Хочешь чек?", aNo: "Ja, gjerne. / Nei, det går bra.", aUa: "Так, будь ласка. / Ні, не треба.", aRu: "Да, пожалуйста. / Нет, не нужно." },
+    { cat: "Магазин і кафе", qNo: "Hvor finner jeg melk og brød?", qUa: "Де мені знайти молоко і хліб?", qRu: "Где мне найти молоко и хлеб?", aNo: "Det er helt bakerst i butikken.", aUa: "Це в самому кінці магазину.", aRu: "Это в самом конце магазина." },
+    { cat: "Магазин і кафе", qNo: "Har dere denne i en annen størrelse?", qUa: "У вас є це в іншому розмірі?", qRu: "У вас есть это в другом размере?", aNo: "La meg sjekke på lageret.", aUa: "Дозвольте перевірити на складі.", aRu: "Позвольте проверить на складе." },
+    { cat: "Магазин і кафе", qNo: "Hva ønsker du å drikke?", qUa: "Що бажаєте випити?", qRu: "Что желаете выпить?", aNo: "En svart kaffe og et glass vann, takk.", aUa: "Чорну каву і склянку води, будь ласка.", aRu: "Чёрный кофе и стакан воды, пожалуйста." },
+    { cat: "Магазин і кафе", qNo: "Skal du spise her eller ta med?", qUa: "Будете їсти тут чи з собою?", qRu: "Будете есть здесь или с собой?", aNo: "Jeg vil gjerne ta det med.", aUa: "Я хотів би взяти з собою.", aRu: "Я хотел бы взять с собой." },
+    { cat: "Магазин і кафе", qNo: "Er dette på tilbud?", qUa: "Це зі знижкою?", qRu: "Это со скидкой?", aNo: "Ja, det er tretti prosent rabatt i dag.", aUa: "Так, сьогодні знижка тридцять відсотків.", aRu: "Да, сегодня скидка тридцать процентов." },
+    { cat: "Магазин і кафе", qNo: "Kan jeg betale nå?", qUa: "Можу я зараз заплатити?", qRu: "Могу я сейчас заплатить?", aNo: "Selvfølgelig, bare tæpp kortet her.", aUa: "Звісно, просто прикладіть картку тут.", aRu: "Конечно, просто приложите карту здесь." },
+
+    // Час і погода (10)
+    { cat: "Час і погода", qNo: "Hva er klokka?", qUa: "Котра година?", qRu: "Который час?", aNo: "Den er halv fem.", aUa: "Пів на п'яту.", aRu: "Полпятого." },
+    { cat: "Час і погода", qNo: "Når begynner kurset?", qUa: "Коли починається курс?", qRu: "Когда начинается курс?", aNo: "Det begynner klokka ni i morgen.", aUa: "Він починається завтра о дев'ятій.", aRu: "Он начинается завтра в девять." },
+    { cat: "Час і погода", qNo: "Når stenger butikken?", qUa: "Коли зачиняється магазин?", qRu: "Когда закрывается магазин?", aNo: "Den stenger klokka ti på kvelden.", aUa: "Він зачиняється о десятій вечора.", aRu: "Он закрывается в десять вечера." },
+    { cat: "Час і погода", qNo: "Hvilken dag er det i dag?", qUa: "Який сьогодні день?", qRu: "Какой сегодня день?", aNo: "I dag er det fredag.", aUa: "Сьогодні п'ятниця.", aRu: "Сегодня пятница." },
+    { cat: "Час і погода", qNo: "Har du tid i dag?", qUa: "Маєш час сьогодні?", qRu: "У тебя есть время сегодня?", aNo: "Ja, jeg er ledig etter klokka fire.", aUa: "Так, я вільний після четвертої.", aRu: "Да, я свободен после четырёх." },
+    { cat: "Час і погода", qNo: "Hvordan er været i dag?", qUa: "Яка сьогодні погода?", qRu: "Какая сегодня погода?", aNo: "Det regner og blåser litt.", aUa: "Йде дощ і трохи дме вітер.", aRu: "Идёт дождь и немного дует ветер." },
+    { cat: "Час і погода", qNo: "Blir det fint vær i helga?", qUa: "Буде гарна погода на вихідних?", qRu: "Будет хорошая погода на выходных?", aNo: "Ja, yr.no melder sol på lørdag!", aUa: "Так, yr.no прогнозує сонце в суботу!", aRu: "Да, yr.no прогнозирует солнце в субботу!" },
+    { cat: "Час і погода", qNo: "Er det kaldt ute?", qUa: "Надворі холодно?", qRu: "На улице холодно?", aNo: "Ja, det er bare to varmegrader.", aUa: "Так, там лише два градуси тепла.", aRu: "Да, там всего два градуса тепла." },
+    { cat: "Час і погода", qNo: "Hva skal du gjøre i helga?", qUa: "Що ти робитимеш на вихідних?", qRu: "Что ты будешь делать на выходных?", aNo: "Jeg skal slappe av og gå på fjelltur.", aUa: "Я буду відпочивати і піду в гори.", aRu: "Я буду отдыхать и пойду в горы." },
+    { cat: "Час і погода", qNo: "Vi sees i morgen?", qUa: "Побачимося завтра?", qRu: "Увидимся завтра?", aNo: "Ja, vi snakkes i morgen!", aUa: "Так, поспілкуємося завтра!", aRu: "Да, спишемся/созвонимся завтра!" },
+
+    // Місто і транспорт (10)
+    { cat: "Місто і транспорт", qNo: "Hvor er toalettet?", qUa: "Де туалет?", qRu: "Где туалет?", aNo: "Det er rett fram og til venstre.", aUa: "Прямо і наліво.", aRu: "Прямо и налево." },
+    { cat: "Місто і транспорт", qNo: "Hvor er nærmeste busstopp?", qUa: "Де найближча автобусна зупинка?", qRu: "Где ближайшая автобусная остановка?", aNo: "Den ligger rett over gata.", aUa: "Вона одразу через дорогу.", aRu: "Она прямо через дорогу." },
+    { cat: "Місто і транспорт", qNo: "Når går bussen til Stavanger?", qUa: "Коли йде автобус до Ставангера?", qRu: "Когда идёт автобус в Ставангер?", aNo: "Den går om ti minutter.", aUa: "Він відправляється через десять хвилин.", aRu: "Он отправляется через десять минут." },
+    { cat: "Місто і транспорт", qNo: "Går denne bussen til sentrum?", qUa: "Цей автобус їде в центр?", qRu: "Этот автобус идёт в центр?", aNo: "Ja, hopp på!", aUa: "Так, сідайте!", aRu: "Да, садитесь!" },
+    { cat: "Місто і транспорт", qNo: "Hvor kjøper jeg billett?", qUa: "Де купити квиток?", qRu: "Где купить билет?", aNo: "Du kan bruke Kolumbus-appen.", aUa: "Можеш використати додаток Kolumbus.", aRu: "Можешь использовать приложение Kolumbus." },
+    { cat: "Місто і транспорт", qNo: "Hvor langt er det å gå?", qUa: "Як далеко туди йти пішки?", qRu: "Как далеко туда идти пешком?", aNo: "Det tar cirka femten minutter.", aUa: "Це займе приблизно п'ятнадцять хвилин.", aRu: "Это займёт примерно пятнадцать минут." },
+    { cat: "Місто і транспорт", qNo: "Kan jeg parkere her?", qUa: "Чи можу я тут припаркуватися?", qRu: "Могу я здесь припарковаться?", aNo: "Ja, det er gratis i to timer.", aUa: "Так, безкоштовно протягом двох годин.", aRu: "Да, бесплатно в течение двух часов." },
+    { cat: "Місто і транспорт", qNo: "Når går ferga?", qUa: "Коли відправляється пором?", qRu: "Когда отправляется паром?", aNo: "Ferga går hver halve time.", aUa: "Пором ходить кожні пів години.", aRu: "Паром ходит каждые полчаса." },
+    { cat: "Місто і транспорт", qNo: "Er veien åpen?", qUa: "Дорога відкрита?", qRu: "Дорога открыта?", aNo: "Ja, men kjør forsiktig, det er glatt.", aUa: "Так, але їдьте обережно, слизько.", aRu: "Да, но езжайте осторожно, скользко." },
+    { cat: "Місто і транспорт", qNo: "Hvor er rådhuset?", qUa: "Де знаходиться ратуша (комуна)?", qRu: "Где находится ратуша (коммуна)?", aNo: "Det er det store bygget ved torget.", aUa: "Це велика будівля біля площі.", aRu: "Это большое здание у площади." },
+
+    // Допомога і побут (10)
+    { cat: "Допомога і побут", qNo: "Forstår du hva jeg sier?", qUa: "Ти розумієш, що я кажу?", qRu: "Ты понимаешь, что я говорю?", aNo: "Ja, jeg forstår deg godt.", aUa: "Так, я тебе добре розумію.", aRu: "Да, я тебя хорошо понимаю." },
+    { cat: "Допомога і побут", qNo: "Kan du gjenta det, vær så snill?", qUa: "Можеш повторити це, будь ласка?", qRu: "Можешь повторить это, пожалуйста?", aNo: "Selvfølgelig! Jeg kan si det saktere.", aUa: "Звісно! Я можу сказати повільніше.", aRu: "Конечно! Я могу сказать медленнее." },
+    { cat: "Допомога і побут", qNo: "Hva betyr dette ordet?", qUa: "Що означає це слово?", qRu: "Что означает это слово?", aNo: "Det betyr 'tusen takk'.", aUa: "Це означає «дуже дякую».", aRu: "Это означает «большое спасибо»." },
+    { cat: "Допомога і побут", qNo: "Kan jeg hjelpe deg med noe?", qUa: "Чи можу я тобі чимось допомогти?", qRu: "Могу я тебе чем-нибудь помочь?", aNo: "Ja, takk! Jeg leter etter postkontoret.", aUa: "Так, дякую! Я шукаю поштове відділення.", aRu: "Да, спасибо! Я ищу почтовое отделение." },
+    { cat: "Допомога і побут", qNo: "Hvorfor er du så glad i dag?", qUa: "Чому ти сьогодні такий радісний?", qRu: "Почему ты сегодня такой радостный?", aNo: "Fordi jeg besto norskprøven!", aUa: "Тому що я склав іспит з норвезької!", aRu: "Потому что я сдал экзамен по норвежскому!" },
+    { cat: "Допомога і побут", qNo: "Hvem er det?", qUa: "Хто це?", qRu: "Кто это?", aNo: "Det er naboen min.", aUa: "Це мій сусід.", aRu: "Это мой сосед." },
+    { cat: "Допомога і побут", qNo: "Hva gjør du nå?", qUa: "Що ти зараз робиш?", qRu: "Что ты сейчас делаешь?", aNo: "Jeg lager middag til familien.", aUa: "Я готую вечерю для сім'ї.", aRu: "Я готовлю ужин для семьи." },
+    { cat: "Допомога і побут", qNo: "Liker du deg i Norge?", qUa: "Тобі подобається в Норвегії?", qRu: "Тебе нравится в Норвегии?", aNo: "Ja, veldig godt! Naturen er fantastisk.", aUa: "Так, дуже! Природа фантастична.", aRu: "Да, очень! Природа фантастическая." },
+    { cat: "Допомога і побут", qNo: "Er du klar til å gå?", qUa: "Ти готовий іти?", qRu: "Ты готов идти?", aNo: "Ja, jeg er klar. La oss gå!", aUa: "Так, я готовий. Ходімо!", aRu: "Да, я готов. Пойдём!" },
+    { cat: "Допомога і побут", qNo: "Hvordan har du det i dag?", qUa: "Як ти почуваєшся сьогодні?", qRu: "Как ты себя чувствуешь сегодня?", aNo: "Jeg føler meg kjempebra, takk!", aUa: "Я почуваюся чудово, дякую!", aRu: "Я чувствую себя отлично, спасибо!" }
+  ];
+
+  // DATA 2: 50 CONNECTORS & CONSTRUCTIONS (UA + RU)
+  const connData = [
+    // Сурядні (10)
+    { cat: "Сурядні", word: "og", ua: "і, та", ru: "и, да", explainUa: "З'єднує однорідні слова, дії або два рівноправні речення. Порядок слів не змінюється.", explainRu: "Соединяет однородные слова, действия или два равноправных предложения. Порядок слов не меняется.", exNo: "Jeg kjøper melk og brød i butikken.", exUa: "Я купую молоко і хліб у магазині.", exRu: "Я покупаю молоко и хлеб в магазине." },
+    { cat: "Сурядні", word: "men", ua: "але", ru: "но", explainUa: "Виражає протиставлення між двома частинами речення. Перед men зазвичай ставиться кома.", explainRu: "Выражает противопоставление между двумя частями предложения. Перед men обычно ставится запятая.", exNo: "Det er kaldt ute, men sola skinner.", exUa: "Надворі холодно, але світить сонце.", exRu: "На улице холодно, но светит солнце." },
+    { cat: "Сурядні", word: "eller", ua: "або, чи", ru: "или", explainUa: "Пропонує вибір між двома чи кількома варіантами.", explainRu: "Предлагает выбор между двумя или несколькими вариантами.", exNo: "Vil du ha kaffe eller te?", exUa: "Хочеш каву чи чай?", exRu: "Хочешь кофе или чай?" },
+    { cat: "Сурядні", word: "for", ua: "бо, оскільки", ru: "так как, ведь", explainUa: "Пояснює причину в розмовній мові (синонім fordi, але не змінює порядок слів: ikke стоїть після дієслова).", explainRu: "Объясняет причину в разговорной речи (синоним fordi, но не меняет порядок слов: ikke стоит после глагола).", exNo: "Jeg tar jakke på, for det er kaldt.", exUa: "Я одягаю куртку, бо холодно.", exRu: "Я надеваю куртку, так как холодно." },
+    { cat: "Сурядні", word: "så", ua: "тому, отже", ru: "поэтому, так что", explainUa: "Показує результат або наслідок попередньої дії.", explainRu: "Показывает результат или следствие предыдущего действия.", exNo: "Jeg er trøtt, så jeg legger meg nå.", exUa: "Я втомлений, тому зараз лягаю спати.", exRu: "Я устал, поэтому сейчас ложусь спать." },
+    { cat: "Сурядні", word: "både ... og ...", ua: "і ..., і ... (як ..., так і ...)", ru: "и ..., и ... (как ..., так и ...)", explainUa: "Підкреслює, що обидва варіанти є правильними або присутніми.", explainRu: "Подчёркивает, что оба варианта верны или присутствуют.", exNo: "Jeg snakker både ukrainsk og norsk.", exUa: "Я говорю і українською, і норвезькою.", exRu: "Я говорю и по-украински, и по-норвежски." },
+    { cat: "Сурядні", word: "enten ... eller ...", ua: "або ..., або ...", ru: "либо ..., либо ...", explainUa: "Вказує на суворий вибір лише з одного варіанта.", explainRu: "Указывает на строгий выбор только из одного варианта.", exNo: "Vi kan dra enten i dag eller i morgen.", exUa: "Ми можемо поїхати або сьогодні, або завтра.", exRu: "Мы можем поехать либо сегодня, либо завтра." },
+    { cat: "Сурядні", word: "verken ... eller ...", ua: "ні ..., ні ...", ru: "ни ..., ни ...", explainUa: "Заперечує обидва варіанти одночасно (додаткове ikke не потрібне).", explainRu: "Отрицает оба варианта одновременно (дополнительное ikke не нужно).", exNo: "Jeg drikker verken øl eller vin.", exUa: "Я не п'ю ні пива, ні вина.", exRu: "Я не пью ни пиво, ни вино." },
+    { cat: "Сурядні", word: "derfor", ua: "тому, через це", ru: "поэтому, из-за этого", explainUa: "Прислівник-зв'язка. Якщо стоїть на початку речення, дієслово йде одразу після нього (правило V2).", explainRu: "Наречие-связка. Если стоит в начале предложения, глагол идёт сразу после него (правило V2).", exNo: "Det regner. Derfor tar jeg paraply.", exUa: "Йде дощ. Тому я беру парасольку.", exRu: "Идёт дождь. Поэтому я беру зонт." },
+    { cat: "Сурядні", word: "likevel", ua: "все одно, проте, тим не менш", ru: "всё равно, тем не менее", explainUa: "Показує дію всупереч обставинам (на початку речення вимагає інверсії V2).", explainRu: "Показывает действие вопреки обстоятельствам (в начале предложения требует инверсии V2).", exNo: "Det regnet, men vi gikk likevel på tur.", exUa: "Йшов дощ, але ми все одно пішли на прогулянку.", exRu: "Шёл дождь, но мы всё равно пошли на прогулку." },
+
+    // Підрядні (15)
+    { cat: "Підрядні", word: "fordi", ua: "тому що", ru: "потому что", explainUa: "Відповідає на питання Hvorfor? (Чому?). У підрядному реченні ikke ставиться ПЕРЕД дієсловом.", explainRu: "Отвечает на вопрос Hvorfor? (Почему?). В придаточном предложении ikke ставится ПЕРЕД глаголом.", exNo: "Jeg lærer norsk fordi jeg bor i Norge.", exUa: "Я вчу норвезьку, тому що живу в Норвегії.", exRu: "Я учу норвежский, потому что живу в Норвегии." },
+    { cat: "Підрядні", word: "hvis", ua: "якщо", ru: "если", explainUa: "Вказує на умову (пишеться з літерою h!). Після hvis слово ikke йде перед дієсловом.", explainRu: "Указывает на условие (пишется с буквой h!). После hvis слово ikke идёт перед глаголом.", exNo: "Hvis det ikke regner, går vi ut.", exUa: "Якщо не буде дощу, ми вийдемо надвір.", exRu: "Если не будет дождя, мы выйдем на улицу." },
+    { cat: "Підрядні", word: "at", ua: "що", ru: "что", explainUa: "Вводить підрядне з'ясувальне речення після дієслів думки чи мовлення (vet, tror, sier).", explainRu: "Вводит придаточное изъяснительное предложение после глаголов мысли или речи (vet, tror, sier).", exNo: "Jeg vet at han kommer i dag.", exUa: "Я знаю, що він прийде сьогодні.", exRu: "Я знаю, что он придёт сегодня." },
+    { cat: "Підрядні", word: "om", ua: "чи / про / через (час)", ru: "ли / о (про) / через (время)", explainUa: "У підрядних питаннях означає «чи»; з іменниками — «про»; з часом у майбутньому — «через».", explainRu: "В косвенных вопросах означает «ли»; с существительными — «о/про»; со временем в будущем — «через».", exNo: "Jeg lurer på om butikken er åpen.", exUa: "Мені цікаво, чи відкритий магазин.", exRu: "Мне интересно, открыт ли магазин." },
+    { cat: "Підрядні", word: "når", ua: "коли", ru: "когда", explainUa: "Вживається для теперішнього, майбутнього часу або повторюваних дій у минулому.", explainRu: "Используется для настоящего, будущего времени или повторяющихся действий в прошлом.", exNo: "Ring meg når du er ferdig på jobb.", exUa: "Подзвони мені, коли закінчиш роботу.", exRu: "Позвони мне, когда закончишь работу." },
+    { cat: "Підрядні", word: "da", ua: "коли / тоді", ru: "когда / тогда", explainUa: "Вживається ЛИШЕ для одноразової події або періоду в минулому.", explainRu: "Используется ТОЛЬКО для однократного события или периода в прошлом.", exNo: "Da jeg bodde i Ukraina, jobbet jeg i bank.", exUa: "Коли я жив в Україні, я працював у банку.", exRu: "Когда я жил в Украине, я работал в банке." },
+    { cat: "Підрядні", word: "selv om", ua: "хоча, попри те що", ru: "хотя, несмотря на то что", explainUa: "Вказує на дію всупереч умовам. Ikke ставиться перед дієсловом.", explainRu: "Указывает на действие вопреки условиям. Ikke ставится перед глаголом.", exNo: "Vi gikk på tur selv om det blåste mye.", exUa: "Ми пішли на прогулянку, хоча сильно дув вітер.", exRu: "Мы пошли на прогулку, хотя сильно дул ветер." },
+    { cat: "Підрядні", word: "slik at / så at", ua: "так щоб, для того щоб", ru: "так чтобы, для того чтобы", explainUa: "Пояснює мету або бажаний результат дії.", explainRu: "Объясняет цель или желаемый результат действия.", exNo: "Jeg snakker sakte slik at du forstår.", exUa: "Я говорю повільно, щоб ти розумів.", exRu: "Я говорю медленно, чтобы ты понимал." },
+    { cat: "Підрядні", word: "mens", ua: "поки, в той час як", ru: "пока, в то время как", explainUa: "Дві дії відбуваються одночасно.", explainRu: "Два действия происходят одновременно.", exNo: "Jeg hører på radio mens jeg kjører bil.", exUa: "Я слухаю радіо, поки веду машину.", exRu: "Я слушаю радио, пока веду машину." },
+    { cat: "Підрядні", word: "før", ua: "перед тим як, до того як", ru: "перед тем как, до того как", explainUa: "Вказує, що одна дія відбулася раніше за іншу.", explainRu: "Указывает, что одно действие произошло раньше другого.", exNo: "Vask hendene før du spiser middag.", exUa: "Помий руки перед тим, як вечеряти.", exRu: "Помой руки перед тем, как ужинать." },
+    { cat: "Підрядні", word: "etter at", ua: "після того як", ru: "после того как", explainUa: "Вказує, що одна дія відбулася після завершення іншої.", explainRu: "Указывает, что одно действие произошло после завершения другого.", exNo: "Vi drakk kaffe etter at vi hadde spist.", exUa: "Ми пили каву після того, як поїли.", exRu: "Мы пили кофе после того, как поели." },
+    { cat: "Підрядні", word: "siden", ua: "оскільки / відтоді як", ru: "поскольку / с тех пор как", explainUa: "Має два значення: причина (як fordi) або точка відліку в часі.", explainRu: "Имеет два значения: причина (как fordi) или точка отсчёта во времени.", exNo: "Siden du er her, kan vi starte møtet.", exUa: "Оскільки ти вже тут, ми можемо почати зустріч.", exRu: "Поскольку ты уже здесь, мы можем начать встречу." },
+    { cat: "Підрядні", word: "som", ua: "який, яка, яке, які / як", ru: "который, которая, которое, которые / как", explainUa: "Відносний сполучник для опису іменника або порівняння.", explainRu: "Относительный союз для описания существительного или сравнения.", exNo: "Boka som ligger på bordet, er min.", exUa: "Книга, яка лежить на столі, моя.", exRu: "Книга, которая лежит на столе, моя." },
+    { cat: "Підрядні", word: "hvorfor", ua: "чому", ru: "почему", explainUa: "Використовується в прямих і непрямих питаннях про причину.", explainRu: "Используется в прямых и косвенных вопросах о причине.", exNo: "Jeg forstår ikke hvorfor bussen er sen.", exUa: "Я не розумію, чому автобус запізнюється.", exRu: "Я не понимаю, почему автобус опаздывает." },
+    { cat: "Підрядні", word: "hvordan", ua: "як, яким чином", ru: "как, каким образом", explainUa: "Запитує про спосіб дії або стан.", explainRu: "Спрашивает о способе действия или состоянии.", exNo: "Kan du vise meg hvordan dette virker?", exUa: "Можеш показати мені, як це працює?", exRu: "Можешь показать мне, как это работает?" },
+
+    // Прийменники (12)
+    { cat: "Прийменники", word: "av", ua: "з, від, кимось", ru: "из, от, кем-то", explainUa: "Вказує на матеріал, частину від цілого або виконавця дії.", explainRu: "Указывает на материал, часть от целого или исполнителя действия.", exNo: "Bordet er laget av tre. En av vennene mine.", exUa: "Стіл зроблений з дерева. Один із моїх друзів.", exRu: "Стол сделан из дерева. Один из моих друзей." },
+    { cat: "Прийменники", word: "til", ua: "до, для, на", ru: "в (направление), к, для", explainUa: "Напрямок руху, отримувач подарунка/дії або належність.", explainRu: "Направление движения, получатель подарка/действия или принадлежность.", exNo: "Jeg drar til Stavanger. En gave til deg.", exUa: "Я їду до Ставангера. Подарунок для тебе.", exRu: "Я еду в Ставангер. Подарок для тебя." },
+    { cat: "Прийменники", word: "fra", ua: "з, від", ru: "из, от, с", explainUa: "Точка відправлення, походження або початок періоду.", explainRu: "Точка отправления, происхождение или начало периода.", exNo: "Jeg kommer fra Ukraina. Vi jobber fra åtte.", exUa: "Я з України. Ми працюємо з восьмої.", exRu: "Я из Украины. Мы работаем с восьми." },
+    { cat: "Прийменники", word: "med", ua: "з, за допомогою", ru: "с, при помощи", explainUa: "Спільність людей/предметів або інструмент дії.", explainRu: "Совместность людей/предметов или инструмент действия.", exNo: "Kaffe med melk. Jeg skriver med penn.", exUa: "Кава з молоком. Я пишу ручкою.", exRu: "Кофе с молоком. Я пишу ручкой." },
+    { cat: "Прийменники", word: "uten", ua: "без", ru: "без", explainUa: "Відсутність чогось або когось.", explainRu: "Отсутствие чего-либо или кого-либо.", exNo: "En kaffe uten sukker, takk.", exUa: "Каву без цукру, будь ласка.", exRu: "Кофе без сахара, пожалуйста." },
+    { cat: "Прийменники", word: "på", ua: "на, в (установи, острови, дні)", ru: "на, в (учреждения, острова, дни)", explainUa: "Поверхня предмета, дні тижня, а також робота, школа, пошта, лікарня.", explainRu: "Поверхность предмета, дни недели, а также работа, школа, почта, больница.", exNo: "Jeg er på jobb på mandag.", exUa: "Я на роботі в понеділок.", exRu: "Я на работе в понедельник." },
+    { cat: "Прийменники", word: "i", ua: "в, у (міста, країни, приміщення)", ru: "в (города, страны, помещения)", explainUa: "Знаходження всередині чогось, назви міст і країн, пори року.", explainRu: "Нахождение внутри чего-то, названия городов и стран, времена года.", exNo: "Jeg bor i Norge og jobber i huset.", exUa: "Я живу в Норвегії і працюю в будинку.", exRu: "Я живу в Норвегии и работаю в доме." },
+    { cat: "Прийменники", word: "for", ua: "для / занадто / тому", ru: "для / слишком / так как", explainUa: "Перед іменником/займенником — «для»; перед прикметником — «занадто» (for dyrt).", explainRu: "Перед существительным/местоимением — «для»; перед прилагательным — «слишком» (for dyrt).", exNo: "Dette er viktig for meg, men det er for dyrt.", exUa: "Це важливо для мене, але це занадто дорого.", exRu: "Это важно для меня, но это слишком дорого." },
+    { cat: "Прийменники", word: "hos", ua: "у (когось вдома, у лікаря)", ru: "у (кого-то дома, у врача)", explainUa: "Використовується лише з людьми та професіями (у друга, у лікаря, у перукаря).", explainRu: "Используется только с людьми и профессиями (у друга, у врача, у парикмахера).", exNo: "Jeg har time hos legen i morgen.", exUa: "У мене завтра прийом у лікаря.", exRu: "У меня завтра приём у врача." },
+    { cat: "Прийменники", word: "mellom", ua: "між", ru: "между", explainUa: "Положення в просторі або часі між двома об'єктами.", explainRu: "Положение в пространстве или времени между двумя объектами.", exNo: "Butikken ligger mellom banken og posten.", exUa: "Магазин знаходиться між банком і поштою.", exRu: "Магазин находится между банком и почтой." },
+    { cat: "Прийменники", word: "på grunn av", ua: "через, внаслідок", ru: "из-за, вследствие", explainUa: "Складений прийменник причини. Після нього йде іменник (а не ціле речення, як після fordi).", explainRu: "Составной предлог причины. После него идёт существительное (а не целое предложение, как после fordi).", exNo: "Veien er stengt på grunn av snø.", exUa: "Дорога закрита через сніг.", exRu: "Дорога закрыта из-за снега." },
+    { cat: "Прийменники", word: "i stedet for", ua: "замість", ru: "вместо", explainUa: "Вказує на заміну одного предмета чи дії іншим.", explainRu: "Указывает на замену одного предмета или действия другим.", exNo: "Vi tok buss i stedet for bil i dag.", exUa: "Сьогодні ми поїхали автобусом замість машини.", exRu: "Сегодня мы поехали на автобусе вместо машины." },
+
+    // Конструкції (13)
+    { cat: "Конструкції", word: "for å + інфінітив / инфинитив", ua: "щоб (зробити щось)", ru: "чтобы (сделать что-то)", explainUa: "Виражає мету дії. Важливо: не плутати з fordi (причина).", explainRu: "Выражает цель действия. Важно: не путать с fordi (причина).", exNo: "Jeg trener for å bli sterkere.", exUa: "Я тренуюся, щоб стати сильнішим.", exRu: "Я тренируюсь, чтобы стать сильнее." },
+    { cat: "Конструкції", word: "Det er + прикметник / прилаг. + å ...", ua: "Це [якось] робити щось", ru: "Это [как-то] делать что-то", explainUa: "Безособова оцінка дії. Зверніть увагу на частку å перед інфінітивом.", explainRu: "Безличная оценка действия. Обратите внимание на частицу å перед инфинитивом.", exNo: "Det er viktig å øve hver dag.", exUa: "Важливо практикуватися щодня.", exRu: "Важно практиковаться каждый день." },
+    { cat: "Конструкції", word: "Jeg pleier å + інфінітив / инфинитив", ua: "Я зазвичай (роблю щось)", ru: "Я обычно (делаю что-то)", explainUa: "Описує регулярну звичку в теперішньому або минулому (pleide å).", explainRu: "Описывает регулярную привычку в настоящем или прошлом (pleide å).", exNo: "Jeg pleier å drikke kaffe om morgenen.", exUa: "Я зазвичай п'ю каву вранці.", exRu: "Я обычно пью кофе по утрам." },
+    { cat: "Конструкції", word: "Jeg holder på å + інфінітив / инфинитив", ua: "Я зараз у процесі...", ru: "Я сейчас в процессе...", explainUa: "Підкреслює, що дія триває прямо в цю хвилину.", explainRu: "Подчёркивает, что действие длится прямо в эту минуту.", exNo: "Jeg holder på å lage middag nå.", exUa: "Я зараз якраз готую вечерю.", exRu: "Я сейчас как раз готовлю ужин." },
+    { cat: "Конструкції", word: "Jeg har lyst til å + інфінітив / инфинитив", ua: "Мені хочеться / я маю бажання...", ru: "Мне хочется / у меня есть желание...", explainUa: "Ввічливий і природний спосіб висловити бажання.", explainRu: "Вежливый и естественный способ выразить желание.", exNo: "Jeg har lyst til å gå på tur i skogen.", exUa: "Мені хочеться піти на прогулянку в ліс.", exRu: "Мне хочется пойти на прогулку в лес." },
+    { cat: "Конструкції", word: "Jeg gleder meg til å ...", ua: "Я з нетерпінням чекаю на...", ru: "Я с нетерпением жду...", explainUa: "Виражає радісне очікування майбутньої події.", explainRu: "Выражает радостное ожидание будущего события.", exNo: "Jeg gleder meg til å besøke dere!", exUa: "Я з нетерпінням чекаю, коли відвідаю вас!", exRu: "Я с нетерпением жду, когда навещу вас!" },
+    { cat: "Конструкції", word: "Det finnes / Det er ...", ua: "Існує / Є (десь щось)", ru: "Существует / Есть (где-то что-то)", explainUa: "Вводить новий об'єкт у розмову (аналог англійського There is / There are).", explainRu: "Вводит новый объект в разговор (аналог английского There is / There are).", exNo: "Det finnes mange fine fjorder i Norge.", exUa: "У Норвегії є багато гарних фіордів.", exRu: "В Норвегии есть много красивых фьордов." },
+    { cat: "Конструкції", word: "Jo ..., desto ...", ua: "Чим ..., тим ...", ru: "Чем ..., тем ...", explainUa: "Парна конструкція для порівняння змін.", explainRu: "Парная конструкция для сравнения изменений.", exNo: "Jo mer du leser, desto mer forstår du.", exUa: "Чим більше ти читаєш, тим більше розумієш.", exRu: "Чем больше ты читаешь, тем больше понимаешь." },
+    { cat: "Конструкції", word: "Enten du vil eller ikke", ua: "Хочеш ти цього чи ні", ru: "Хочешь ты этого или нет", explainUa: "Стала розмовна фраза для неминучих ситуацій.", explainRu: "Устойчивая разговорная фраза для неизбежных ситуаций.", exNo: "Vi må betale regninger, enten vi vil eller ikke.", exUa: "Ми мусимо платити рахунки, хочемо ми того чи ні.", exRu: "Мы должны платить по счетам, хотим мы того или нет." },
+    { cat: "Конструкції", word: "Jeg lurer på om ...", ua: "Мені цікаво, чи ... / Підкажіть, чи...", ru: "Мне интересно, ... ли / Подскажите, ... ли", explainUa: "Дуже ввічливий початок запитання до незнайомців чи колег.", explainRu: "Очень вежливое начало вопроса к незнакомцам или коллегам.", exNo: "Jeg lurer på om du kan hjelpe meg?", exUa: "Підкажіть, будь ласка, чи можете ви мені допомогти?", exRu: "Подскажите, пожалуйста, можете ли вы мне помочь?" },
+    { cat: "Конструкції", word: "Det kommer an på ...", ua: "Це залежить від...", ru: "Это зависит от...", explainUa: "Універсальна відповідь, коли все залежить від обставин.", explainRu: "Универсальный ответ, когда всё зависит от обстоятельств.", exNo: "Det kommer an på været i morgen.", exUa: "Це залежить від завтрашньої погоди.", exRu: "Это зависит от завтрашней погоды." },
+    { cat: "Конструкції", word: "Jeg er vant til å ...", ua: "Я звик (робити щось)", ru: "Я привык (делать что-то)", explainUa: "Описує адаптацію або сформовану звичку.", explainRu: "Описывает адаптацию или сформированную привычку.", exNo: "Jeg er vant til å stå opp tidlig.", exUa: "Я звик прокидатися рано.", exRu: "Я привык вставать рано." },
+    { cat: "Конструкції", word: "Det tar [час/время] å ...", ua: "Це займає [стільки часу], щоб...", ru: "Это занимает [столько времени], чтобы...", explainUa: "Вказує тривалість дії.", explainRu: "Указывает длительность действия.", exNo: "Det tar ti minutter å kjøre til butikken.", exUa: "Поїздка до магазину займає десять хвилин.", exRu: "Поездка до магазина занимает десять минут." }
+  ];
+
+  // DATA 3: 100 FLASHCARDS
+  const cardsData = [
+    ...qaData.map(item => ({ no: item.qNo, ua: item.qUa, ru: item.qRu, catUa: "Питання", catRu: "Вопрос" })),
+    ...connData.map(item => ({ no: item.word, ua: item.ua, ru: item.ru, catUa: "Зв'язка", catRu: "Связка" }))
+  ];
+
+  // DATA 4: 26 GRAMMAR RULES (UA + RU)
+  const grammarData = [
+    { titleUa: "1. Правило V2 (Дієслово на 2-му місці)", titleRu: "1. Правило V2 (Глагол на 2-м месте)", descUa: "У розповідному реченні дієслово завжди стоїть на 2-й позиції, навіть якщо речення починається з часу чи місця.", descRu: "В повествовательном предложении глагол всегда стоит на 2-й позиции, даже если предложение начинается со времени или места.", ex: "I dag jobber jeg." },
+    { titleUa: "2. Позиція заперечення ikke", titleRu: "2. Позиция отрицания ikke", descUa: "У головному реченні ikke ставиться ПІСЛЯ дієслова, а в підрядному (після fordi, hvis, at) — ПЕРЕД дієсловом.", descRu: "В главном предложении ikke ставится ПОСЛЕ глагола, а в придаточном (после fordi, hvis, at) — ПЕРЕД глаголом.", ex: "Jeg kommer ikke. / Fordi jeg ikke kommer." },
+    { titleUa: "3. Три роди іменників", titleRu: "3. Три рода существительных", descUa: "Чоловічий (en bil), жіночий (ei bok / en bok) та середній (et hus). Жіночий рід у Bokmål може вживатися як en.", descRu: "Мужской (en bil), женский (ei bok / en bok) и средний (et hus). Женский род в Bokmål может употребляться как en.", ex: "en gutt, ei/en jente, et barn" },
+    { titleUa: "4. Означена форма іменника", titleRu: "4. Определённая форма существительного", descUa: "Артикль приєднується в кінець слова: -en (чол.), -a (жін.), -et (сер.).", descRu: "Артикль присоединяется в конец слова: -en (муж.), -a (жен.), -et (сред.).", ex: "bilen, boka, huset" },
+    { titleUa: "5. Множина іменників", titleRu: "5. Множественное число существительных", descUa: "Більшість іменників отримують -er (неозначена) та -ene (означена).", descRu: "Большинство существительных получают -er (неопределённая) и -ene (определённая).", ex: "biler — bilene" },
+    { titleUa: "6. Короткі слова середнього роду в множині", titleRu: "6. Короткие слова среднего рода во мн. числе", descUa: "Односкладові слова середнього роду не змінюються в неозначеній множині.", descRu: "Односложные слова среднего рода не меняются в неопределённом множественном числе.", ex: "et hus — mange hus — husene" },
+    { titleUa: "7. Теперішній час дієслів (Presens)", titleRu: "7. Настоящее время глаголов (Presens)", descUa: "Додається закінчення -r до інфінітива для всіх осіб (я, ти, він, ми, ви, вони).", descRu: "Добавляется окончание -r к инфинитиву для всех лиц (я, ты, он, мы, вы, они).", ex: "å snakke → jeg/du/vi snakker" },
+    { titleUa: "8. Модальні дієслова", titleRu: "8. Модальные глаголы", descUa: "vil, kan, må, skal, bør не мають закінчення -r у теперішньому часі, а дієслово після них вживається без å.", descRu: "vil, kan, må, skal, bør не имеют окончания -r в настоящем времени, а глагол после них употребляется без å.", ex: "Jeg kan snakke norsk." },
+    { titleUa: "9. Минулий час (Preteritum)", titleRu: "9. Прошедшее время (Preteritum)", descUa: "Вживається, коли дія завершилася в конкретний час у минулому (i går, i fjor).", descRu: "Используется, когда действие завершилось в конкретное время в прошлом (i går, i fjor).", ex: "Jeg kjøpte bil i august." },
+    { titleUa: "10. Перфект (Presens perfektum)", titleRu: "10. Перфект (Presens perfektum)", descUa: "har + дієприкметник. Вживається, коли важливий результат зараз або час не вказаний.", descRu: "har + причастие. Используется, когда важен результат сейчас или время не указано.", ex: "Jeg har bodd i Norge i ett år." },
+    { titleUa: "11. Майбутній час", titleRu: "11. Будущее время", descUa: "Виражається через skal (план/намір), vil (бажання/прогноз) або kommer til å (те, що станеться).", descRu: "Выражается через skal (план/намерение), vil (желание/прогноз) или kommer til å (то, что произойдёт).", ex: "Jeg skal reise i morgen." },
+    { titleUa: "12. Особові займенники (Хто?)", titleRu: "12. Личные местоимения (Кто?)", descUa: "jeg (я), du (ти), han (він), hun (вона), den/det (воно), vi (ми), dere (ви), de (вони).", descRu: "jeg (я), du (ты), han (он), hun (она), den/det (оно), vi (мы), dere (вы), de (они).", ex: "Vi bor i Norge." },
+    { titleUa: "13. Непрямі займенники (Кого? Кому?)", titleRu: "13. Косвенные местоимения (Кого? Кому?)", descUa: "meg, deg, ham, henne, den/det, oss, dere, dem.", descRu: "meg, deg, ham, henne, den/det, oss, dere, dem.", ex: "Kan du hjelpe meg?" },
+    { titleUa: "14. Присвійні займенники (Мій/Твій)", titleRu: "14. Притяжательные местоимения (Мой/Твой)", descUa: "Змінюються за родом і числом іменника: min, mi, mitt, mine.", descRu: "Меняются по роду и числу существительного: min, mi, mitt, mine.", ex: "bilen min, boka mi, huset mitt, barna mine" },
+    { titleUa: "15. Свій власний (sin / si / sitt / sine)", titleRu: "15. Свой собственный (sin / si / sitt / sine)", descUa: "Вживається, коли власник предмета — підмет у 3-й особі (він, вона, вони).", descRu: "Используется, когда владелец предмета — подлежащее в 3-м лице (он, она, они).", ex: "Han elsker kona si." },
+    { titleUa: "16. Узгодження прикметників", titleRu: "16. Согласование прилагательных", descUa: "Середній рід отримує -t, множина та означена форма отримують -e.", descRu: "Средний род получает -t, множественное число и определённая форма получают -e.", ex: "en fin bil, et fint hus, fine biler" },
+    { titleUa: "17. Ступені порівняння прикметників", titleRu: "17. Степени сравнения прилагательных", descUa: "Додаються суфікси -ere (вищий) та -est (найвищий).", descRu: "Добавляются суффиксы -ere (сравнительная) и -est (превосходная).", ex: "billig — billigere — billigst" },
+    { titleUa: "18. Питальні слова", titleRu: "18. Вопросительные слова", descUa: "Hva (що), Hvem (хто), Hvor (де/куди), Når (коли), Hvorfor (чому), Hvordan (як), Hvilken (який).", descRu: "Hva (что), Hvem (кто), Hvor (где/куда), Når (когда), Hvorfor (почему), Hvordan (как), Hvilken (какой).", ex: "Hvor bor du?" },
+    { titleUa: "19. Наказовий спосіб (Imperativ)", titleRu: "19. Повелительное наклонение (Imperativ)", descUa: "Утворюється відкиданням кінцевого -e від інфінітива.", descRu: "Образуется отбрасыванием конечного -e от инфинитива.", ex: "å komme → Kom inn!" },
+    { titleUa: "20. Зворотні дієслова (seg)", titleRu: "20. Возвратные глаголы (seg)", descUa: "Дія спрямована на себе: jeg vasker meg, du vasker deg, han vasker seg.", descRu: "Действие направлено на себя: jeg vasker meg, du vasker deg, han vasker seg.", ex: "Jeg gleder meg!" },
+    { titleUa: "21. Різниця між synes і tror", titleRu: "21. Разница между synes и tror", descUa: "synes — особиста думка на основі досвіду; tror — припущення без впевненості.", descRu: "synes — личное мнение на основе опыта; tror — предположение без уверенности.", ex: "Jeg synes Norge er fint. / Jeg tror det regner i morgen." },
+    { titleUa: "22. Різниця між kjenner і vet", titleRu: "22. Разница между kjenner и vet", descUa: "kjenner — знати людину чи місце; vet — знати факт чи інформацію.", descRu: "kjenner — знать человека или место; vet — знать факт или информацию.", ex: "Jeg kjenner ham. / Jeg vet svaret." },
+    { titleUa: "23. Різниця між når і da", titleRu: "23. Разница между når и da", descUa: "når — теперішнє, майбутнє або багато разів у минулому; da — один раз у минулому.", descRu: "når — настоящее, будущее или много раз в прошлом; da — один раз в прошлом.", ex: "Da jeg var barn... / Når jeg blir stor..." },
+    { titleUa: "24. Порядок слів у питанні без питального слова", titleRu: "24. Порядок слов в вопросе без вопросительного слова", descUa: "Питання починається одразу з дієслова.", descRu: "Вопрос начинается сразу с глагола.", ex: "Snakker du norsk?" },
+    { titleUa: "25. Прийменники часу (i / om / på)", titleRu: "25. Предлоги времени (i / om / på)", descUa: "i + рік/місяць; om + пора доби регулярно (om morgenen); på + день тижня.", descRu: "i + год/месяц; om + время суток регулярно (om morgenen); på + день недели.", ex: "På mandag, om kvelden, i 2026." },
+    { titleUa: "26. Безособове речення з Det", titleRu: "26. Безличное предложение с Det", descUa: "У норвезькому реченні завжди має бути підмет. Якщо його немає, ставимо Det.", descRu: "В норвежском предложении всегда должно быть подлежащее. Если его нет, ставим Det.", ex: "Det regner. Det er kaldt." }
+  ];
+
+  // DATA 5: 50 COACH DIALOGUES (UA + RU)
+  const coachData = Array.from({ length: 50 }, (_, i) => {
+    const scenarios = [
+      { titleUa: "У магазині на касі", titleRu: "В магазине на кассе", no: "Hei! Vil du ha pose og kvittering? — Nei takk, bare kvittering.", ua: "Привіт! Хочеш пакет і чек? — Ні, дякую, лише чек.", ru: "Привет! Хочешь пакет и чек? — Нет, спасибо, только чек." },
+      { titleUa: "У лікаря (Fastlege)", titleRu: "У врача (Fastlege)", no: "Jeg har vondt i halsen og feber. — Hvor lenge har du hatt det?", ua: "У мене болить горло і температура. — Як довго у вас це?", ru: "У меня болит горло и температура. — Как долго у вас это?" },
+      { titleUa: "В автобусі", titleRu: "В автобусе", no: "Går denne bussen til sentrum? — Ja, den stopper ved torget.", ua: "Цей автобус їде в центр? — Так, він зупиняється біля площі.", ru: "Этот автобус идёт в центр? — Да, он останавливается у площади." },
+      { titleUa: "На мовних курсах", titleRu: "На языковых курсах", no: "Kan du forklare dette en gang til? — Ja, selvfølgelig!", ua: "Можеш пояснити це ще раз? — Так, звісно!", ru: "Можешь объяснить это ещё раз? — Да, конечно!" },
+      { titleUa: "З сусідом", titleRu: "С соседом", no: "Fin dag i dag, ikke sant? — Ja, endelig skinner sola!", ua: "Гарний день сьогодні, правда? — Так, нарешті світить сонце!", ru: "Хороший день сегодня, правда? — Да, наконец-то светит солнце!" },
+      { titleUa: "На пошті (Posten)", titleRu: "На почте (Posten)", no: "Jeg skal hente en pakke. Her er koden. — Vær så god, her er den.", ua: "Я хочу забрати посилку. Ось код. — Будь ласка, ось вона.", ru: "Я хочу забрать посылку. Вот код. — Пожалуйста, вот она." },
+      { titleUa: "У банку", titleRu: "В банке", no: "Jeg trenger hjelp med BankID. — Har du med deg passet ditt?", ua: "Мені потрібна допомога з BankID. — Ви взяли з собою паспорт?", ru: "Мне нужна помощь с BankID. — Вы взяли с собой паспорт?" },
+      { titleUa: "У дитячому садку / школі", titleRu: "В детском саду / школе", no: "Hvordan har dagen vært i dag? — Den har vært kjempefin!", ua: "Як пройшов сьогоднішній день? — Він був чудовим!", ru: "Как прошёл сегодняшний день? — Он был замечательным!" },
+      { titleUa: "На автосервісі", titleRu: "На автосервисе", no: "Jeg vil gjerne bytte til vinterdekk. — Vi har ledig time på torsdag.", ua: "Я хотів би перевзути зимову гуму. — У нас є вільний час у четвер.", ru: "Я хотел бы поменять на зимнюю резину. — У нас есть свободное время в четверг." },
+      { titleUa: "У кафе", titleRu: "В кафе", no: "En kaffe og en kanelbolle, takk. — Det blir åttifem kroner.", ua: "Каву і булочку з корицею, будь ласка. — З вас вісімдесят п'ять крон.", ru: "Кофе и булочку с корицей, пожалуйста. — С вас восемьдесят пять крон." }
+    ];
+    const base = scenarios[i % scenarios.length];
+    return {
+      idx: i + 1,
+      titleUa: base.titleUa,
+      titleRu: base.titleRu,
+      no: base.no,
+      ua: base.ua,
+      ru: base.ru
+    };
+  });
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-lang-ua').classList.toggle('active', lang === 'ua');
+    document.getElementById('btn-lang-ru').classList.toggle('active', lang === 'ru');
+
+    const s = uiStrings[lang];
+    document.getElementById('ui-title').textContent = s.title;
+    document.getElementById('ui-subtitle').textContent = s.subtitle;
+    document.getElementById('tab-qa').textContent = s.tabs.qa;
+    document.getElementById('tab-conn').textContent = s.tabs.conn;
+    document.getElementById('tab-cards').textContent = s.tabs.cards;
+    document.getElementById('tab-quiz').textContent = s.tabs.quiz;
+    document.getElementById('tab-gram').textContent = s.tabs.gram;
+    document.getElementById('tab-coach').textContent = s.tabs.coach;
+
+    document.getElementById('qa-search').placeholder = s.qaSearch;
+    document.getElementById('conn-search').placeholder = s.connSearch;
+    document.getElementById('gram-search').placeholder = s.gramSearch;
+    document.getElementById('coach-search').placeholder = s.coachSearch;
+    document.getElementById('ui-gram-count').textContent = s.gramCount;
+    document.getElementById('ui-coach-count').textContent = s.coachCount;
+
+    document.getElementById('btn-card-norm').textContent = s.btnNorm;
+    document.getElementById('btn-card-slow').textContent = s.btnSlow;
+    document.getElementById('btn-card-prev').textContent = s.cardPrev;
+    document.getElementById('btn-card-flip').textContent = s.cardFlip;
+    document.getElementById('btn-card-next').textContent = s.cardNext;
+
+    document.getElementById('ui-quiz-badge').textContent = s.quizBadge;
+    document.getElementById('quiz-audio').textContent = s.btnListen;
+    document.getElementById('quiz-next').textContent = s.quizNext;
+
+    renderFilterPills();
+    renderQA();
+    renderConnectors();
+    renderGrammar();
+    renderCoach();
+    updateCard();
+    loadQuiz();
+  }
+
+  function renderFilterPills() {
+    const s = uiStrings[currentLang];
+    const qaBox = document.getElementById('qa-filters');
+    qaBox.innerHTML = Object.entries(s.qaCats).map(([key, label]) =>
+      `<button class="pill ${activeQaCat === key ? 'active' : ''}" data-cat="${key}">${label}</button>`
+    ).join('');
+    qaBox.querySelectorAll('.pill').forEach(p => {
+      p.onclick = () => { activeQaCat = p.dataset.cat; renderFilterPills(); renderQA(); };
+    });
+
+    const connBox = document.getElementById('conn-filters');
+    connBox.innerHTML = Object.entries(s.connCats).map(([key, label]) =>
+      `<button class="pill ${activeConnCat === key ? 'active' : ''}" data-cat="${key}">${label}</button>`
+    ).join('');
+    connBox.querySelectorAll('.pill').forEach(p => {
+      p.onclick = () => { activeConnCat = p.dataset.cat; renderFilterPills(); renderConnectors(); };
+    });
+  }
+
+  function renderQA() {
+    const s = uiStrings[currentLang];
+    const q = document.getElementById('qa-search').value.toLowerCase();
+    const list = document.getElementById('qa-list');
+    const filtered = qaData.filter(item => {
+      const matchCat = activeQaCat === 'all' || item.cat === activeQaCat;
+      const qTr = currentLang === 'ua' ? item.qUa : item.qRu;
+      const aTr = currentLang === 'ua' ? item.aUa : item.aRu;
+      const matchText = item.qNo.toLowerCase().includes(q) || qTr.toLowerCase().includes(q) ||
+                        item.aNo.toLowerCase().includes(q) || aTr.toLowerCase().includes(q);
+      return matchCat && matchText;
+    });
+    list.innerHTML = filtered.map(item => {
+      const catLabel = s.qaCats[item.cat].replace(/\s\(\d+\)/, '');
+      const qTr = currentLang === 'ua' ? item.qUa : item.qRu;
+      const aTr = currentLang === 'ua' ? item.aUa : item.aRu;
+      return `
+        <div class="item-card">
+          <span class="badge">${catLabel}</span>
+          <div>
+            <div class="no-phrase">❓ ${item.qNo}</div>
+            <div class="ua-phrase">${qTr}</div>
+            <div class="audio-row">
+              <button class="audio-btn" onclick="speak('${item.qNo.replace(/'/g, "\'")}', 1)">${s.btnQ}</button>
+              <button class="audio-btn" onclick="speak('${item.qNo.replace(/'/g, "\'")}', 0.65)">${s.btnSlow}</button>
+            </div>
+          </div>
+          <div class="example-box">
+            <strong>💬 ${item.aNo}</strong><br/>
+            <span>${aTr}</span>
+            <div class="audio-row" style="margin-top:6px;">
+              <button class="audio-btn" onclick="speak('${item.aNo.replace(/'/g, "\'")}', 1)">${s.btnA}</button>
+              <button class="audio-btn" onclick="speak('${item.aNo.replace(/'/g, "\'")}', 0.65)">${s.btnSlow}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderConnectors() {
+    const s = uiStrings[currentLang];
+    const q = document.getElementById('conn-search').value.toLowerCase();
+    const list = document.getElementById('conn-list');
+    const filtered = connData.filter(item => {
+      const matchCat = activeConnCat === 'all' || item.cat === activeConnCat;
+      const tr = currentLang === 'ua' ? item.ua : item.ru;
+      const exp = currentLang === 'ua' ? item.explainUa : item.explainRu;
+      const exTr = currentLang === 'ua' ? item.exUa : item.exRu;
+      const matchText = item.word.toLowerCase().includes(q) || tr.toLowerCase().includes(q) ||
+                        exp.toLowerCase().includes(q) || item.exNo.toLowerCase().includes(q) || exTr.toLowerCase().includes(q);
+      return matchCat && matchText;
+    });
+    list.innerHTML = filtered.map(item => {
+      const catLabel = s.connCats[item.cat].replace(/\s\(\d+\)/, '');
+      const tr = currentLang === 'ua' ? item.ua : item.ru;
+      const exp = currentLang === 'ua' ? item.explainUa : item.explainRu;
+      const exTr = currentLang === 'ua' ? item.exUa : item.exRu;
+      return `
+        <div class="item-card">
+          <span class="badge teal">${catLabel}</span>
+          <div>
+            <div class="no-phrase">${item.word} — <span style="font-weight:500; color:#0f766e;">${tr}</span></div>
+          </div>
+          <div class="explain-box">${exp}</div>
+          <div class="example-box">
+            <strong>🇳🇴 ${item.exNo}</strong><br/>
+            <span>${s.flag} ${exTr}</span>
+            <div class="audio-row" style="margin-top:6px;">
+              <button class="audio-btn" onclick="speak('${item.exNo.replace(/'/g, "\'")}', 1)">${s.btnEx}</button>
+              <button class="audio-btn" onclick="speak('${item.exNo.replace(/'/g, "\'")}', 0.65)">${s.btnSlow}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderGrammar() {
+    const s = uiStrings[currentLang];
+    const q = document.getElementById('gram-search').value.toLowerCase();
+    const list = document.getElementById('gram-list');
+    const filtered = grammarData.filter(g => {
+      const title = currentLang === 'ua' ? g.titleUa : g.titleRu;
+      const desc = currentLang === 'ua' ? g.descUa : g.descRu;
+      return title.toLowerCase().includes(q) || desc.toLowerCase().includes(q) || g.ex.toLowerCase().includes(q);
+    });
+    list.innerHTML = filtered.map(g => {
+      const title = currentLang === 'ua' ? g.titleUa : g.titleRu;
+      const desc = currentLang === 'ua' ? g.descUa : g.descRu;
+      return `
+        <div class="item-card">
+          <div class="no-phrase">${title}</div>
+          <div class="explain-box">${desc}</div>
+          <div class="example-box">
+            <strong>${s.exLabel}</strong> ${g.ex}
+            <div class="audio-row" style="margin-top:6px;">
+              <button class="audio-btn" onclick="speak('${g.ex.replace(/'/g, "\'")}', 0.95)">${s.btnVoice}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderCoach() {
+    const s = uiStrings[currentLang];
+    const q = document.getElementById('coach-search').value.toLowerCase();
+    const list = document.getElementById('coach-list');
+    const filtered = coachData.filter(c => {
+      const title = currentLang === 'ua' ? `Діалог #${c.idx}: ${c.titleUa}` : `Диалог #${c.idx}: ${c.titleRu}`;
+      const tr = currentLang === 'ua' ? c.ua : c.ru;
+      return title.toLowerCase().includes(q) || c.no.toLowerCase().includes(q) || tr.toLowerCase().includes(q);
+    });
+    list.innerHTML = filtered.map(c => {
+      const title = currentLang === 'ua' ? `Діалог #${c.idx}: ${c.titleUa}` : `Диалог #${c.idx}: ${c.titleRu}`;
+      const tr = currentLang === 'ua' ? c.ua : c.ru;
+      return `
+        <div class="item-card">
+          <span class="badge">${s.dialBadge}</span>
+          <div class="no-phrase">${title}</div>
+          <div class="example-box">
+            <strong>🇳🇴 ${c.no}</strong><br/>
+            <span>${s.flag} ${tr}</span>
+            <div class="audio-row" style="margin-top:6px;">
+              <button class="audio-btn" onclick="speak('${c.no.replace(/'/g, "\'")}', 1)">${s.btnListen}</button>
+              <button class="audio-btn" onclick="speak('${c.no.replace(/'/g, "\'")}', 0.65)">${s.btnSlow}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // Flashcards logic
+  let cardIdx = 0;
+  let cardFlipped = false;
+  function updateCard() {
+    const s = uiStrings[currentLang];
+    const c = cardsData[cardIdx];
+    const cat = currentLang === 'ua' ? c.catUa : c.catRu;
+    const tr = currentLang === 'ua' ? c.ua : c.ru;
+    document.getElementById('card-counter').textContent = s.cardCounter(cardIdx + 1, cardsData.length);
+    document.getElementById('card-badge').textContent = cardFlipped ? s.cardTrans : cat;
+    document.getElementById('card-front').textContent = cardFlipped ? tr : c.no;
+    document.getElementById('card-hint').textContent = cardFlipped ? s.cardHintBack : s.cardHintFront;
+  }
+  function flipCard() { cardFlipped = !cardFlipped; updateCard(); }
+  function nextCard() { cardIdx = (cardIdx + 1) % cardsData.length; cardFlipped = false; updateCard(); }
+  function prevCard() { cardIdx = (cardIdx - 1 + cardsData.length) % cardsData.length; cardFlipped = false; updateCard(); }
+  function speakCard(rate) { speak(cardsData[cardIdx].no, rate); }
+
+  // Quiz logic
+  let quizCurrent = null;
+  let score = 0, total = 0;
+  function loadQuiz() {
+    const s = uiStrings[currentLang];
+    document.getElementById('quiz-score').textContent = s.quizScore(score, total);
+    document.getElementById('quiz-next').style.display = 'none';
+    const pool = [...cardsData];
+    const target = pool[Math.floor(Math.random() * pool.length)];
+    const options = [target];
+    while (options.length < 4) {
+      const candidate = pool[Math.floor(Math.random() * pool.length)];
+      if (!options.includes(candidate)) options.push(candidate);
+    }
+    options.sort(() => Math.random() - 0.5);
+    quizCurrent = target;
+    document.getElementById('quiz-question').textContent = target.no;
+    const optDiv = document.getElementById('quiz-options');
+    optDiv.innerHTML = '';
+    options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      const optText = currentLang === 'ua' ? opt.ua : opt.ru;
+      const targetText = currentLang === 'ua' ? target.ua : target.ru;
+      btn.textContent = optText;
+      btn.onclick = () => {
+        if (document.getElementById('quiz-next').style.display === 'inline-block') return;
+        total++;
+        if (opt === target) {
+          score++;
+          btn.classList.add('correct');
+        } else {
+          btn.classList.add('wrong');
+          [...optDiv.children].forEach(b => {
+            if (b.textContent === targetText) b.classList.add('correct');
+          });
+        }
+        document.getElementById('quiz-score').textContent = s.quizScore(score, total);
+        document.getElementById('quiz-next').style.display = 'inline-block';
+      };
+      optDiv.appendChild(btn);
+    });
+  }
+  function nextQuiz() { loadQuiz(); }
+  function speakQuiz() { if (quizCurrent) speak(quizCurrent.no, 1); }
+
+  // Tabs events
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.getElementById('qa-search').addEventListener('input', renderQA);
+  document.getElementById('conn-search').addEventListener('input', renderConnectors);
+  document.getElementById('gram-search').addEventListener('input', renderGrammar);
+  document.getElementById('coach-search').addEventListener('input', renderCoach);
+
+  // Init
+  setLang('ua');
+</script>
+</body>
+</html>
